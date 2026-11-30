@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T20:31Z",
+ "updated": "2026-11-30T08:23Z",
  "refresh": "every 6 hours (GitHub Actions), not live",
  "coverage": "Florida + Georgia statewide (colleges, cities, counties, marketplaces, web search)",
  "sources": [
@@ -12,7 +12,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "FSCJ Events",
@@ -23,7 +23,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Stetson University (Engage)",
@@ -34,7 +34,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "University of Florida (Engage)",
@@ -45,7 +45,7 @@
    "ok": true,
    "items": 12,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "UCF (Engage)",
@@ -56,7 +56,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "FAU (Engage)",
@@ -67,7 +67,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "FIU (Engage)",
@@ -78,7 +78,7 @@
    "ok": true,
    "items": 8,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Miami Dade College (Engage)",
@@ -89,7 +89,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Seminole State (Engage)",
@@ -100,7 +100,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Palm Beach State (Engage)",
@@ -111,7 +111,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Georgia Tech (Engage)",
@@ -122,7 +122,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "UGA (Engage)",
@@ -133,7 +133,7 @@
    "ok": true,
    "items": 4,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Georgia State (Engage)",
@@ -144,7 +144,7 @@
    "ok": true,
    "items": 4,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Kennesaw State (Engage)",
@@ -155,7 +155,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Georgia College (Engage)",
@@ -166,7 +166,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Columbus State (Engage)",
@@ -177,7 +177,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "North Georgia (Engage)",
@@ -188,7 +188,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "City of Jacksonville Beach",
@@ -199,7 +199,7 @@
    "ok": true,
    "items": 2,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "City of Fernandina Beach",
@@ -210,7 +210,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Nassau County",
@@ -221,7 +221,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "City of Green Cove Springs",
@@ -232,7 +232,7 @@
    "ok": true,
    "items": 2,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "City of St. Augustine",
@@ -243,7 +243,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "City of St. Augustine Beach",
@@ -254,7 +254,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "City of Palatka",
@@ -265,7 +265,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "City of Flagler Beach",
@@ -276,7 +276,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "City of Bunnell",
@@ -287,7 +287,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "City of Daytona Beach",
@@ -298,7 +298,7 @@
    "ok": true,
    "items": 2,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "City of Ormond Beach",
@@ -309,7 +309,7 @@
    "ok": true,
    "items": 2,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "City of Port Orange",
@@ -320,7 +320,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "City of New Smyrna Beach",
@@ -331,7 +331,7 @@
    "ok": true,
    "items": 7,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "City of DeLand",
@@ -342,7 +342,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "City of Palm Coast",
@@ -353,7 +353,7 @@
    "ok": true,
    "items": 2,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Clay County (Explore Clay)",
@@ -364,7 +364,7 @@
    "ok": true,
    "items": 26,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Volusia County",
@@ -375,7 +375,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "City of Fort Myers",
@@ -386,7 +386,7 @@
    "ok": true,
    "items": 6,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "City of Hollywood",
@@ -395,9 +395,9 @@
    "county": "Broward",
    "url": "https://www.hollywoodfl.org",
    "ok": true,
-   "items": 4,
+   "items": 3,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "City of Boca Raton",
@@ -408,7 +408,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "City of Destin",
@@ -419,7 +419,7 @@
    "ok": true,
    "items": 2,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "City of Pensacola",
@@ -430,7 +430,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "City of Vero Beach",
@@ -441,7 +441,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Athens-Clarke County",
@@ -452,7 +452,7 @@
    "ok": true,
    "items": 6,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "City of Augusta",
@@ -463,7 +463,7 @@
    "ok": true,
    "items": 2,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "City of Savannah",
@@ -474,7 +474,7 @@
    "ok": true,
    "items": 6,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "City of Gainesville GA",
@@ -485,7 +485,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "City of Lawrenceville",
@@ -494,9 +494,9 @@
    "county": "Gwinnett",
    "url": "https://www.lawrencevillega.org",
    "ok": true,
-   "items": 11,
+   "items": 10,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "City of Marietta",
@@ -507,7 +507,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "City of Hinesville",
@@ -518,7 +518,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "VendorsMap: Jacksonville",
@@ -529,7 +529,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "VendorsMap: St. Augustine",
@@ -540,7 +540,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "VendorsMap: Orlando",
@@ -551,7 +551,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "VendorsMap: Tampa",
@@ -562,7 +562,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "VendorsMap: Miami",
@@ -573,7 +573,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "VendorsMap: Atlanta",
@@ -584,7 +584,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "VendorsMap: Savannah",
@@ -595,7 +595,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "VendorsMap: Athens",
@@ -606,7 +606,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "VendorsMap: Augusta",
@@ -617,7 +617,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "VendorsMap: Brunswick",
@@ -628,7 +628,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "AllEvents: Florida",
@@ -639,7 +639,7 @@
    "ok": true,
    "items": 3,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "AllEvents: Georgia",
@@ -650,7 +650,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Search: FL college & campus markets",
@@ -659,9 +659,9 @@
    "county": "Jacksonville",
    "url": "college markets",
    "ok": true,
-   "items": 0,
+   "items": 1,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Search: FL tabling calls",
@@ -670,9 +670,9 @@
    "county": "",
    "url": "vendor tabling",
    "ok": true,
-   "items": 0,
+   "items": 1,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Search: FL community markets",
@@ -683,7 +683,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Search: FL maker markets",
@@ -694,7 +694,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Search: FL holiday markets",
@@ -705,7 +705,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Search: FL farmers markets",
@@ -716,7 +716,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Search: FL craft fairs",
@@ -727,7 +727,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Search: GA college & campus markets",
@@ -738,7 +738,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Search: GA tabling calls",
@@ -749,7 +749,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Search: GA community markets",
@@ -760,7 +760,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Search: GA holiday markets",
@@ -771,7 +771,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Search: GA farmers markets",
@@ -782,7 +782,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Search: Jacksonville markets",
@@ -793,7 +793,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Search: Orlando markets",
@@ -804,7 +804,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Search: Tampa bay markets",
@@ -815,7 +815,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Search: south Florida markets",
@@ -826,7 +826,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Search: Atlanta markets",
@@ -837,7 +837,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Search: Savannah markets",
@@ -848,7 +848,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Search: Augusta markets",
@@ -859,7 +859,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Search: college market days GA",
@@ -870,7 +870,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   },
   {
    "source": "Verified by Tab (organizer pages, statewide)",
@@ -881,103 +881,10 @@
    "ok": true,
    "items": 535,
    "error": null,
-   "lastOk": "2026-11-29T20:31Z"
+   "lastOk": "2026-11-30T08:23Z"
   }
  ],
  "items": [
-  {
-   "id": "6b878f015636",
-   "title": "Atlanta Christkindl Market in Lawrenceville",
-   "date": "2026-11-29",
-   "time": "11:00 AM - 09:00 PM",
-   "location": "210 Luckie StreetLawrenceville, GA 30046",
-   "city": "Lawrenceville",
-   "county": "Gwinnett",
-   "state": "GA",
-   "type": "market",
-   "source": "City of Lawrenceville",
-   "url": "https://www.lawrencevillega.org/Calendar.aspx?EID=1504",
-   "vendorMatch": true,
-   "feed": "civic",
-   "firstSeen": "2026-11-15"
-  },
-  {
-   "id": "fl6-f7ecf3bc30",
-   "origin": "seed",
-   "title": "Bk Fall Festival",
-   "org": "Bk Fall Festival",
-   "city": "Orlando",
-   "county": "Orange",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://zradio.org/events/bk-fall-festival/",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://vendorsmap.com/events/42928",
-   "date": "2026-11-29",
-   "fee": "Apply for pricing",
-   "category": "hosted",
-   "notes": "Unverified. VendorsMap listing (Hosted ); runs 2026-11-29 to 2026-11-29; location: 6330 Moore Street, Orlando, FL | organizer/official page read Nov 6: https://zradio.org/events/bk-fall-festival/ (\"BK Fall Festival – Z88.3 FM – Orlando's Christian Music Stat\") — date not found on that page"
-  },
-  {
-   "id": "d76863e04c23",
-   "title": "Fired Arts Fair 2026 at WMODA",
-   "date": "2026-11-29",
-   "time": "10:00 AM - 04:00 PM",
-   "location": "3250 North 29th AvenueHollywood, FL 33020",
-   "city": "Hollywood",
-   "county": "Broward",
-   "state": "FL",
-   "type": "city",
-   "source": "City of Hollywood",
-   "url": "https://www.hollywoodfl.org/Calendar.aspx?EID=15712",
-   "vendorMatch": false,
-   "feed": "civic",
-   "registration_url": "https://gcc02.safelinks.protection.outlook.com/?url=https%3A%2F%2Fwww.wmoda.com%2Ffired-arts-fair-november-29%2F&data=05%7C02%7Cjhussey%40hollywoodfl.org%7C114424640ee74500df2e08df3b513ba4%7Cf0ba70bfc34c416db2009c6f6a563c05%7C0%7C0%7C639294892229961223%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=2swPYnqiqfYg5rxh0QHbBK0EYx0zxOFktpDkkS9WuRM%3D&reserved=0",
-   "verified": true,
-   "verifiedAt": "2026-11-29T20:32Z",
-   "firstSeen": "2026-11-15"
-  },
-  {
-   "id": "fl6-33df9a321d",
-   "origin": "seed",
-   "title": "Lincoln Road Thanksgiving Antique and Collectible Market",
-   "org": "Miami",
-   "city": "Miami",
-   "county": "Miami-Dade",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://www.fairsandfestivals.net/events/details/2026-lincoln-road-thanksgiving-antique-and-collectible-market",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-lincoln-road-thanksgiving-antique-and-collectible-market",
-   "date": "2026-11-29",
-   "category": "flea/vintage",
-   "notes": "Unverified. FairsAndFestivals listing; venue: Lincoln Road Mall; vendor types allowed: Art, Craft, Food, Commercial; organizer site/contact/fee are paywalled on that listing. Lincoln Road Thanksgiving Antique and Collectible Market will be held on November 29th, 2026. It will host an array of vendors..."
-  },
-  {
-   "id": "fl6-27aa1098fa",
-   "origin": "seed",
-   "title": "Punta Gorda Thanksgiving Artisans Market",
-   "org": "Punta Gorda",
-   "city": "Punta Gorda",
-   "county": "Charlotte",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://www.fairsandfestivals.net/events/details/2026-punta-gorda-thanksgiving-artisans-market",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-punta-gorda-thanksgiving-artisans-market",
-   "date": "2026-11-29",
-   "category": "artisan market",
-   "notes": "Unverified. FairsAndFestivals listing; venue: Punta Gorda History Park; vendor types allowed: Art, Craft, Food; organizer site/contact/fee are paywalled on that listing. Punta Gorda Thanksgiving Artisans Market will be held on November 29th, 2026. This market will feature fresh produce, eggs, locally hived..."
-  },
   {
    "id": "a29ee4e75fe1",
    "title": "\"Y'allmark Christmas\" at the Morton Theatre",
@@ -994,7 +901,7 @@
    "feed": "civic",
    "registration_url": "https://www.mortontheatre.com/list-of-events/2026/11/30-yallmark-christmas",
    "verified": true,
-   "verifiedAt": "2026-11-29T20:32Z",
+   "verifiedAt": "2026-11-30T08:23Z",
    "firstSeen": "2026-11-16"
   },
   {
@@ -1242,7 +1149,7 @@
    "feed": "civic",
    "registration_url": "https://www.greencovesprings.com/list.aspx?Mode=Subscribe#newsFlash",
    "verified": true,
-   "verifiedAt": "2026-11-29T20:32Z",
+   "verifiedAt": "2026-11-30T08:23Z",
    "firstSeen": "2026-11-17"
   },
   {
@@ -1260,7 +1167,7 @@
    "vendorMatch": false,
    "feed": "tribe",
    "verified": true,
-   "verifiedAt": "2026-11-29T20:32Z",
+   "verifiedAt": "2026-11-30T08:23Z",
    "firstSeen": "2026-11-18"
   },
   {
@@ -1734,7 +1641,7 @@
    "feed": "civic",
    "registration_url": "https://accgovga.myrec.com/info/activities/program_details.aspx?ProgramID=29877",
    "verified": true,
-   "verifiedAt": "2026-11-29T20:32Z",
+   "verifiedAt": "2026-11-30T08:23Z",
    "firstSeen": "2026-11-19"
   },
   {
@@ -1753,7 +1660,7 @@
    "feed": "civic",
    "registration_url": "https://accgovga.myrec.com/info/activities/program_details.aspx?ProgramID=29877",
    "verified": true,
-   "verifiedAt": "2026-11-29T20:32Z",
+   "verifiedAt": "2026-11-30T08:23Z",
    "firstSeen": "2026-11-19"
   },
   {
@@ -1824,7 +1731,7 @@
    "t": "18:00",
    "registration_url": "https://events.unf.edu/event/boxing-hiit-workout-pop-up",
    "verified": true,
-   "verifiedAt": "2026-11-29T20:32Z",
+   "verifiedAt": "2026-11-30T08:23Z",
    "firstSeen": "2026-11-23"
   },
   {
@@ -1864,7 +1771,7 @@
    "feed": "civic",
    "registration_url": "https://www.mgoconnect.org/cp/portal",
    "verified": true,
-   "verifiedAt": "2026-11-29T20:32Z",
+   "verifiedAt": "2026-11-30T08:23Z",
    "firstSeen": "2026-11-19"
   },
   {
@@ -2063,7 +1970,7 @@
    "feed": "civic",
    "registration_url": "https://ormondbeachperformingartscenter.csstix.com/",
    "verified": true,
-   "verifiedAt": "2026-11-29T20:32Z",
+   "verifiedAt": "2026-11-30T08:23Z",
    "firstSeen": "2026-11-20"
   },
   {
@@ -2141,7 +2048,7 @@
    "feed": "tribe",
    "registration_url": "https://www.opct.info/boxoffice",
    "verified": true,
-   "verifiedAt": "2026-11-29T20:32Z",
+   "verifiedAt": "2026-11-30T08:23Z",
    "firstSeen": "2026-11-18"
   },
   {
@@ -2160,7 +2067,7 @@
    "feed": "tribe",
    "registration_url": "https://www.clayevents.org/p/tickets--deals",
    "verified": true,
-   "verifiedAt": "2026-11-29T20:32Z",
+   "verifiedAt": "2026-11-30T08:23Z",
    "firstSeen": "2026-11-18"
   },
   {
@@ -2455,7 +2362,7 @@
    "vendorMatch": true,
    "feed": "tribe",
    "verified": true,
-   "verifiedAt": "2026-11-29T20:32Z",
+   "verifiedAt": "2026-11-30T08:23Z",
    "firstSeen": "2026-11-18"
   },
   {
@@ -2531,6 +2438,9 @@
    "url": "https://exploreclay.com/event/13th-annual-holiday-market-in-the-south/",
    "vendorMatch": true,
    "feed": "tribe",
+   "registration_url": "https://www.google.com/calendar/event?action=TEMPLATE&#038;dates=20261205T110000/20261205T150000&#038;text=13th%20Annual%20Holiday%20Market%20in%20the%20South&#038;details=%3Cp+style%3D%22text-align%3A+center%3B%22%3E13th+Annual+Holiday+Market+in+the+South+on+Dec+5th+from+11-3pm+at+the+Thrasher-Horne+Center.%3C%2Fp%3E+%3Cp+style%3D%22text-align%3A+center%3B%22%3EGet+ready+for+holiday+shopping+featuring+70%2B+local+creatives+and+retailers+%21%3C%2Fp%3E+%3Cp+style%3D%22text-align%3A+center%3B%22%3EReserve+your+Reminder+Ticket+for+a+chance+to+win+%2425+market+bucks%21+%3Ca+href%3D%22https%3A%2F%2Furl.us.m.mimecastprotect.com%2Fs%2FtUdKC2kN9gTkwm2Ys1hqu5qfC4%3Fdomain%3Dtinyurl.com%22%3Ehttps%3A%2F%2Ftinyurl.com%2F3ftnmdwx%3C%2Fa%3E%3C%2Fp%3E+%3Cp+style%3D%22text-align%3A+center%3B%22%3EFree+Indoor+EventSupport+%26amp%3B+Shop+70+Local+Creatives+%26amp%3B+RetailerSwag+bags+to+the+first+30+guestShop+5+Vendors+%26amp%3B+Choose+a+raffle+item%3C%2Fp%3E+%3Cp+style%3D%22text-align%3A+center%3B%22%3EBecome+a+sponsor+or+vendor+%3Ca+href%3D%22https%3A%2F%2Furl.us.m.mimecastprotect.com%2Fs%2FFX-kC31X9jUmQ4gkF2i6uQonxt%3Fdomain%3Dtinyurl.com%22%3Ehttps%3A%2F%2Ftinyurl.com%2F28yyvhsd%3C%2Fa%3E%3C%2Fp%3E+&#038;location=Thrasher-Horne%20Center,%202900%20Thrasher%20Horne%20Ave,%20Orange%20Park,%20FL,%2032065,%20United%20States&#038;trp=false&#038;ctz=America/New_York&#038;sprop=website:https://exploreclay.com",
+   "verified": true,
+   "verifiedAt": "2026-11-30T08:23Z",
    "firstSeen": "2026-11-18"
   },
   {
@@ -2754,7 +2664,7 @@
    "state": "GA",
    "type": "city",
    "source": "City of Augusta",
-   "url": "https://www.augustaga.gov/Calendar.aspx?EID=8158",
+   "url": "https://www.augustaga.gov/Calendar.aspx?EID=8159",
    "vendorMatch": false,
    "feed": "civic",
    "firstSeen": "2026-11-23"
@@ -16964,6 +16874,40 @@
  ],
  "ongoing": [
   {
+   "id": "7989126a35c3",
+   "title": "vendor ® | Your electricity. Your internet. Covered.",
+   "date": null,
+   "time": null,
+   "location": null,
+   "city": "",
+   "county": "Jacksonville",
+   "state": "FL",
+   "type": "college",
+   "source": "Search: FL college & campus markets",
+   "url": "https://www.bing.com/ck/a?!&&p=4c13b9a5fd95127487bcb9445b5bbc076e7c93c7d3f5710c2dd78f61aefac848JmltdHM9MTc5NTk5NjgwMA&ptn=3&ver=2&hsh=4&fclid=27b59024-736d-6b10-0b57-880572286a69&u=a1aHR0cHM6Ly93d3cudmVuZG9yLmNvbS8&ntb=1",
+   "vendorMatch": true,
+   "origin": "search",
+   "notes": "Computing power for businesses. Income for your home. Enterprise businesses pay for computing power to run applications, …",
+   "firstSeen": "2026-11-30"
+  },
+  {
+   "id": "d3039dbb48b2",
+   "title": "vendor ® | Your electricity. Your internet. Covered.",
+   "date": null,
+   "time": null,
+   "location": null,
+   "city": "",
+   "county": "",
+   "state": "FL",
+   "type": "tabling",
+   "source": "Search: FL tabling calls",
+   "url": "https://www.bing.com/ck/a?!&&p=325fe723dc32457e3d30696b1824478ed7261d4782a61b40fcd09221163a2a45JmltdHM9MTc5NTk5NjgwMA&ptn=3&ver=2&hsh=4&fclid=2b45eb14-3ff0-6c2c-2264-f3353e646d03&u=a1aHR0cHM6Ly93d3cudmVuZG9yLmNvbS8&ntb=1",
+   "vendorMatch": true,
+   "origin": "search",
+   "notes": "Computing power for businesses. Income for your home. Enterprise businesses pay for computing power to run applications, … Read more",
+   "firstSeen": "2026-11-30"
+  },
+  {
    "id": "seed-fl-0008",
    "origin": "seed",
    "title": "Baker County Fair – Exhibit Hall (Commercial/Non-Profit) & Outside Food/Merchandise Booths",
@@ -17925,180 +17869,6 @@
    "fee": "$20/week full-time year-round; $25/week part-time seasonal (10x10)",
    "vendorMatch": true,
    "firstSeen": "2026-10-13"
-  },
-  {
-   "id": "fl6-7c269c8ea9",
-   "origin": "seed",
-   "title": "Jacksonville Christmas Made in the South",
-   "org": "Jacksonville",
-   "city": "Jacksonville",
-   "county": "Duval",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026",
-   "url": "https://madeinthesouthshows.com/jacksonville-detail",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": true,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-jacksonville-christmas-made-in-the-south",
-   "end_date": "2026-11-29",
-   "category": "holiday market/fair",
-   "notes": "FairsAndFestivals listing; venue: Prime Osborn Convention Center; vendor types allowed: Art, Craft, Food; organizer site/contact/fee are paywalled on that listing. Jacksonville Christmas Made in the South will be held on November 27-29, 2026. There will be over 100 artists and craftsmen... | organizer/official page read Nov 6: https://madeinthesouthshows.com/jacksonville-detail (\"Christmas - Made "
-  },
-  {
-   "id": "fl6-2c266c039d",
-   "origin": "seed",
-   "title": "Orlando Holiday Gun Show",
-   "org": "Orlando",
-   "city": "Orlando",
-   "county": "Orange",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://www.floridagunshows.com/exhibitor-information/",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-orlando-holiday-gun-show",
-   "end_date": "2026-11-29",
-   "category": "holiday market/fair",
-   "contact_email": "admin@floridagunshows.com",
-   "notes": "Unverified. FairsAndFestivals listing; venue: Central Florida Fairgrounds; vendor types allowed: Commercial; organizer site/contact/fee are paywalled on that listing. Orlando Holiday Gun Show will be held on November 28-29, 2026. Buy, sell or trade. You will find a wide range... | organizer/official page read Nov 6: https://www.floridagunshows.com/exhibitor-information/ (\"Exhibitor Information - Florida Gun S"
-  },
-  {
-   "id": "fl6-7461f14313",
-   "origin": "seed",
-   "title": "Miramar Holiday Gun Show",
-   "org": "Miramar",
-   "city": "Miramar",
-   "county": "Broward",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://www.fairsandfestivals.net/events/details/2026-miramar-holiday-gun-show",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-miramar-holiday-gun-show",
-   "end_date": "2026-11-29",
-   "category": "holiday market/fair",
-   "notes": "Unverified. FairsAndFestivals listing; venue: Miramar National Guard Armory; vendor types allowed: Craft, Commercial; organizer site/contact/fee are paywalled on that listing. Miramar Holiday Gun Show will be held on November 28-29, 2026. Buy, sell, trade or browse. You will find a wide..."
-  },
-  {
-   "id": "fl6-e2884401dd",
-   "origin": "seed",
-   "title": "Okeechobee Holiday Gun Show",
-   "org": "Okeechobee",
-   "city": "Okeechobee",
-   "county": "Okeechobee",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://gunshowtrader.com/local/FL/Okeechobee/",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-okeechobee-holiday-gun-show",
-   "end_date": "2026-11-29",
-   "category": "holiday market/fair",
-   "notes": "Unverified. FairsAndFestivals listing; venue: Downtown; vendor types allowed: Commercial; organizer site/contact/fee are paywalled on that listing. Okeechobee Holiday Gun Show will be held on November 28-29, 2026. It will feature a wide range of guns, firearms, ammo,... | organizer/official page read Nov 6: https://gunshowtrader.com/local/FL/Okeechobee/ (\"Okeechobee, FL Gun Shows 2026/27\") — date not found on"
-  },
-  {
-   "id": "fl6-fe3de4a8c2",
-   "origin": "seed",
-   "title": "Punta Gorda Thanksgiving Craft Festival",
-   "org": "Punta Gorda",
-   "city": "Punta Gorda",
-   "county": "Charlotte",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://www.fairsandfestivals.net/events/details/2026-punta-gorda-thanksgiving-craft-festival",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-punta-gorda-thanksgiving-craft-festival",
-   "end_date": "2026-11-29",
-   "category": "craft fair",
-   "notes": "Unverified. FairsAndFestivals listing; venue: 331 Sullivan St; vendor types allowed: Craft, Food; organizer site/contact/fee are paywalled on that listing. Punta Gorda Thanksgiving Craft Festival will be held on November 28-29, 2026. It will host some of the finest crafters from..."
-  },
-  {
-   "id": "fl6-15865ea73b",
-   "origin": "seed",
-   "title": "Melbourne Holiday Gun and Knife Show",
-   "org": "Melbourne",
-   "city": "Melbourne",
-   "county": "Brevard",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026",
-   "url": "https://flgunshows.com/shows/",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": true,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-melbourne-holiday-gun-and-knife-show",
-   "end_date": "2026-11-29",
-   "category": "holiday market/fair",
-   "contact_email": "sportsshowspecialists@gmail.com, 321trainingclasses@gmail.com",
-   "notes": "FairsAndFestivals listing; venue: Melbourne Auditorium; vendor types allowed: Craft, Commercial; organizer site/contact/fee are paywalled on that listing. Melbourne Holiday Gun and Knife Show will be held on November 28-29, 2026. You will find a wide variety of new... | organizer/official page read Nov 6: https://flgunshows.com/shows/ (\"Schedules | Admission Fee | Florida Gun & Knife Shows\")"
-  },
-  {
-   "id": "fl6-40fdf72591",
-   "origin": "seed",
-   "title": "Orlando FusionFest",
-   "org": "Orlando",
-   "city": "Orlando",
-   "county": "Orange",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://fusionfest.org/",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-orlando-fusionfest",
-   "end_date": "2026-11-29",
-   "category": "art festival",
-   "notes": "Unverified. FairsAndFestivals listing; venue: Loch Haven Park; vendor types allowed: Music, Art, Craft, Food, Commercial; organizer site/contact/fee are paywalled on that listing. Orlando FusionFest will be held on November 28-29, 2026. Come out for multicultural experience through music, dance, food, visual arts, spoken... | organizer/official page read Nov 6: https://fusionfest.org/ (\"FusionFest\") — date no"
-  },
-  {
-   "id": "fl6-ce97ac30a3",
-   "origin": "seed",
-   "title": "Clearwater Gun Show",
-   "org": "Clearwater",
-   "city": "Clearwater",
-   "county": "Pinellas",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026",
-   "url": "https://2guysshows.com/",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": true,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-clearwater-gun-show_1",
-   "end_date": "2026-11-29",
-   "category": "festival/event",
-   "contact_email": "2GuysVB@gmail.com",
-   "notes": "FairsAndFestivals listing; venue: Polish Center of J P II; vendor types allowed: Commercial; organizer site/contact/fee are paywalled on that listing. Clearwater Gun Show will be held on November 28-29, 2026. Come explore over 200 tables featuring a wide range of firearms,... | organizer/official page read Nov 6: https://2guysshows.com/ (\"Explore 2 Guys Gun Shows - Sarasota &amp; More!\")"
-  },
-  {
-   "id": "fl6-b53e22d840",
-   "origin": "seed",
-   "title": "Sarasota Holiday Medieval Fair",
-   "org": "Sarasota",
-   "city": "Sarasota",
-   "county": "Sarasota",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://www.fairsandfestivals.net/events/details/2026-sarasota-holiday-medieval-fair",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-sarasota-holiday-medieval-fair",
-   "end_date": "2026-11-29",
-   "category": "holiday market/fair",
-   "notes": "Unverified. FairsAndFestivals listing; venue: Sarasota Fairgrounds; vendor types allowed: Art, Craft, Food; organizer site/contact/fee are paywalled on that listing. Sarasota Holiday Medieval Fair will be held on November 28-29, 2026. Step back in time for the family fun and merriment..."
   },
   {
    "id": "fl6-06037a440b",
@@ -19783,25 +19553,6 @@
    "time": "10:00 AM - 6:30 PM",
    "category": "farmers market",
    "notes": "Unverified. VendorsMap listing (Farmers Market Weekly); runs 2026-01-01 to 2026-12-31; location: 3080 Sheridan St, Hollywood, FL 33021 | organizer/official page read Nov 6: https://ygfarmersmarket.com/ (\"Homepage | Yellow Green Farmers Market\") — date not found on that page"
-  },
-  {
-   "id": "fl6-214b2fc1ad",
-   "origin": "seed",
-   "title": "Punta Gorda Thanksgiving Weekend Craft Festival",
-   "org": "American Craft Endeavors",
-   "city": "Punta Gorda",
-   "county": "Charlotte",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://vendorsmap.com/events/38151",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://vendorsmap.com/events/38151",
-   "end_date": "2026-11-29",
-   "category": "craft fair",
-   "notes": "Unverified. VendorsMap listing (Craft Fair Annual); runs 2026-11-28 to 2026-11-29; location: Sullivan Street, 331 Sullivan St, Punta Gorda, FL 33950"
   },
   {
    "id": "fl6-afe1b53726",
@@ -22380,26 +22131,6 @@
    "notes": "Unverified. VendorsMap listing (Farmers Market Weekly); runs 2026-10-03 to 2027-05-30; location: Old Main Street, Bradenton, FL | organizer/official page read Nov 6: https://www.realizebradenton.com/bradenton-market/bradenton-market-vendors/ (\"Market Vendors - Realize Bradenton\") — date not found on that page"
   },
   {
-   "id": "fl6-d16269d105",
-   "origin": "seed",
-   "title": "Shopapalooza Festival 2026",
-   "org": "Shopapalooza Festival",
-   "city": "St. Petersburg",
-   "county": "Pinellas",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026",
-   "url": "https://www.shopapaloozafestival.com/",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": true,
-   "source_url": "https://vendorsmap.com/events/36136",
-   "end_date": "2026-11-29",
-   "fee": "Price varies",
-   "category": "hosted",
-   "notes": "VendorsMap listing (Hosted ); runs 2026-11-28 to 2026-11-29; location: 701 Bayshore Drive NE, St. Petersburg, FL 33701 | organizer/official page read Nov 6: https://www.shopapaloozafestival.com/ (\"SHOPAPALOOZA FESTIVAL - Shopapalooza Festival | St. Petersbu\")"
-  },
-  {
    "id": "fl6-86d72c855e",
    "origin": "seed",
    "title": "Community Congregational Farmers Market",
@@ -24557,8 +24288,6 @@
    "when": "Yearly (Apr)"
   }
  ],
- "newThisRun": [
-  "8441a1b70f96"
- ],
+ "newThisRun": [],
  "vettedThisRun": 12
 }
