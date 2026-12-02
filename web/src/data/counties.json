@@ -1,0 +1,1810 @@
+[
+{
+"fips": "12001",
+"state": "FL",
+"name": "Alachua",
+"lat": 29.6522,
+"lng": -82.3271,
+"population": 0
+},
+{
+"fips": "12003",
+"state": "FL",
+"name": "Baker",
+"lat": 30.4156,
+"lng": -82.2128,
+"population": 0
+},
+{
+"fips": "12005",
+"state": "FL",
+"name": "Bay",
+"lat": 30.1597,
+"lng": -85.6442,
+"population": 200000
+},
+{
+"fips": "12007",
+"state": "FL",
+"name": "Bradford",
+"lat": 29.8747,
+"lng": -82.1524,
+"population": 15000
+},
+{
+"fips": "12009",
+"state": "FL",
+"name": "Brevard",
+"lat": 28.4641,
+"lng": -80.6567,
+"population": 606612
+},
+{
+"fips": "12011",
+"state": "FL",
+"name": "Broward",
+"lat": 26.1396,
+"lng": -80.2435,
+"population": 1944375
+},
+{
+"fips": "12013",
+"state": "FL",
+"name": "Calhoun",
+"lat": 30.3981,
+"lng": -85.1791,
+"population": 0
+},
+{
+"fips": "12015",
+"state": "FL",
+"name": "Charlotte",
+"lat": 26.8721,
+"lng": -82.1596,
+"population": 0
+},
+{
+"fips": "12017",
+"state": "FL",
+"name": "Citrus",
+"lat": 28.8488,
+"lng": -82.6065,
+"population": 0
+},
+{
+"fips": "12019",
+"state": "FL",
+"name": "Clay",
+"lat": 29.9753,
+"lng": -81.8536,
+"population": 0
+},
+{
+"fips": "12021",
+"state": "FL",
+"name": "Collier",
+"lat": 26.0074,
+"lng": -81.5503,
+"population": 375752
+},
+{
+"fips": "12023",
+"state": "FL",
+"name": "Columbia",
+"lat": 30.399,
+"lng": -82.6086,
+"population": 0
+},
+{
+"fips": "12027",
+"state": "FL",
+"name": "DeSoto",
+"lat": 27.1641,
+"lng": -81.8922,
+"population": 0
+},
+{
+"fips": "12029",
+"state": "FL",
+"name": "Dixie",
+"lat": 29.4964,
+"lng": -83.2635,
+"population": 0
+},
+{
+"fips": "12031",
+"state": "FL",
+"name": "Duval",
+"lat": 30.3471,
+"lng": -81.5766,
+"population": 995567
+},
+{
+"fips": "12033",
+"state": "FL",
+"name": "Escambia",
+"lat": 30.7386,
+"lng": -87.3807,
+"population": 321905
+},
+{
+"fips": "12035",
+"state": "FL",
+"name": "Flagler",
+"lat": 29.4964,
+"lng": -81.2879,
+"population": 0
+},
+{
+"fips": "12037",
+"state": "FL",
+"name": "Franklin",
+"lat": 29.751,
+"lng": -84.8619,
+"population": 18500
+},
+{
+"fips": "12039",
+"state": "FL",
+"name": "Gadsden",
+"lat": 30.6154,
+"lng": -84.6479,
+"population": 80000
+},
+{
+"fips": "12041",
+"state": "FL",
+"name": "Gilchrist",
+"lat": 29.8038,
+"lng": -82.8127,
+"population": 0
+},
+{
+"fips": "12043",
+"state": "FL",
+"name": "Glades",
+"lat": 27.0539,
+"lng": -81.1444,
+"population": 43926
+},
+{
+"fips": "12045",
+"state": "FL",
+"name": "Gulf",
+"lat": 29.8267,
+"lng": -85.311,
+"population": 0
+},
+{
+"fips": "12047",
+"state": "FL",
+"name": "Hamilton",
+"lat": 30.5509,
+"lng": -83.0148,
+"population": 14500
+},
+{
+"fips": "12049",
+"state": "FL",
+"name": "Hardee",
+"lat": 27.5237,
+"lng": -81.8583,
+"population": 0
+},
+{
+"fips": "12051",
+"state": "FL",
+"name": "Hendry",
+"lat": 26.5256,
+"lng": -81.1182,
+"population": 302090
+},
+{
+"fips": "12053",
+"state": "FL",
+"name": "Hernando",
+"lat": 28.5389,
+"lng": -82.5375,
+"population": 0
+},
+{
+"fips": "12055",
+"state": "FL",
+"name": "Highlands",
+"lat": 27.2724,
+"lng": -81.2097,
+"population": 101235
+},
+{
+"fips": "12057",
+"state": "FL",
+"name": "Hillsborough",
+"lat": 27.8669,
+"lng": -82.4722,
+"population": 1459762
+},
+{
+"fips": "12059",
+"state": "FL",
+"name": "Holmes",
+"lat": 30.8337,
+"lng": -85.729,
+"population": 0
+},
+{
+"fips": "12061",
+"state": "FL",
+"name": "Indian River",
+"lat": 27.6839,
+"lng": -80.541,
+"population": 161361
+},
+{
+"fips": "12063",
+"state": "FL",
+"name": "Jackson",
+"lat": 30.8803,
+"lng": -85.1474,
+"population": 0
+},
+{
+"fips": "12065",
+"state": "FL",
+"name": "Jefferson",
+"lat": 30.4387,
+"lng": -83.9127,
+"population": 20000
+},
+{
+"fips": "12067",
+"state": "FL",
+"name": "Lafayette",
+"lat": 30.0288,
+"lng": -83.1416,
+"population": 0
+},
+{
+"fips": "12069",
+"state": "FL",
+"name": "Lake",
+"lat": 28.8495,
+"lng": -81.5713,
+"population": 375962
+},
+{
+"fips": "12071",
+"state": "FL",
+"name": "Lee",
+"lat": 26.5482,
+"lng": -82.074,
+"population": 770577
+},
+{
+"fips": "12073",
+"state": "FL",
+"name": "Leon",
+"lat": 30.5091,
+"lng": -84.1669,
+"population": 320000
+},
+{
+"fips": "12075",
+"state": "FL",
+"name": "Levy",
+"lat": 29.1973,
+"lng": -82.8709,
+"population": 0
+},
+{
+"fips": "12077",
+"state": "FL",
+"name": "Liberty",
+"lat": 30.2637,
+"lng": -84.8791,
+"population": 18000
+},
+{
+"fips": "12079",
+"state": "FL",
+"name": "Madison",
+"lat": 30.5218,
+"lng": -83.4355,
+"population": 19000
+},
+{
+"fips": "12081",
+"state": "FL",
+"name": "Manatee",
+"lat": 27.5154,
+"lng": -82.5857,
+"population": 403364
+},
+{
+"fips": "12083",
+"state": "FL",
+"name": "Marion",
+"lat": 29.2341,
+"lng": -82.0089,
+"population": 0
+},
+{
+"fips": "12085",
+"state": "FL",
+"name": "Martin",
+"lat": 27.1122,
+"lng": -80.3148,
+"population": 161000
+},
+{
+"fips": "12086",
+"state": "FL",
+"name": "Miami-Dade",
+"lat": 25.4072,
+"lng": -80.4808,
+"population": 2701767
+},
+{
+"fips": "12087",
+"state": "FL",
+"name": "Monroe",
+"lat": 25.0024,
+"lng": -81.0273,
+"population": 75163
+},
+{
+"fips": "12089",
+"state": "FL",
+"name": "Nassau",
+"lat": 30.6526,
+"lng": -81.7503,
+"population": 0
+},
+{
+"fips": "12091",
+"state": "FL",
+"name": "Okaloosa",
+"lat": 30.6909,
+"lng": -86.5256,
+"population": 211668
+},
+{
+"fips": "12093",
+"state": "FL",
+"name": "Okeechobee",
+"lat": 27.3832,
+"lng": -80.8425,
+"population": 39619
+},
+{
+"fips": "12095",
+"state": "FL",
+"name": "Orange",
+"lat": 28.5775,
+"lng": -81.3984,
+"population": 1429908
+},
+{
+"fips": "12097",
+"state": "FL",
+"name": "Osceola",
+"lat": 28.1008,
+"lng": -81.2705,
+"population": 388985
+},
+{
+"fips": "12099",
+"state": "FL",
+"name": "Palm Beach",
+"lat": 26.5557,
+"lng": -80.1746,
+"population": 1492191
+},
+{
+"fips": "12101",
+"state": "FL",
+"name": "Pasco",
+"lat": 28.3109,
+"lng": -82.5867,
+"population": 557671
+},
+{
+"fips": "12103",
+"state": "FL",
+"name": "Pinellas",
+"lat": 27.8723,
+"lng": -82.7364,
+"population": 959107
+},
+{
+"fips": "12105",
+"state": "FL",
+"name": "Polk",
+"lat": 28.0652,
+"lng": -81.6528,
+"population": 725046
+},
+{
+"fips": "12107",
+"state": "FL",
+"name": "Putnam",
+"lat": 29.5509,
+"lng": -81.6974,
+"population": 0
+},
+{
+"fips": "12113",
+"state": "FL",
+"name": "Santa Rosa",
+"lat": 30.776,
+"lng": -87.0348,
+"population": 32400
+},
+{
+"fips": "12115",
+"state": "FL",
+"name": "Sarasota",
+"lat": 27.1388,
+"lng": -82.406,
+"population": 434006
+},
+{
+"fips": "12117",
+"state": "FL",
+"name": "Seminole",
+"lat": 28.7792,
+"lng": -81.3016,
+"population": 410528
+},
+{
+"fips": "12109",
+"state": "FL",
+"name": "St. Johns",
+"lat": 29.9173,
+"lng": -81.4272,
+"population": 0
+},
+{
+"fips": "12111",
+"state": "FL",
+"name": "St. Lucie",
+"lat": 27.3648,
+"lng": -80.4074,
+"population": 384978
+},
+{
+"fips": "12119",
+"state": "FL",
+"name": "Sumter",
+"lat": 28.6717,
+"lng": -82.0853,
+"population": 132000
+},
+{
+"fips": "12121",
+"state": "FL",
+"name": "Suwannee",
+"lat": 30.1714,
+"lng": -83.0363,
+"population": 0
+},
+{
+"fips": "12123",
+"state": "FL",
+"name": "Taylor",
+"lat": 29.9012,
+"lng": -83.6273,
+"population": 14500
+},
+{
+"fips": "12125",
+"state": "FL",
+"name": "Union",
+"lat": 30.002,
+"lng": -82.4074,
+"population": 9000
+},
+{
+"fips": "12127",
+"state": "FL",
+"name": "Volusia",
+"lat": 29.0682,
+"lng": -81.264,
+"population": 553843
+},
+{
+"fips": "12129",
+"state": "FL",
+"name": "Wakulla",
+"lat": 30.0915,
+"lng": -84.2569,
+"population": 34000
+},
+{
+"fips": "12131",
+"state": "FL",
+"name": "Walton",
+"lat": 30.6729,
+"lng": -86.1654,
+"population": 75000
+},
+{
+"fips": "12133",
+"state": "FL",
+"name": "Washington",
+"lat": 30.6355,
+"lng": -85.6666,
+"population": 19000
+},
+{
+"fips": "13001",
+"state": "GA",
+"name": "Appling",
+"lat": 31.7708,
+"lng": -82.3032,
+"population": 0
+},
+{
+"fips": "13003",
+"state": "GA",
+"name": "Atkinson",
+"lat": 31.2832,
+"lng": -82.8595,
+"population": 0
+},
+{
+"fips": "13005",
+"state": "GA",
+"name": "Bacon",
+"lat": 31.5647,
+"lng": -82.4747,
+"population": 0
+},
+{
+"fips": "13007",
+"state": "GA",
+"name": "Baker",
+"lat": 31.286,
+"lng": -84.4587,
+"population": 0
+},
+{
+"fips": "13009",
+"state": "GA",
+"name": "Baldwin",
+"lat": 33.0585,
+"lng": -83.2272,
+"population": 0
+},
+{
+"fips": "13011",
+"state": "GA",
+"name": "Banks",
+"lat": 34.331,
+"lng": -83.4624,
+"population": 0
+},
+{
+"fips": "13013",
+"state": "GA",
+"name": "Barrow",
+"lat": 33.9816,
+"lng": -83.7124,
+"population": 82195
+},
+{
+"fips": "13015",
+"state": "GA",
+"name": "Bartow",
+"lat": 34.1509,
+"lng": -84.7678,
+"population": 263798
+},
+{
+"fips": "13017",
+"state": "GA",
+"name": "Ben Hill",
+"lat": 31.7522,
+"lng": -83.2287,
+"population": 0
+},
+{
+"fips": "13019",
+"state": "GA",
+"name": "Berrien",
+"lat": 31.2966,
+"lng": -83.182,
+"population": 0
+},
+{
+"fips": "13021",
+"state": "GA",
+"name": "Bibb",
+"lat": 32.8207,
+"lng": -83.679,
+"population": 0
+},
+{
+"fips": "13023",
+"state": "GA",
+"name": "Bleckley",
+"lat": 32.4374,
+"lng": -83.3217,
+"population": 0
+},
+{
+"fips": "13025",
+"state": "GA",
+"name": "Brantley",
+"lat": 31.2005,
+"lng": -82.0221,
+"population": 0
+},
+{
+"fips": "13027",
+"state": "GA",
+"name": "Brooks",
+"lat": 30.8815,
+"lng": -83.4974,
+"population": 0
+},
+{
+"fips": "13029",
+"state": "GA",
+"name": "Bryan",
+"lat": 31.9411,
+"lng": -81.3771,
+"population": 0
+},
+{
+"fips": "13031",
+"state": "GA",
+"name": "Bulloch",
+"lat": 32.4055,
+"lng": -81.7986,
+"population": 0
+},
+{
+"fips": "13033",
+"state": "GA",
+"name": "Burke",
+"lat": 33.0822,
+"lng": -81.9692,
+"population": 0
+},
+{
+"fips": "13035",
+"state": "GA",
+"name": "Butts",
+"lat": 33.3007,
+"lng": -83.9715,
+"population": 0
+},
+{
+"fips": "13037",
+"state": "GA",
+"name": "Calhoun",
+"lat": 31.5459,
+"lng": -84.6099,
+"population": 0
+},
+{
+"fips": "13039",
+"state": "GA",
+"name": "Camden",
+"lat": 30.8797,
+"lng": -81.5683,
+"population": 0
+},
+{
+"fips": "13043",
+"state": "GA",
+"name": "Candler",
+"lat": 32.3599,
+"lng": -82.0607,
+"population": 0
+},
+{
+"fips": "13045",
+"state": "GA",
+"name": "Carroll",
+"lat": 33.6016,
+"lng": -85.1137,
+"population": 0
+},
+{
+"fips": "13047",
+"state": "GA",
+"name": "Catoosa",
+"lat": 34.9292,
+"lng": -85.1747,
+"population": 0
+},
+{
+"fips": "13049",
+"state": "GA",
+"name": "Charlton",
+"lat": 30.6444,
+"lng": -82.109,
+"population": 0
+},
+{
+"fips": "13051",
+"state": "GA",
+"name": "Chatham",
+"lat": 31.9274,
+"lng": -81.026,
+"population": 0
+},
+{
+"fips": "13053",
+"state": "GA",
+"name": "Chattahoochee",
+"lat": 32.3998,
+"lng": -84.8157,
+"population": 0
+},
+{
+"fips": "13055",
+"state": "GA",
+"name": "Chattooga",
+"lat": 34.4729,
+"lng": -85.4343,
+"population": 0
+},
+{
+"fips": "13057",
+"state": "GA",
+"name": "Cherokee",
+"lat": 34.266,
+"lng": -84.3927,
+"population": 266620
+},
+{
+"fips": "13059",
+"state": "GA",
+"name": "Clarke",
+"lat": 33.9664,
+"lng": -83.3388,
+"population": 0
+},
+{
+"fips": "13061",
+"state": "GA",
+"name": "Clay",
+"lat": 31.6569,
+"lng": -85.0378,
+"population": 0
+},
+{
+"fips": "13063",
+"state": "GA",
+"name": "Clayton",
+"lat": 33.546,
+"lng": -84.3958,
+"population": 297595
+},
+{
+"fips": "13065",
+"state": "GA",
+"name": "Clinch",
+"lat": 30.743,
+"lng": -82.5962,
+"population": 0
+},
+{
+"fips": "13067",
+"state": "GA",
+"name": "Cobb",
+"lat": 33.9738,
+"lng": -84.6446,
+"population": 766149
+},
+{
+"fips": "13069",
+"state": "GA",
+"name": "Coffee",
+"lat": 31.5278,
+"lng": -82.9424,
+"population": 0
+},
+{
+"fips": "13071",
+"state": "GA",
+"name": "Colquitt",
+"lat": 31.1803,
+"lng": -83.7568,
+"population": 0
+},
+{
+"fips": "13073",
+"state": "GA",
+"name": "Columbia",
+"lat": 33.5882,
+"lng": -82.1827,
+"population": 0
+},
+{
+"fips": "13075",
+"state": "GA",
+"name": "Cook",
+"lat": 31.1713,
+"lng": -83.4293,
+"population": 0
+},
+{
+"fips": "13077",
+"state": "GA",
+"name": "Coweta",
+"lat": 33.3084,
+"lng": -84.7254,
+"population": 0
+},
+{
+"fips": "13079",
+"state": "GA",
+"name": "Crawford",
+"lat": 32.7101,
+"lng": -83.9022,
+"population": 0
+},
+{
+"fips": "13081",
+"state": "GA",
+"name": "Crisp",
+"lat": 31.8908,
+"lng": -83.8847,
+"population": 0
+},
+{
+"fips": "13083",
+"state": "GA",
+"name": "Dade",
+"lat": 34.8279,
+"lng": -85.5318,
+"population": 0
+},
+{
+"fips": "13085",
+"state": "GA",
+"name": "Dawson",
+"lat": 34.4656,
+"lng": -84.2045,
+"population": 42028
+},
+{
+"fips": "13089",
+"state": "GA",
+"name": "DeKalb",
+"lat": 33.8269,
+"lng": -84.2674,
+"population": 764382
+},
+{
+"fips": "13087",
+"state": "GA",
+"name": "Decatur",
+"lat": 30.8719,
+"lng": -84.5795,
+"population": 0
+},
+{
+"fips": "13091",
+"state": "GA",
+"name": "Dodge",
+"lat": 32.1879,
+"lng": -83.1215,
+"population": 0
+},
+{
+"fips": "13093",
+"state": "GA",
+"name": "Dooly",
+"lat": 32.1626,
+"lng": -83.8081,
+"population": 0
+},
+{
+"fips": "13095",
+"state": "GA",
+"name": "Dougherty",
+"lat": 31.5386,
+"lng": -84.1809,
+"population": 91989
+},
+{
+"fips": "13097",
+"state": "GA",
+"name": "Douglas",
+"lat": 33.7237,
+"lng": -84.7405,
+"population": 152776
+},
+{
+"fips": "13099",
+"state": "GA",
+"name": "Early",
+"lat": 31.2616,
+"lng": -84.99,
+"population": 0
+},
+{
+"fips": "13101",
+"state": "GA",
+"name": "Echols",
+"lat": 30.7256,
+"lng": -82.8909,
+"population": 0
+},
+{
+"fips": "13103",
+"state": "GA",
+"name": "Effingham",
+"lat": 32.4072,
+"lng": -81.2898,
+"population": 0
+},
+{
+"fips": "13105",
+"state": "GA",
+"name": "Elbert",
+"lat": 34.1327,
+"lng": -82.7382,
+"population": 0
+},
+{
+"fips": "13107",
+"state": "GA",
+"name": "Emanuel",
+"lat": 32.5517,
+"lng": -82.3242,
+"population": 0
+},
+{
+"fips": "13109",
+"state": "GA",
+"name": "Evans",
+"lat": 32.1891,
+"lng": -81.8912,
+"population": 0
+},
+{
+"fips": "13111",
+"state": "GA",
+"name": "Fannin",
+"lat": 34.8696,
+"lng": -84.3214,
+"population": 0
+},
+{
+"fips": "13113",
+"state": "GA",
+"name": "Fayette",
+"lat": 33.3851,
+"lng": -84.4867,
+"population": 119194
+},
+{
+"fips": "13115",
+"state": "GA",
+"name": "Floyd",
+"lat": 34.3281,
+"lng": -85.2661,
+"population": 98844
+},
+{
+"fips": "13117",
+"state": "GA",
+"name": "Forsyth",
+"lat": 34.1642,
+"lng": -84.1157,
+"population": 203236
+},
+{
+"fips": "13119",
+"state": "GA",
+"name": "Franklin",
+"lat": 34.3808,
+"lng": -83.2059,
+"population": 0
+},
+{
+"fips": "13121",
+"state": "GA",
+"name": "Fulton",
+"lat": 33.7733,
+"lng": -84.4631,
+"population": 1066710
+},
+{
+"fips": "13123",
+"state": "GA",
+"name": "Gilmer",
+"lat": 34.682,
+"lng": -84.4875,
+"population": 0
+},
+{
+"fips": "13125",
+"state": "GA",
+"name": "Glascock",
+"lat": 33.249,
+"lng": -82.6196,
+"population": 0
+},
+{
+"fips": "13127",
+"state": "GA",
+"name": "Glynn",
+"lat": 31.1616,
+"lng": -81.413,
+"population": 0
+},
+{
+"fips": "13129",
+"state": "GA",
+"name": "Gordon",
+"lat": 34.553,
+"lng": -84.901,
+"population": 57409
+},
+{
+"fips": "13131",
+"state": "GA",
+"name": "Grady",
+"lat": 30.831,
+"lng": -84.2331,
+"population": 0
+},
+{
+"fips": "13133",
+"state": "GA",
+"name": "Greene",
+"lat": 33.5715,
+"lng": -83.1506,
+"population": 0
+},
+{
+"fips": "13135",
+"state": "GA",
+"name": "Gwinnett",
+"lat": 33.9774,
+"lng": -84.124,
+"population": 957062
+},
+{
+"fips": "13137",
+"state": "GA",
+"name": "Habersham",
+"lat": 34.6819,
+"lng": -83.5125,
+"population": 0
+},
+{
+"fips": "13139",
+"state": "GA",
+"name": "Hall",
+"lat": 34.2994,
+"lng": -83.8523,
+"population": 203136
+},
+{
+"fips": "13141",
+"state": "GA",
+"name": "Hancock",
+"lat": 33.2309,
+"lng": -83.0,
+"population": 0
+},
+{
+"fips": "13143",
+"state": "GA",
+"name": "Haralson",
+"lat": 33.8149,
+"lng": -85.2233,
+"population": 37973
+},
+{
+"fips": "13145",
+"state": "GA",
+"name": "Harris",
+"lat": 32.7207,
+"lng": -85.0157,
+"population": 0
+},
+{
+"fips": "13147",
+"state": "GA",
+"name": "Hart",
+"lat": 34.4171,
+"lng": -82.9758,
+"population": 0
+},
+{
+"fips": "13149",
+"state": "GA",
+"name": "Heard",
+"lat": 33.3272,
+"lng": -85.1557,
+"population": 30383
+},
+{
+"fips": "13151",
+"state": "GA",
+"name": "Henry",
+"lat": 33.5035,
+"lng": -84.1766,
+"population": 242842
+},
+{
+"fips": "13153",
+"state": "GA",
+"name": "Houston",
+"lat": 32.4882,
+"lng": -83.6603,
+"population": 0
+},
+{
+"fips": "13155",
+"state": "GA",
+"name": "Irwin",
+"lat": 31.6188,
+"lng": -83.2808,
+"population": 0
+},
+{
+"fips": "13157",
+"state": "GA",
+"name": "Jackson",
+"lat": 34.1142,
+"lng": -83.5454,
+"population": 0
+},
+{
+"fips": "13159",
+"state": "GA",
+"name": "Jasper",
+"lat": 33.2871,
+"lng": -83.7373,
+"population": 0
+},
+{
+"fips": "13161",
+"state": "GA",
+"name": "Jeff Davis",
+"lat": 31.8576,
+"lng": -82.5408,
+"population": 0
+},
+{
+"fips": "13163",
+"state": "GA",
+"name": "Jefferson",
+"lat": 33.1193,
+"lng": -82.3782,
+"population": 0
+},
+{
+"fips": "13165",
+"state": "GA",
+"name": "Jenkins",
+"lat": 32.7892,
+"lng": -81.9347,
+"population": 0
+},
+{
+"fips": "13167",
+"state": "GA",
+"name": "Johnson",
+"lat": 32.706,
+"lng": -82.7187,
+"population": 0
+},
+{
+"fips": "13169",
+"state": "GA",
+"name": "Jones",
+"lat": 32.9926,
+"lng": -83.5109,
+"population": 0
+},
+{
+"fips": "13171",
+"state": "GA",
+"name": "Lamar",
+"lat": 33.0558,
+"lng": -84.1554,
+"population": 0
+},
+{
+"fips": "13173",
+"state": "GA",
+"name": "Lanier",
+"lat": 30.9707,
+"lng": -83.0463,
+"population": 0
+},
+{
+"fips": "13175",
+"state": "GA",
+"name": "Laurens",
+"lat": 32.4866,
+"lng": -82.9184,
+"population": 28726
+},
+{
+"fips": "13177",
+"state": "GA",
+"name": "Lee",
+"lat": 31.8396,
+"lng": -84.0076,
+"population": 0
+},
+{
+"fips": "13179",
+"state": "GA",
+"name": "Liberty",
+"lat": 31.7498,
+"lng": -81.3426,
+"population": 0
+},
+{
+"fips": "13181",
+"state": "GA",
+"name": "Lincoln",
+"lat": 33.7528,
+"lng": -82.4248,
+"population": 0
+},
+{
+"fips": "13183",
+"state": "GA",
+"name": "Long",
+"lat": 31.7599,
+"lng": -81.7014,
+"population": 0
+},
+{
+"fips": "13185",
+"state": "GA",
+"name": "Lowndes",
+"lat": 30.8714,
+"lng": -83.3394,
+"population": 44120
+},
+{
+"fips": "13187",
+"state": "GA",
+"name": "Lumpkin",
+"lat": 34.5835,
+"lng": -84.0015,
+"population": 0
+},
+{
+"fips": "13193",
+"state": "GA",
+"name": "Macon",
+"lat": 32.3334,
+"lng": -84.0693,
+"population": 12163
+},
+{
+"fips": "13195",
+"state": "GA",
+"name": "Madison",
+"lat": 34.1506,
+"lng": -83.2147,
+"population": 0
+},
+{
+"fips": "13197",
+"state": "GA",
+"name": "Marion",
+"lat": 32.314,
+"lng": -84.5477,
+"population": 9565
+},
+{
+"fips": "13189",
+"state": "GA",
+"name": "McDuffie",
+"lat": 33.514,
+"lng": -82.4334,
+"population": 0
+},
+{
+"fips": "13191",
+"state": "GA",
+"name": "McIntosh",
+"lat": 31.4851,
+"lng": -81.298,
+"population": 0
+},
+{
+"fips": "13199",
+"state": "GA",
+"name": "Meriwether",
+"lat": 33.0569,
+"lng": -84.6578,
+"population": 0
+},
+{
+"fips": "13201",
+"state": "GA",
+"name": "Miller",
+"lat": 31.152,
+"lng": -84.7449,
+"population": 0
+},
+{
+"fips": "13205",
+"state": "GA",
+"name": "Mitchell",
+"lat": 31.2079,
+"lng": -84.2272,
+"population": 0
+},
+{
+"fips": "13207",
+"state": "GA",
+"name": "Monroe",
+"lat": 33.0652,
+"lng": -83.8873,
+"population": 0
+},
+{
+"fips": "13209",
+"state": "GA",
+"name": "Montgomery",
+"lat": 32.1584,
+"lng": -82.5302,
+"population": 0
+},
+{
+"fips": "13211",
+"state": "GA",
+"name": "Morgan",
+"lat": 33.5661,
+"lng": -83.5353,
+"population": 0
+},
+{
+"fips": "13213",
+"state": "GA",
+"name": "Murray",
+"lat": 34.8333,
+"lng": -84.7664,
+"population": 0
+},
+{
+"fips": "13215",
+"state": "GA",
+"name": "Muscogee",
+"lat": 32.4796,
+"lng": -84.9001,
+"population": 0
+},
+{
+"fips": "13217",
+"state": "GA",
+"name": "Newton",
+"lat": 33.5492,
+"lng": -83.8132,
+"population": 0
+},
+{
+"fips": "13219",
+"state": "GA",
+"name": "Oconee",
+"lat": 33.8308,
+"lng": -83.4512,
+"population": 0
+},
+{
+"fips": "13221",
+"state": "GA",
+"name": "Oglethorpe",
+"lat": 33.8731,
+"lng": -83.0452,
+"population": 0
+},
+{
+"fips": "13223",
+"state": "GA",
+"name": "Paulding",
+"lat": 33.8404,
+"lng": -84.8396,
+"population": 168667
+},
+{
+"fips": "13225",
+"state": "GA",
+"name": "Peach",
+"lat": 32.5532,
+"lng": -83.8618,
+"population": 0
+},
+{
+"fips": "13227",
+"state": "GA",
+"name": "Pickens",
+"lat": 34.4714,
+"lng": -84.4655,
+"population": 26338
+},
+{
+"fips": "13229",
+"state": "GA",
+"name": "Pierce",
+"lat": 31.3643,
+"lng": -82.2169,
+"population": 0
+},
+{
+"fips": "13231",
+"state": "GA",
+"name": "Pike",
+"lat": 33.1037,
+"lng": -84.3902,
+"population": 0
+},
+{
+"fips": "13233",
+"state": "GA",
+"name": "Polk",
+"lat": 34.0183,
+"lng": -85.154,
+"population": 48828
+},
+{
+"fips": "13235",
+"state": "GA",
+"name": "Pulaski",
+"lat": 32.2525,
+"lng": -83.4565,
+"population": 0
+},
+{
+"fips": "13237",
+"state": "GA",
+"name": "Putnam",
+"lat": 33.2955,
+"lng": -83.371,
+"population": 0
+},
+{
+"fips": "13239",
+"state": "GA",
+"name": "Quitman",
+"lat": 31.8816,
+"lng": -85.0597,
+"population": 0
+},
+{
+"fips": "13241",
+"state": "GA",
+"name": "Rabun",
+"lat": 34.8726,
+"lng": -83.3597,
+"population": 0
+},
+{
+"fips": "13243",
+"state": "GA",
+"name": "Randolph",
+"lat": 31.7646,
+"lng": -84.7669,
+"population": 0
+},
+{
+"fips": "13245",
+"state": "GA",
+"name": "Richmond",
+"lat": 33.3688,
+"lng": -82.1063,
+"population": 0
+},
+{
+"fips": "13247",
+"state": "GA",
+"name": "Rockdale",
+"lat": 33.6716,
+"lng": -84.0434,
+"population": 109223
+},
+{
+"fips": "13249",
+"state": "GA",
+"name": "Schley",
+"lat": 32.287,
+"lng": -84.279,
+"population": 0
+},
+{
+"fips": "13251",
+"state": "GA",
+"name": "Screven",
+"lat": 32.7529,
+"lng": -81.5168,
+"population": 0
+},
+{
+"fips": "13253",
+"state": "GA",
+"name": "Seminole",
+"lat": 30.9513,
+"lng": -84.9353,
+"population": 0
+},
+{
+"fips": "13255",
+"state": "GA",
+"name": "Spalding",
+"lat": 33.2505,
+"lng": -84.3835,
+"population": 0
+},
+{
+"fips": "13257",
+"state": "GA",
+"name": "Stephens",
+"lat": 34.5762,
+"lng": -83.2703,
+"population": 0
+},
+{
+"fips": "13259",
+"state": "GA",
+"name": "Stewart",
+"lat": 32.1146,
+"lng": -84.908,
+"population": 0
+},
+{
+"fips": "13261",
+"state": "GA",
+"name": "Sumter",
+"lat": 32.0658,
+"lng": -84.2444,
+"population": 0
+},
+{
+"fips": "13263",
+"state": "GA",
+"name": "Talbot",
+"lat": 32.6342,
+"lng": -84.5559,
+"population": 0
+},
+{
+"fips": "13265",
+"state": "GA",
+"name": "Taliaferro",
+"lat": 33.6003,
+"lng": -82.8764,
+"population": 0
+},
+{
+"fips": "13267",
+"state": "GA",
+"name": "Tattnall",
+"lat": 31.9766,
+"lng": -81.9997,
+"population": 0
+},
+{
+"fips": "13269",
+"state": "GA",
+"name": "Taylor",
+"lat": 32.5532,
+"lng": -84.2171,
+"population": 7679
+},
+{
+"fips": "13271",
+"state": "GA",
+"name": "Telfair",
+"lat": 31.9587,
+"lng": -82.9305,
+"population": 0
+},
+{
+"fips": "13273",
+"state": "GA",
+"name": "Terrell",
+"lat": 31.7528,
+"lng": -84.442,
+"population": 0
+},
+{
+"fips": "13275",
+"state": "GA",
+"name": "Thomas",
+"lat": 30.7895,
+"lng": -83.9724,
+"population": 48491
+},
+{
+"fips": "13277",
+"state": "GA",
+"name": "Tift",
+"lat": 31.4495,
+"lng": -83.5043,
+"population": 41631
+},
+{
+"fips": "13279",
+"state": "GA",
+"name": "Toombs",
+"lat": 32.1151,
+"lng": -82.3907,
+"population": 0
+},
+{
+"fips": "13281",
+"state": "GA",
+"name": "Towns",
+"lat": 34.8404,
+"lng": -83.7174,
+"population": 0
+},
+{
+"fips": "13283",
+"state": "GA",
+"name": "Treutlen",
+"lat": 32.3781,
+"lng": -82.5163,
+"population": 0
+},
+{
+"fips": "13285",
+"state": "GA",
+"name": "Troup",
+"lat": 33.0716,
+"lng": -85.1109,
+"population": 69351
+},
+{
+"fips": "13287",
+"state": "GA",
+"name": "Turner",
+"lat": 31.7295,
+"lng": -83.6027,
+"population": 0
+},
+{
+"fips": "13289",
+"state": "GA",
+"name": "Twiggs",
+"lat": 32.7446,
+"lng": -83.4585,
+"population": 0
+},
+{
+"fips": "13291",
+"state": "GA",
+"name": "Union",
+"lat": 34.8784,
+"lng": -83.997,
+"population": 0
+},
+{
+"fips": "13293",
+"state": "GA",
+"name": "Upson",
+"lat": 32.8657,
+"lng": -84.2951,
+"population": 0
+},
+{
+"fips": "13295",
+"state": "GA",
+"name": "Walker",
+"lat": 34.7773,
+"lng": -85.2275,
+"population": 67789
+},
+{
+"fips": "13297",
+"state": "GA",
+"name": "Walton",
+"lat": 33.7834,
+"lng": -83.8085,
+"population": 0
+},
+{
+"fips": "13299",
+"state": "GA",
+"name": "Ware",
+"lat": 31.0218,
+"lng": -82.4101,
+"population": 0
+},
+{
+"fips": "13301",
+"state": "GA",
+"name": "Warren",
+"lat": 33.4788,
+"lng": -82.6329,
+"population": 0
+},
+{
+"fips": "13303",
+"state": "GA",
+"name": "Washington",
+"lat": 32.9962,
+"lng": -82.7724,
+"population": 0
+},
+{
+"fips": "13305",
+"state": "GA",
+"name": "Wayne",
+"lat": 31.6,
+"lng": -81.9258,
+"population": 0
+},
+{
+"fips": "13307",
+"state": "GA",
+"name": "Webster",
+"lat": 32.0186,
+"lng": -84.552,
+"population": 0
+},
+{
+"fips": "13309",
+"state": "GA",
+"name": "Wheeler",
+"lat": 32.1299,
+"lng": -82.7279,
+"population": 0
+},
+{
+"fips": "13311",
+"state": "GA",
+"name": "White",
+"lat": 34.7376,
+"lng": -83.7273,
+"population": 0
+},
+{
+"fips": "13313",
+"state": "GA",
+"name": "Whitfield",
+"lat": 34.8826,
+"lng": -84.929,
+"population": 0
+},
+{
+"fips": "13315",
+"state": "GA",
+"name": "Wilcox",
+"lat": 31.9651,
+"lng": -83.4109,
+"population": 0
+},
+{
+"fips": "13317",
+"state": "GA",
+"name": "Wilkes",
+"lat": 33.7199,
+"lng": -82.7186,
+"population": 0
+},
+{
+"fips": "13319",
+"state": "GA",
+"name": "Wilkinson",
+"lat": 32.8272,
+"lng": -83.1634,
+"population": 0
+},
+{
+"fips": "13321",
+"state": "GA",
+"name": "Worth",
+"lat": 31.5911,
+"lng": -83.9,
+"population": 0
+}
+]

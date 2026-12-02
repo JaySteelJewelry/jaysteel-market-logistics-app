@@ -1,0 +1,649 @@
+[
+  {
+    "name": "UNF Events",
+    "url": "https://events.unf.edu",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "FSCJ Events",
+    "url": "https://events.fscj.edu",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Stetson University (Engage)",
+    "url": "https://stetson.campuslabs.com/engage/events.rss",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "University of Florida (Engage)",
+    "url": "https://ufl.campuslabs.com/engage/events.rss",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "UCF (Engage)",
+    "url": "https://ucf.campuslabs.com/engage/events.rss",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "FAU (Engage)",
+    "url": "https://fau.campuslabs.com/engage/events.rss",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "FIU (Engage)",
+    "url": "https://fiu.campuslabs.com/engage/events.rss",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Miami Dade College (Engage)",
+    "url": "https://mdc.campuslabs.com/engage/events.rss",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Seminole State (Engage)",
+    "url": "https://seminolestate.campuslabs.com/engage/events.rss",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Palm Beach State (Engage)",
+    "url": "https://palmbeachstate.campuslabs.com/engage/events.rss",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Georgia Tech (Engage)",
+    "url": "https://gatech.campuslabs.com/engage/events.rss",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "UGA (Engage)",
+    "url": "https://uga.campuslabs.com/engage/events.rss",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Georgia State (Engage)",
+    "url": "https://gsu.campuslabs.com/engage/events.rss",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Kennesaw State (Engage)",
+    "url": "https://kennesaw.campuslabs.com/engage/events.rss",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Georgia College (Engage)",
+    "url": "https://gcsu.campuslabs.com/engage/events.rss",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Columbus State (Engage)",
+    "url": "https://columbusstate.campuslabs.com/engage/events.rss",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "North Georgia (Engage)",
+    "url": "https://ung.campuslabs.com/engage/events.rss",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "City of Jacksonville Beach",
+    "url": "https://www.jacksonvillebeach.org",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "City of Fernandina Beach",
+    "url": "https://www.fbfl.us",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Nassau County",
+    "url": "https://www.nassaucountyfl.com",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "City of Green Cove Springs",
+    "url": "https://www.greencovesprings.com",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "City of St. Augustine",
+    "url": "https://www.citystaug.com",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "City of St. Augustine Beach",
+    "url": "https://www.staugbch.com",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "City of Palatka",
+    "url": "https://www.palatka-fl.gov",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "City of Flagler Beach",
+    "url": "https://www.cityofflaglerbeach.com",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "City of Bunnell",
+    "url": "https://www.bunnellcity.us",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "City of Daytona Beach",
+    "url": "https://www.codb.us",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "City of Ormond Beach",
+    "url": "https://www.ormondbeach.org",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "City of Port Orange",
+    "url": "https://www.port-orange.org",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "City of New Smyrna Beach",
+    "url": "https://www.cityofnsb.com",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "City of DeLand",
+    "url": "https://www.deland.org",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "City of Palm Coast",
+    "url": "https://www.palmcoast.gov",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Clay County (Explore Clay)",
+    "url": "https://exploreclay.com",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Volusia County",
+    "url": "https://www.volusia.org/resources/eventfeed.php",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "City of Fort Myers",
+    "url": "https://www.cityftmyers.com",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "City of Hollywood",
+    "url": "https://www.hollywoodfl.org",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "City of Boca Raton",
+    "url": "https://www.myboca.us",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "City of Destin",
+    "url": "https://www.cityofdestin.com",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "City of Pensacola",
+    "url": "https://www.cityofpensacola.com",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "City of Vero Beach",
+    "url": "https://www.covb.org",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Athens-Clarke County",
+    "url": "https://www.accgov.com",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "City of Augusta",
+    "url": "https://www.augustaga.gov",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "City of Savannah",
+    "url": "https://www.savannahga.gov",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "City of Gainesville GA",
+    "url": "https://www.gainesville.org",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "City of Lawrenceville",
+    "url": "https://www.lawrencevillega.org",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "City of Marietta",
+    "url": "https://www.mariettaga.gov",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "City of Hinesville",
+    "url": "https://www.cityofhinesville.org",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "VendorsMap: Jacksonville",
+    "url": "https://vendorsmap.com/cities/jacksonville-fl",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "VendorsMap: St. Augustine",
+    "url": "https://vendorsmap.com/cities/st-augustine",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "VendorsMap: Orlando",
+    "url": "https://vendorsmap.com/cities/orlando-fl",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "VendorsMap: Tampa",
+    "url": "https://vendorsmap.com/cities/tampa-fl",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "VendorsMap: Miami",
+    "url": "https://vendorsmap.com/cities/miami-fl",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "VendorsMap: Atlanta",
+    "url": "https://vendorsmap.com/cities/atlanta-ga",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "VendorsMap: Savannah",
+    "url": "https://vendorsmap.com/cities/savannah-ga",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "VendorsMap: Athens",
+    "url": "https://vendorsmap.com/cities/athens-ga",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "VendorsMap: Augusta",
+    "url": "https://vendorsmap.com/cities/augusta-ga",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "VendorsMap: Brunswick",
+    "url": "https://vendorsmap.com/cities/brunswick-ga",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "AllEvents: Florida",
+    "url": "https://www.allevents.in/florida/",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "AllEvents: Georgia",
+    "url": "https://www.allevents.in/georgia/",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Search: FL college & campus markets",
+    "url": "college markets",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Search: FL tabling calls",
+    "url": "vendor tabling",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Search: FL community markets",
+    "url": "community market vendor",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Search: FL maker markets",
+    "url": "maker market vendor application",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Search: FL holiday markets",
+    "url": "holiday market vendor application",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Search: FL farmers markets",
+    "url": "farmers market vendor application",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Search: FL craft fairs",
+    "url": "craft fair vendor application",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Search: GA college & campus markets",
+    "url": "college market vendor",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Search: GA tabling calls",
+    "url": "campus vendor tabling",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Search: GA community markets",
+    "url": "community market vendor application",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Search: GA holiday markets",
+    "url": "holiday market vendor application",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Search: GA farmers markets",
+    "url": "farmers market vendor application",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Search: Jacksonville markets",
+    "url": "Jacksonville FL market vendor application",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Search: Orlando markets",
+    "url": "Orlando FL market vendor application",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Search: Tampa bay markets",
+    "url": "Tampa FL market vendor booth application",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Search: south Florida markets",
+    "url": "South Florida market vendor application pop up",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Search: Atlanta markets",
+    "url": "Atlanta GA market vendor application",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Search: Savannah markets",
+    "url": "Savannah GA market vendor application",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Search: Augusta markets",
+    "url": "Augusta GA vendor market application",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Search: college market days GA",
+    "url": "Georgia college market day vendor application",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "Verified by Tab (organizer pages, statewide)",
+    "url": "data/opportunities_vetted.json",
+    "kind": "web",
+    "status": "ok"
+  },
+  {
+    "name": "DeKalb County, GA",
+    "url": "https://www.dekalbcountyga.gov",
+    "kind": "sitemap",
+    "state": "GA",
+    "status": "ok"
+  },
+  {
+    "name": "Athens-Clarke County, GA",
+    "url": "https://www.athensclarkecounty.com",
+    "kind": "sitemap",
+    "state": "GA",
+    "status": "ok"
+  },
+  {
+    "name": "Fulton County, GA",
+    "url": "https://www.fultoncountyga.gov",
+    "kind": "sitemap",
+    "state": "GA",
+    "status": "ok"
+  },
+  {
+    "name": "Columbia County, GA",
+    "url": "https://www.columbiacountyga.gov",
+    "kind": "sitemap",
+    "state": "GA",
+    "status": "ok"
+  },
+  {
+    "name": "Macon-Bibb County, GA",
+    "url": "https://www.maconbibb.us",
+    "kind": "sitemap",
+    "state": "GA",
+    "status": "ok"
+  },
+  {
+    "name": "Gwinnett County, GA",
+    "url": "https://www.gwinnettcounty.com",
+    "kind": "sitemap",
+    "state": "GA",
+    "status": "ok"
+  },
+  {
+    "name": "City of Jacksonville, FL",
+    "url": "https://www.jacksonville.gov",
+    "kind": "sitemap",
+    "state": "FL",
+    "status": "ok"
+  },
+  {
+    "name": "City of Orlando, FL",
+    "url": "https://www.orlando.gov",
+    "kind": "sitemap",
+    "state": "FL",
+    "status": "ok"
+  },
+  {
+    "name": "City of Gainesville, FL",
+    "url": "https://www.gainesvillefl.gov",
+    "kind": "sitemap",
+    "state": "FL",
+    "status": "ok"
+  },
+  {
+    "name": "City of Fort Lauderdale, FL",
+    "url": "https://www.fortlauderdale.gov",
+    "kind": "sitemap",
+    "state": "FL",
+    "status": "ok"
+  },
+  {
+    "name": "City of Sarasota, FL",
+    "url": "https://www.sarasotafl.gov",
+    "kind": "sitemap",
+    "state": "FL",
+    "status": "ok"
+  },
+  {
+    "name": "City of Clearwater, FL",
+    "url": "https://www.clearwaterfl.gov",
+    "kind": "sitemap",
+    "state": "FL",
+    "status": "ok"
+  },
+  {
+    "name": "City of St. Petersburg, FL",
+    "url": "https://www.stpete.org",
+    "kind": "sitemap",
+    "state": "FL",
+    "status": "ok"
+  },
+  {
+    "name": "Splash Festivals vendor calls",
+    "url": "https://www.splashfestivals.com/become-a-vendor",
+    "kind": "vendor",
+    "state": "GA",
+    "status": "ok"
+  },
+  {
+    "name": "The Maker Porch fair directory",
+    "url": "https://themakerporch.com/pages/craft-fairs-events",
+    "kind": "vendor",
+    "state": "GA",
+    "status": "ok"
+  },
+  {
+    "name": "Georgia Renaissance Festival vendors",
+    "url": "https://www.garenfest.com/beavendor",
+    "kind": "vendor",
+    "state": "GA",
+    "status": "ok"
+  },
+  {
+    "name": "AFFPS festival applications",
+    "url": "https://www.affps.com",
+    "kind": "vendor",
+    "state": "GA",
+    "status": "ok"
+  },
+  {
+    "name": "Gwinnett County Fair vendors",
+    "url": "https://www.gwinnettcountyfair.com/p/getconnected/how-to-become-a-fair-vendor",
+    "kind": "vendor",
+    "state": "GA",
+    "status": "ok"
+  },
+  {
+    "name": "Eventeny vendor applications",
+    "url": "https://www.eventeny.com/events/applications/",
+    "kind": "vendor",
+    "status": "ok"
+  },
+  {
+    "name": "Florida Art & Craft Expo vendors",
+    "url": "https://www.artandcraftexpo.com/exhibitor-schedule",
+    "kind": "vendor",
+    "state": "FL",
+    "status": "ok"
+  },
+  {
+    "name": "Florida Strawberry Festival vendors",
+    "url": "https://flstrawberryfestival.com/vendors-exhibitors-concessionaires",
+    "kind": "vendor",
+    "state": "FL",
+    "status": "ok"
+  },
+  {
+    "name": "Sarasota County Fair vendors",
+    "url": "https://www.sarasotafair.com/p/getconnected/food-vendor-information",
+    "kind": "vendor",
+    "state": "FL",
+    "status": "ok"
+  },
+  {
+    "name": "Clay County Fair vendors",
+    "url": "https://www.claycountyfair.org/p/getinvolved/interested-in-becoming-a-fair-vendor",
+    "kind": "vendor",
+    "state": "FL",
+    "status": "ok"
+  },
+  {
+    "name": "Florida River Fest vendors",
+    "url": "https://www.riverfestfl.com/vendors",
+    "kind": "vendor",
+    "state": "FL",
+    "status": "ok"
+  }
+]
