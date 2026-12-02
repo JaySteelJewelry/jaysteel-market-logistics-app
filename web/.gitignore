@@ -48,3 +48,6 @@ next-env.d.ts
 
 # allow the documented env template
 !.env.example
+
+# local review screenshots (design passes), kept on disk only
+/artifacts/
