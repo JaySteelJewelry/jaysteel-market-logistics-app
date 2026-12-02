@@ -1,0 +1,43 @@
+name: VendorScout scheduled jobs
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger agent sweep
+        env:
+          APP_URL: ${{ secrets.VENDORSCOUT_APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$APP_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "Set repository secrets VENDORSCOUT_APP_URL and CRON_SECRET to enable scheduled sweeps."
+            exit 0
+          fi
+          curl --fail --silent --show-error \
+            -X POST "${APP_URL%/}/api/cron/scan" \
+            -H "x-cron-secret: ${CRON_SECRET}" \
+            -H "content-type: application/json" \
+            -d '{}'
+
+      - name: Send deadline digests
+        env:
+          APP_URL: ${{ secrets.VENDORSCOUT_APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$APP_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "Set repository secrets VENDORSCOUT_APP_URL and CRON_SECRET to enable deadline alerts."
+            exit 0
+          fi
+          curl --fail --silent --show-error \
+            -X POST "${APP_URL%/}/api/cron/alerts" \
+            -H "x-cron-secret: ${CRON_SECRET}" \
+            -H "content-type: application/json" \
+            -d '{}'
