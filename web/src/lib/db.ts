@@ -2,28 +2,57 @@ import "server-only";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { DatabaseSync } from "node:sqlite";
+import { AsyncLocalStorage } from "node:async_hooks";
+import { createClient, type Client, type ResultSet, type Transaction } from "@libsql/client";
 import counties from "@/data/counties.json";
 import sources from "@/data/sources.json";
 
 export type SqlValue = string | number | null;
 export type Row = Record<string, SqlValue>;
 
-let _db: DatabaseSync | null = null;
+type Statement = { sql: string; args: SqlValue[] };
+/** Both a Client and a Transaction can run a statement. */
+type Executor = { execute(stmt: Statement): Promise<ResultSet> };
+
+let _client: Client | null = null;
 let _ready: Promise<void> | null = null;
 
-function open(): DatabaseSync {
-  if (_db) return _db;
+/**
+ * Writes issued inside `transaction()` must land on that transaction's
+ * connection, so the helpers consult this instead of the shared client.
+ */
+const activeTransaction = new AsyncLocalStorage<Transaction>();
+
+/**
+ * Turso when TURSO_DATABASE_URL is set, otherwise a local SQLite file. The
+ * file URL keeps `npm run dev` and the tests working with no credentials.
+ */
+function databaseUrl(): string {
+  const remote = process.env.TURSO_DATABASE_URL?.trim();
+  if (remote) return remote;
   const file =
     process.env.VENDORSCOUT_DB ??
     path.join(process.cwd(), ".data", "vendorscout.db");
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  const db = new DatabaseSync(file);
-  db.exec("PRAGMA journal_mode = WAL;");
-  db.exec("PRAGMA busy_timeout = 5000;");
-  db.exec("PRAGMA foreign_keys = ON;");
-  _db = db;
-  return db;
+  return file.startsWith("file:") ? file : `file:${path.resolve(file)}`;
+}
+
+function isLocal(url: string): boolean {
+  return url.startsWith("file:");
+}
+
+function open(): Client {
+  if (_client) return _client;
+  const url = databaseUrl();
+  if (isLocal(url)) {
+    fs.mkdirSync(path.dirname(url.slice("file:".length)), { recursive: true });
+  }
+  _client = createClient({
+    url,
+    authToken: isLocal(url)
+      ? undefined
+      : process.env.TURSO_AUTH_TOKEN?.trim() || undefined,
+  });
+  return _client;
 }
 
 const SCHEMA = `
@@ -284,107 +313,141 @@ function inferSourceState(name: string, url: string): string | null {
 
 async function bootstrap(): Promise<void> {
   const db = open();
-  db.exec(SCHEMA);
+  // Remote libSQL owns its journal and locking settings; these only apply to
+  // the local file.
+  if (isLocal(databaseUrl())) {
+    await db.executeMultiple(
+      "PRAGMA journal_mode = WAL;\nPRAGMA busy_timeout = 5000;\nPRAGMA foreign_keys = ON;",
+    );
+  }
+  await db.executeMultiple(SCHEMA);
 
   // Existing databases predate newer columns, so add them in place.
   const sourceColumns = new Set(
-    (db.prepare("PRAGMA table_info(sources)").all() as { name: string }[]).map((c) => c.name),
+    (await db.execute("PRAGMA table_info(sources)")).rows.map((c) =>
+      String(c.name),
+    ),
   );
   if (!sourceColumns.has("checks")) {
-    db.exec("ALTER TABLE sources ADD COLUMN checks INTEGER NOT NULL DEFAULT 0");
+    await db.execute(
+      "ALTER TABLE sources ADD COLUMN checks INTEGER NOT NULL DEFAULT 0",
+    );
   }
 
   const pageColumns = new Set(
-    (db.prepare("PRAGMA table_info(page_cache)").all() as { name: string }[]).map((c) => c.name),
+    (await db.execute("PRAGMA table_info(page_cache)")).rows.map((c) =>
+      String(c.name),
+    ),
   );
   if (!pageColumns.has("failure")) {
-    db.exec("ALTER TABLE page_cache ADD COLUMN failure TEXT NOT NULL DEFAULT ''");
+    await db.execute(
+      "ALTER TABLE page_cache ADD COLUMN failure TEXT NOT NULL DEFAULT ''",
+    );
     // Rows from the one-hour era do not record a cause; keep their old window.
     if (pageColumns.has("failed")) {
-      db.exec("UPDATE page_cache SET failure = 'transient' WHERE failed = 1");
+      await db.execute(
+        "UPDATE page_cache SET failure = 'transient' WHERE failed = 1",
+      );
     }
   }
   if (!pageColumns.has("retry_after")) {
-    db.exec("ALTER TABLE page_cache ADD COLUMN retry_after INTEGER NOT NULL DEFAULT 0");
+    await db.execute(
+      "ALTER TABLE page_cache ADD COLUMN retry_after INTEGER NOT NULL DEFAULT 0",
+    );
   }
 
   // Parks and probation counters are per workspace now. Clear the legacy global
   // parks once, or every workspace would inherit one tenant's dead sources.
-  const parksMigrated = db
-    .prepare("SELECT value FROM meta WHERE key = ?")
-    .get("migrate:workspace-parks");
-  if (!parksMigrated) {
-    db.exec(
+  const parksMigrated = await db.execute({
+    sql: "SELECT value FROM meta WHERE key = ?",
+    args: ["migrate:workspace-parks"],
+  });
+  if (parksMigrated.rows.length === 0) {
+    await db.execute(
       "UPDATE sources SET active = 1, checks = 0, last_status = NULL WHERE active = 0 OR last_status IN ('challenged', 'retrial')",
     );
-    db.prepare("INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)").run(
-      "migrate:workspace-parks",
-      new Date().toISOString(),
-    );
+    await db.execute({
+      sql: "INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)",
+      args: ["migrate:workspace-parks", new Date().toISOString()],
+    });
   }
 
   // Probation counters are per workspace too. The registry keeps neutral
   // defaults, or a fresh tenant would inherit another tenant's lead history and
   // never park a source that had already paid off somewhere else.
-  const countersMigrated = db
-    .prepare("SELECT value FROM meta WHERE key = ?")
-    .get("migrate:workspace-counters");
-  if (!countersMigrated) {
-    db.exec(
+  const countersMigrated = await db.execute({
+    sql: "SELECT value FROM meta WHERE key = ?",
+    args: ["migrate:workspace-counters"],
+  });
+  if (countersMigrated.rows.length === 0) {
+    await db.execute(
       "UPDATE sources SET active = 1, checks = 0, items_found = 0, last_status = NULL, last_checked_at = NULL",
     );
-    db.prepare("INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)").run(
-      "migrate:workspace-counters",
-      new Date().toISOString(),
+    await db.execute({
+      sql: "INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)",
+      args: ["migrate:workspace-counters", new Date().toISOString()],
+    });
+  }
+
+  const seeded = await db.execute({
+    sql: "SELECT value FROM meta WHERE key = ?",
+    args: ["seed:counties"],
+  });
+  if (seeded.rows.length === 0) {
+    // One batch is one round trip; against Turso the per-row loop would be a
+    // round trip per county.
+    await db.batch(
+      counties.map((c) => ({
+        sql: "INSERT OR IGNORE INTO counties (fips, state, name, lat, lng, population) VALUES (?, ?, ?, ?, ?, ?)",
+        args: [c.fips, c.state, c.name, c.lat, c.lng, c.population ?? 0],
+      })),
+      "write",
+    );
+    await db.execute({
+      sql: "INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)",
+      args: ["seed:counties", new Date().toISOString()],
+    });
+  }
+
+  // Sources are upserted by URL on every boot so new registries reach existing
+  // DBs. Reading their state once keeps that to two round trips, not one per
+  // source.
+  const existingStates = new Map<string, string | null>();
+  for (const row of (await db.execute("SELECT url, state FROM sources")).rows) {
+    existingStates.set(
+      String(row.url),
+      row.state === null ? null : String(row.state),
     );
   }
 
-  const seeded = db
-    .prepare("SELECT value FROM meta WHERE key = ?")
-    .get("seed:counties");
-  if (!seeded) {
-    const insert = db.prepare(
-      "INSERT OR IGNORE INTO counties (fips, state, name, lat, lng, population) VALUES (?, ?, ?, ?, ?, ?)",
-    );
-    db.exec("BEGIN");
-    try {
-      for (const c of counties) {
-        insert.run(c.fips, c.state, c.name, c.lat, c.lng, c.population ?? 0);
-      }
-      db.exec("COMMIT");
-    } catch (err) {
-      db.exec("ROLLBACK");
-      throw err;
-    }
-    db.prepare("INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)").run(
-      "seed:counties",
-      new Date().toISOString(),
-    );
-  }
-
-  // Sources are upserted by URL on every boot so new registries reach existing DBs.
-  const findSource = db.prepare("SELECT state FROM sources WHERE url = ?");
-  const insertSource = db.prepare(
-    "INSERT OR IGNORE INTO sources (id, name, url, kind, state) VALUES (?, ?, ?, ?, ?)",
-  );
-  const backfillState = db.prepare("UPDATE sources SET state = ? WHERE url = ? AND state IS NULL");
+  const writes: Statement[] = [];
   for (const raw of sources) {
     const s = raw as { name: string; url: string; kind?: string; state?: string };
     const state = s.state ?? inferSourceState(s.name, s.url);
-    const existing = findSource.get(s.url) as { state: string | null } | undefined;
-    if (existing) {
-      if (!existing.state && state) backfillState.run(state, s.url);
+    const existing = existingStates.get(s.url);
+    if (existingStates.has(s.url)) {
+      if (!existing && state) {
+        writes.push({
+          sql: "UPDATE sources SET state = ? WHERE url = ? AND state IS NULL",
+          args: [state, s.url],
+        });
+      }
       continue;
     }
-    insertSource.run(
-      `src_${crypto.createHash("sha1").update(s.url).digest("hex").slice(0, 12)}`,
-      s.name,
-      s.url,
-      s.kind || "web",
-      state,
-    );
+    writes.push({
+      sql: "INSERT OR IGNORE INTO sources (id, name, url, kind, state) VALUES (?, ?, ?, ?, ?)",
+      args: [
+        `src_${crypto.createHash("sha1").update(s.url).digest("hex").slice(0, 12)}`,
+        s.name,
+        s.url,
+        s.kind || "web",
+        state,
+      ],
+    });
   }
+  if (writes.length > 0) await db.batch(writes, "write");
 }
+
 
 export function ready(): Promise<void> {
   if (!_ready) {
@@ -396,39 +459,39 @@ export function ready(): Promise<void> {
   return _ready;
 }
 
+async function executor(): Promise<Executor> {
+  await ready();
+  return activeTransaction.getStore() ?? open();
+}
+
 export async function all<T = Row>(
   sql: string,
   params: SqlValue[] = [],
 ): Promise<T[]> {
-  await ready();
-  const rows = open()
-    .prepare(sql)
-    .all(...params) as unknown as T[];
-  // node:sqlite returns null-prototype objects; React server→client serialization
-  // requires plain objects.
-  return rows.map((row) => ({ ...row }));
+  const db = await executor();
+  const result = await db.execute({ sql, args: params });
+  // libSQL rows carry extra types (bigint, ArrayBuffer); React server→client
+  // serialization requires plain objects.
+  return result.rows.map((row) => ({ ...row })) as unknown as T[];
 }
 
 export async function first<T = Row>(
   sql: string,
   params: SqlValue[] = [],
 ): Promise<T | null> {
-  await ready();
-  const row = open()
-    .prepare(sql)
-    .get(...params);
-  return row ? ({ ...row } as T) : null;
+  const db = await executor();
+  const result = await db.execute({ sql, args: params });
+  const row = result.rows[0];
+  return row ? ({ ...row } as unknown as T) : null;
 }
 
 export async function run(
   sql: string,
   params: SqlValue[] = [],
 ): Promise<{ changes: number }> {
-  await ready();
-  const res = open()
-    .prepare(sql)
-    .run(...params);
-  return { changes: Number(res.changes ?? 0) };
+  const db = await executor();
+  const result = await db.execute({ sql, args: params });
+  return { changes: Number(result.rowsAffected ?? 0) };
 }
 
 export async function count(
@@ -441,20 +504,25 @@ export async function count(
 
 /** Run a set of statements atomically. */
 export async function transaction<T>(fn: () => Promise<T>): Promise<T> {
+  // A nested call joins the open transaction: a second write transaction would
+  // deadlock against the first.
+  if (activeTransaction.getStore()) return fn();
+
   await ready();
-  const db = open();
-  db.exec("BEGIN IMMEDIATE");
+  const tx = await open().transaction("write");
   try {
-    const result = await fn();
-    db.exec("COMMIT");
+    const result = await activeTransaction.run(tx, fn);
+    await tx.commit();
     return result;
   } catch (err) {
     try {
-      db.exec("ROLLBACK");
+      await tx.rollback();
     } catch {
       /* ignore */
     }
     throw err;
+  } finally {
+    tx.close();
   }
 }
 
