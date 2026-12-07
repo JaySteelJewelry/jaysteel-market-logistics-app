@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T20:31Z",
+ "updated": "2026-12-07T08:12Z",
  "refresh": "every 6 hours (GitHub Actions), not live",
  "coverage": "Florida + Georgia statewide (colleges, cities, counties, marketplaces, web search)",
  "sources": [
@@ -12,7 +12,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "FSCJ Events",
@@ -23,7 +23,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Stetson University (Engage)",
@@ -34,7 +34,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "University of Florida (Engage)",
@@ -45,7 +45,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "UCF (Engage)",
@@ -56,7 +56,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "FAU (Engage)",
@@ -67,7 +67,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "FIU (Engage)",
@@ -78,7 +78,7 @@
    "ok": true,
    "items": 5,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Miami Dade College (Engage)",
@@ -89,7 +89,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Seminole State (Engage)",
@@ -100,7 +100,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Palm Beach State (Engage)",
@@ -111,7 +111,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Georgia Tech (Engage)",
@@ -122,7 +122,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "UGA (Engage)",
@@ -133,7 +133,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Georgia State (Engage)",
@@ -144,7 +144,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Kennesaw State (Engage)",
@@ -155,7 +155,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Georgia College (Engage)",
@@ -166,7 +166,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Columbus State (Engage)",
@@ -177,7 +177,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "North Georgia (Engage)",
@@ -188,7 +188,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "City of Jacksonville Beach",
@@ -199,7 +199,9 @@
    "ok": true,
    "items": 2,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "stale": true,
+   "lastOk": "2026-12-06T20:31Z",
+   "note": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "source": "City of Fernandina Beach",
@@ -210,7 +212,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Nassau County",
@@ -221,7 +223,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "City of Green Cove Springs",
@@ -232,7 +234,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "City of St. Augustine",
@@ -243,7 +245,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "City of St. Augustine Beach",
@@ -254,7 +256,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "City of Palatka",
@@ -265,7 +267,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "City of Flagler Beach",
@@ -276,7 +278,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "City of Bunnell",
@@ -287,7 +289,9 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "stale": true,
+   "lastOk": "2026-12-06T20:31Z",
+   "note": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "source": "City of Daytona Beach",
@@ -298,7 +302,7 @@
    "ok": true,
    "items": 2,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "City of Ormond Beach",
@@ -309,7 +313,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "City of Port Orange",
@@ -320,7 +324,9 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "stale": true,
+   "lastOk": "2026-12-06T20:31Z",
+   "note": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "source": "City of New Smyrna Beach",
@@ -331,7 +337,7 @@
    "ok": true,
    "items": 5,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "City of DeLand",
@@ -342,7 +348,9 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "stale": true,
+   "lastOk": "2026-12-06T20:31Z",
+   "note": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "source": "City of Palm Coast",
@@ -353,7 +361,7 @@
    "ok": true,
    "items": 2,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Clay County (Explore Clay)",
@@ -362,7 +370,7 @@
    "county": "Clay",
    "url": "https://exploreclay.com",
    "ok": true,
-   "items": 22,
+   "items": 19,
    "error": null,
    "stale": true,
    "lastOk": "2026-12-05T20:29Z",
@@ -377,7 +385,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "City of Fort Myers",
@@ -388,7 +396,7 @@
    "ok": true,
    "items": 3,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "City of Hollywood",
@@ -399,7 +407,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "City of Boca Raton",
@@ -410,7 +418,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "City of Destin",
@@ -421,7 +429,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "City of Pensacola",
@@ -432,7 +440,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "City of Vero Beach",
@@ -443,7 +451,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Athens-Clarke County",
@@ -454,7 +462,7 @@
    "ok": true,
    "items": 4,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "City of Augusta",
@@ -465,7 +473,9 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "stale": true,
+   "lastOk": "2026-12-06T20:31Z",
+   "note": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "source": "City of Savannah",
@@ -476,7 +486,7 @@
    "ok": true,
    "items": 5,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "City of Gainesville GA",
@@ -487,7 +497,9 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "stale": true,
+   "lastOk": "2026-12-06T20:31Z",
+   "note": "HTTPError: HTTP Error 503: Service Unavailable"
   },
   {
    "source": "City of Lawrenceville",
@@ -496,9 +508,9 @@
    "county": "Gwinnett",
    "url": "https://www.lawrencevillega.org",
    "ok": true,
-   "items": 11,
+   "items": 10,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "City of Marietta",
@@ -509,7 +521,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "City of Hinesville",
@@ -520,7 +532,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "VendorsMap: Jacksonville",
@@ -531,7 +543,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "VendorsMap: St. Augustine",
@@ -542,7 +554,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "VendorsMap: Orlando",
@@ -553,7 +565,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "VendorsMap: Tampa",
@@ -564,7 +576,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "VendorsMap: Miami",
@@ -575,7 +587,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "VendorsMap: Atlanta",
@@ -586,7 +598,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "VendorsMap: Savannah",
@@ -597,7 +609,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "VendorsMap: Athens",
@@ -608,7 +620,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "VendorsMap: Augusta",
@@ -619,7 +631,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "VendorsMap: Brunswick",
@@ -630,7 +642,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "AllEvents: Florida",
@@ -641,7 +653,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "AllEvents: Georgia",
@@ -652,7 +664,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Search: FL college & campus markets",
@@ -661,9 +673,9 @@
    "county": "Jacksonville",
    "url": "college markets",
    "ok": true,
-   "items": 3,
+   "items": 1,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Search: FL tabling calls",
@@ -672,9 +684,9 @@
    "county": "",
    "url": "vendor tabling",
    "ok": true,
-   "items": 3,
+   "items": 1,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Search: FL community markets",
@@ -685,7 +697,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Search: FL maker markets",
@@ -696,7 +708,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Search: FL holiday markets",
@@ -707,7 +719,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Search: FL farmers markets",
@@ -718,7 +730,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Search: FL craft fairs",
@@ -729,7 +741,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Search: GA college & campus markets",
@@ -740,7 +752,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Search: GA tabling calls",
@@ -751,7 +763,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Search: GA community markets",
@@ -762,7 +774,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Search: GA holiday markets",
@@ -773,7 +785,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Search: GA farmers markets",
@@ -784,7 +796,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Search: Jacksonville markets",
@@ -795,7 +807,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Search: Orlando markets",
@@ -806,7 +818,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Search: Tampa bay markets",
@@ -817,7 +829,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Search: south Florida markets",
@@ -828,7 +840,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Search: Atlanta markets",
@@ -839,7 +851,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Search: Savannah markets",
@@ -850,7 +862,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Search: Augusta markets",
@@ -861,7 +873,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Search: college market days GA",
@@ -872,7 +884,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   },
   {
    "source": "Verified by Tab (organizer pages, statewide)",
@@ -883,424 +895,10 @@
    "ok": true,
    "items": 535,
    "error": null,
-   "lastOk": "2026-12-06T20:31Z"
+   "lastOk": "2026-12-07T08:12Z"
   }
  ],
  "items": [
-  {
-   "id": "fl6-5328a5a652",
-   "origin": "seed",
-   "title": "2026 Holiday Showcase",
-   "org": "The Artist Colony in Englewood",
-   "city": "Englewood",
-   "county": "Sarasota",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://vendorsmap.com/events/38513",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://vendorsmap.com/events/38513",
-   "date": "2026-12-06",
-   "category": "craft fair",
-   "notes": "Unverified. VendorsMap listing (Craft Fair Annual); runs 2026-12-06 to 2026-12-06; location: Pioneer Plaza, Historic Dearborn Street, Englewood, FL"
-  },
-  {
-   "id": "fl6-efff93a3c1",
-   "origin": "seed",
-   "title": "5th Annual Rumble On The River",
-   "org": "Putnam County Fairgrounds",
-   "city": "East Palatka",
-   "county": "Putnam",
-   "state": "FL",
-   "type": "county",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://www.putnamfairandexpo.com/p/events/rumble-on-the-river-2023",
-   "vendorMatch": false,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://vendorsmap.com/events/28563",
-   "date": "2026-12-06",
-   "fee": "2025 fee: $20",
-   "category": "festival",
-   "notes": "Unverified. VendorsMap listing (Festival Annual); runs 2026-12-06 to 2026-12-06; location: Putnam County Fairgrounds, 118 Fairgrounds Rd, East Palatka, FL 32131 | organizer/official page read Nov 6: https://www.putnamfairandexpo.com/p/events/rumble-on-the-river-2023 (\"5th Annual Rumble on the River December 5, 2026\") — date not found on that page"
-  },
-  {
-   "id": "94ea7fa3bb9d",
-   "title": "Atlanta Christkindl Market in Lawrenceville",
-   "date": "2026-12-06",
-   "time": "11:00 AM - 09:00 PM",
-   "location": "210 Luckie StreetLawrenceville, GA 30046",
-   "city": "Lawrenceville",
-   "county": "Gwinnett",
-   "state": "GA",
-   "type": "market",
-   "source": "City of Lawrenceville",
-   "url": "https://www.lawrencevillega.org/Calendar.aspx?EID=1507",
-   "vendorMatch": true,
-   "feed": "civic",
-   "firstSeen": "2026-11-22"
-  },
-  {
-   "id": "bb2911ea585e",
-   "title": "Atomic Christmas Market",
-   "date": "2026-12-06",
-   "time": "1:00 PM",
-   "location": "Atomic Beauty and Records of OP",
-   "city": "Orange Park",
-   "county": "Clay",
-   "state": "FL",
-   "type": "market",
-   "source": "Clay County (Explore Clay)",
-   "url": "https://exploreclay.com/event/atomic-christmas-market/",
-   "vendorMatch": true,
-   "feed": "tribe",
-   "verified": true,
-   "verifiedAt": "2026-12-05T20:30Z",
-   "firstSeen": "2026-11-26"
-  },
-  {
-   "id": "f91a08082692",
-   "title": "Christmas in the Cove Shopping Trail",
-   "date": "2026-12-06",
-   "time": "10:00 AM",
-   "location": "The Treasure Box",
-   "city": "Green Cove Springs",
-   "county": "Clay",
-   "state": "FL",
-   "type": "county",
-   "source": "Clay County (Explore Clay)",
-   "url": "https://exploreclay.com/event/christmas-in-the-cove-shopping-trail/2026-12-06/",
-   "vendorMatch": true,
-   "feed": "tribe",
-   "verified": true,
-   "verifiedAt": "2026-12-05T20:30Z",
-   "firstSeen": "2026-11-30"
-  },
-  {
-   "id": "fl6-799f823324",
-   "origin": "seed",
-   "title": "GLAM Craft Show Winter 2026",
-   "org": "GLAM Craft Show",
-   "city": "Gainesville",
-   "county": "Alachua",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026",
-   "url": "https://glamcraftshow.com/",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": true,
-   "source_url": "https://vendorsmap.com/events/28301",
-   "date": "2026-12-06",
-   "fee": "$50 (from organizer page; check tier)",
-   "category": "craft fair",
-   "notes": "VendorsMap listing (Craft Fair Annual); runs 2026-12-06 to 2026-12-06; location: First Magnitude Brewing Company, 1220 SE Veitch St, Gainesville, FL 32601 | organizer/official page read Nov 6: https://glamcraftshow.com/ (\"GLAM Craft Show — Gainesville, FL – an annual indie craft sh\")"
-  },
-  {
-   "id": "fl6-386ac987d4",
-   "origin": "seed",
-   "title": "Gainesville Winter Craft Show",
-   "org": "Gainesville",
-   "city": "Gainesville",
-   "county": "Alachua",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://glamcraftshow.com/vendors/2023-winter-vendors",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-gainesville-winter-craft-show",
-   "date": "2026-12-06",
-   "category": "craft fair",
-   "notes": "Unverified. FairsAndFestivals listing; venue: First Magnitude Brewing Company; vendor types allowed: Art, Craft; organizer site/contact/fee are paywalled on that listing. Gainesville Winter Craft Show will be held on December 6th, 2026. There will be over 50 vendors showcasing and selling their... | organizer/official page read Nov 6: https://glamcraftshow.com/vendors/2023-winter-vendors (\"2023 Winter Vendors"
-  },
-  {
-   "id": "fl6-0e86940c7b",
-   "origin": "seed",
-   "title": "Hernando Beach Art Walk",
-   "org": "Hernando Beach",
-   "city": "Hernando Beach",
-   "county": "Hernando",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://www.fairsandfestivals.net/events/details/2026-hernando-beach-art-walk_2",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-hernando-beach-art-walk_2",
-   "date": "2026-12-06",
-   "category": "art festival",
-   "notes": "Unverified. FairsAndFestivals listing; venue: 3400 - 4036 Shoal Line Blvd; vendor types allowed: Art, Craft, Food; organizer site/contact/fee are paywalled on that listing. Hernando Beach Art Walk will be held on December 6th, 2026. There will be about 45 local artists displaying and selling..."
-  },
-  {
-   "id": "fl6-aa8fafd13e",
-   "origin": "seed",
-   "title": "Hyde Park Village Holiday Fresh Market",
-   "org": "Tampa",
-   "city": "Tampa",
-   "county": "Hillsborough",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://www.tampabaymarkets.com/fresh-market-at-hyde-park-village",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-hyde-park-village-holiday-fresh-market",
-   "date": "2026-12-06",
-   "category": "holiday market/fair",
-   "notes": "Unverified. FairsAndFestivals listing; venue: Hyde Park Village; vendor types allowed: Art, Craft, Food; organizer site/contact/fee are paywalled on that listing. Hyde Park Village Holiday Fresh Market will be held on December 6th, 2026. You will find a wide range of fresh... | organizer/official page read Nov 6: https://www.tampabaymarkets.com/fresh-market-at-hyde-park-village (\"Fresh Market at Hyde Park Vil"
-  },
-  {
-   "id": "fl6-930ebcc69b",
-   "origin": "seed",
-   "title": "Light Up The Night Christmas Tree Celebration",
-   "org": "City of Lake City Parks & Recreation",
-   "city": "Lake City",
-   "county": "Columbia",
-   "state": "FL",
-   "type": "city",
-   "source": "Statewide FL search, Nov 2026",
-   "url": "https://lakecityfl.com/event/light-up-the-night-christmas-tree-celebration-evening-market/",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": true,
-   "source_url": "https://vendorsmap.com/events/28400",
-   "date": "2026-12-06",
-   "category": "festival",
-   "notes": "VendorsMap listing (Festival Annual); runs 2026-12-06 to 2026-12-06; location: Olustee Park, 169 N. Marion Avenue, Lake City, FL 32055 | organizer/official page read Nov 6: https://lakecityfl.com/event/light-up-the-night-christmas-tree-celebration-evening-market/ (\"Light Up The Night Christmas Tree Celebration & Evening Mark\")"
-  },
-  {
-   "id": "fl6-4475b945c6",
-   "origin": "seed",
-   "title": "Lincoln Road Holiday Antique and Collectible Market",
-   "org": "Miami",
-   "city": "Miami",
-   "county": "Miami-Dade",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://www.fairsandfestivals.net/events/details/2026-lincoln-road-holiday-antique-and-collectible-market",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-lincoln-road-holiday-antique-and-collectible-market",
-   "date": "2026-12-06",
-   "category": "flea/vintage",
-   "notes": "Unverified. FairsAndFestivals listing; venue: Lincoln Road Mall; vendor types allowed: Art, Craft, Food, Commercial; organizer site/contact/fee are paywalled on that listing. Lincoln Road Holiday Antique and Collectible Market will be held on December 6th, 2026. It will host an array of vendors..."
-  },
-  {
-   "id": "fl6-8941e26d58",
-   "origin": "seed",
-   "title": "Mrs. Claus’s Holiday Bazaar 2026",
-   "org": "Sorrento",
-   "city": "Sorrento",
-   "county": "Lake",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://www.fairsandfestivals.net/events/details/mrs-clauss-holiday-bazaar-2026",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/mrs-clauss-holiday-bazaar-2026",
-   "date": "2026-12-06",
-   "category": "holiday market/fair",
-   "notes": "Unverified. FairsAndFestivals listing; venue: The East Lake Co. Chamber Office; vendor types allowed: Art, Craft, Food, Commercial; organizer site/contact/fee are paywalled on that listing. Mrs. Claus’s Holiday Bazaar will be held on December 6th, 2026. Come shop perfect holiday decoration, and unique holiday gifts for..."
-  },
-  {
-   "id": "fl6-9c5e675f1f",
-   "origin": "seed",
-   "title": "New Smyrna Beach Holiday Craft and Vendor Show",
-   "org": "New Smyrna Beach",
-   "city": "New Smyrna Beach",
-   "county": "Volusia",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026",
-   "url": "https://www.usefestkit.com/events/for-the-love-of-shopping-llc/9th-annual-holiday-craft-vendor-show",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": true,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-new-smyrna-beach-holiday-craft-and-vendor-show",
-   "date": "2026-12-06",
-   "category": "holiday market/fair",
-   "notes": "FairsAndFestivals listing; venue: Brannon Center; vendor types allowed: Art, Craft, Food, Commercial; organizer site/contact/fee are paywalled on that listing. New Smyrna Beach Holiday Craft and Vendor Show will be held on December 6th, 2026. This event will feature an incredible... | organizer/official page read Nov 6: https://www.usefestkit.com/events/for-the-love-of-shopping-llc/9th-annual-holi"
-  },
-  {
-   "id": "fl6-185f74c4a5",
-   "origin": "seed",
-   "title": "Parkland Holiday Farmers Market and Craft Fair",
-   "org": "Parkland",
-   "city": "Parkland",
-   "county": "Broward",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://www.cityofparkland.org/329/Farmers-Market",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-parkland-holiday-farmers-market-and-craft-fair",
-   "date": "2026-12-06",
-   "category": "farmers market",
-   "notes": "Unverified. FairsAndFestivals listing; venue: Equestrain Center; vendor types allowed: Art, Craft, Food; organizer site/contact/fee are paywalled on that listing. Parkland Holiday Farmers Market and Craft Fair will be held on December 6th, 2026. This market will feature fresh and organic... | organizer/official page read Nov 6: https://www.cityofparkland.org/329/Farmers-Market (\"City of Parkland Farmers' Mark"
-  },
-  {
-   "id": "fl6-72769defef",
-   "origin": "seed",
-   "title": "Pinellas Holiday Brewers Market",
-   "org": "Pinellas Park",
-   "city": "Pinellas Park",
-   "county": "Pinellas",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://www.fairsandfestivals.net/events/details/2026-pinellas-holiday-brewers-market",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-pinellas-holiday-brewers-market",
-   "date": "2026-12-06",
-   "category": "brewery market",
-   "notes": "Unverified. FairsAndFestivals listing; venue: Pee-Pa's Garage Craft Brewery; vendor types allowed: Art, Craft, Food, Commercial; organizer site/contact/fee are paywalled on that listing. Pinellas Holiday Brewers Market will be held on December 6th, 2026. Come sip beers and shop local. It will host a..."
-  },
-  {
-   "id": "fl6-e4dffab245",
-   "origin": "seed",
-   "title": "Punta Gorda History Park Holiday Artisans Market",
-   "org": "Punta Gorda",
-   "city": "Punta Gorda",
-   "county": "Charlotte",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://www.puntagordahistory.com/sunday-market",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-punta-gorda-history-park-holiday-artisans-market",
-   "date": "2026-12-06",
-   "category": "holiday market/fair",
-   "notes": "Unverified. FairsAndFestivals listing; venue: Punta Gorda History Park; vendor types allowed: Art, Craft, Food; organizer site/contact/fee are paywalled on that listing. Punta Gorda History Park Holiday Artisans Market will be held on December 6th, 2026. This market will feature fresh produce, eggs,... | organizer/official page read Nov 6: https://www.puntagordahistory.com/sunday-market (\"Sunday Market | Punt"
-  },
-  {
-   "id": "fl6-d1191467c8",
-   "origin": "seed",
-   "title": "Saint Augustine Mistletoe Market",
-   "org": "St. Augustine",
-   "city": "St. Augustine",
-   "county": "St. Johns",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://www.flmistletoemarket.com/",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-saint-augustine-mistletoe-market",
-   "date": "2026-12-06",
-   "category": "holiday market/fair",
-   "notes": "Unverified. FairsAndFestivals listing; venue: Evergreen Island - Silverleaf; vendor types allowed: Art, Craft, Food; organizer site/contact/fee are paywalled on that listing. St. Augustine Mistletoe Market will be held on December 6th, 2026. There will be holiday shopping, beverages, prize drawings and more... | organizer/official page read Nov 6: https://www.flmistletoemarket.com/ (\"Mistletoe Market\") — date"
-  },
-  {
-   "id": "fl6-8ee12e614b",
-   "origin": "seed",
-   "title": "Special Events Festival Vendor Applications",
-   "org": "",
-   "city": "",
-   "county": "Sumter",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026",
-   "url": "https://www.thevillagesentertainment.com/special-events-vendor-applications/",
-   "vendorMatch": false,
-   "firstSeen": "2026-11-06",
-   "verified": true,
-   "source_url": "https://www.thevillagesentertainment.com/special-events-vendor-applications/",
-   "date": "2026-12-06",
-   "category": "festival",
-   "notes": "organizer/official page read Nov 6; The Villages Entertainment | Food & Market Vendor Application. Tree Lighting Festival: Lake Sumter. Event Date: Dec 06, 2025. Time: 4:00 PM – 9:00 PM. Location: Lake Sumter Landing Market ..."
-  },
-  {
-   "id": "fl6-6d753f472e",
-   "origin": "seed",
-   "title": "The Magical Market",
-   "org": "",
-   "city": "",
-   "county": "Palm Beach",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026",
-   "url": "https://www.eventeny.com/events/the-magical-market-be-our-guest-holiday-edition-34438/?srsltid=AYCX9vL8phv7vU21vIfzQBaIAhAiKYEkVMF99F6yER6jHambxNCJQMgN",
-   "vendorMatch": false,
-   "firstSeen": "2026-11-06",
-   "verified": true,
-   "source_url": "https://www.eventeny.com/events/the-magical-market-be-our-guest-holiday-edition-34438/?srsltid=AYCX9vL8phv7vU21vIfzQBaIAhAiKYEkVMF99F6yER6jHambxNCJQMgN",
-   "date": "2026-12-06",
-   "category": "market",
-   "notes": "organizer/official page read Nov 6; The Magical Market - Be Our Guest:  Holiday Edition - Eventeny | ... application. Vendor Application. Deadline: Dec 06, 2026. Apply now ... 2026 at the Embassy Suites West Palm Beach. IMPORTANT - It is very ..."
-  },
-  {
-   "id": "190e92b8a389",
-   "title": "The Ultimate Elvis Christmas",
-   "date": "2026-12-06",
-   "time": "6:00 PM",
-   "location": "Thrasher-Horne Center",
-   "city": "Orange Park",
-   "county": "Clay",
-   "state": "FL",
-   "type": "county",
-   "source": "Clay County (Explore Clay)",
-   "url": "https://exploreclay.com/event/the-ultimate-elvis-christmas/",
-   "vendorMatch": false,
-   "feed": "tribe",
-   "verified": true,
-   "verifiedAt": "2026-12-05T20:30Z",
-   "firstSeen": "2026-11-18"
-  },
-  {
-   "id": "fl6-739789bab8",
-   "origin": "seed",
-   "title": "Vero Beach Holiday Art in the Park",
-   "org": "Vero Beach",
-   "city": "Vero Beach",
-   "county": "Indian River",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://www.fairsandfestivals.net/events/details/2026-vero-beach-holiday-art-in-the-park",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-vero-beach-holiday-art-in-the-park",
-   "date": "2026-12-06",
-   "category": "holiday market/fair",
-   "notes": "Unverified. FairsAndFestivals listing; venue: Humiston Park; vendor types allowed: Art, Craft, Food; organizer site/contact/fee are paywalled on that listing. Vero Beach Holiday Art in the Park will be held on December 6th, 2026. It will host a diverse group of..."
-  },
-  {
-   "id": "fl6-d5c3b0be02",
-   "origin": "seed",
-   "title": "Wesley Chapel Sunday Harvest Market",
-   "org": "Wesley Chapel",
-   "city": "Wesley Chapel",
-   "county": "Pasco",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://www.tampabaymarkets.com/fresh-market-at-wiregrass",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-wesley-chapel-sunday-harvest-market_1",
-   "date": "2026-12-06",
-   "category": "market",
-   "notes": "Unverified. FairsAndFestivals listing; venue: The Grove at Wesley Chapel; vendor types allowed: Music, Art, Craft, Food, Commercial; organizer site/contact/fee are paywalled on that listing. Wesley Chapel Sunday Harvest Market will be held on December 6th, 2026. This market will feature local produce, cottage goods, handmade... | also listed: https://www.fairsandfestivals.net/events/details/2027-wesley-chapel"
-  },
   {
    "id": "a3cfe833a05f",
    "title": "Tabling in Graham Center",
@@ -1561,7 +1159,7 @@
    "feed": "civic",
    "registration_url": "https://www.daytonabeach.gov/1468/Apply-Now",
    "verified": true,
-   "verifiedAt": "2026-12-06T20:32Z",
+   "verifiedAt": "2026-12-07T08:13Z",
    "firstSeen": "2026-11-27"
   },
   {
@@ -1847,7 +1445,7 @@
    "feed": "civic",
    "registration_url": "https://www.mortontheatre.com/list-of-events/2026/12/13-isaw26",
    "verified": true,
-   "verifiedAt": "2026-12-06T20:31Z",
+   "verifiedAt": "2026-12-07T08:13Z",
    "firstSeen": "2026-12-04"
   },
   {
@@ -1923,7 +1521,7 @@
    "feed": "civic",
    "registration_url": "https://ormondbeachfl-energovweb.tylerhost.net/apps/selfservice#/home",
    "verified": true,
-   "verifiedAt": "2026-12-06T20:31Z",
+   "verifiedAt": "2026-12-07T08:13Z",
    "firstSeen": "2026-11-28"
   },
   {
@@ -1977,7 +1575,7 @@
    "feed": "civic",
    "registration_url": "https://www.daytonabeach.gov/822/Alarm-Registration",
    "verified": true,
-   "verifiedAt": "2026-12-06T20:32Z",
+   "verifiedAt": "2026-12-07T08:13Z",
    "firstSeen": "2026-11-28"
   },
   {
@@ -2335,7 +1933,7 @@
    "feed": "civic",
    "registration_url": "https://www.mgoconnect.org/cp/portal",
    "verified": true,
-   "verifiedAt": "2026-12-06T20:32Z",
+   "verifiedAt": "2026-12-07T08:13Z",
    "firstSeen": "2026-11-28"
   },
   {
@@ -2674,9 +2272,6 @@
    "url": "https://www.myboca.us/Calendar.aspx?EID=16295",
    "vendorMatch": false,
    "feed": "civic",
-   "registration_url": "https://www.myboca.us/716/Online-Program-Registration-Information",
-   "verified": true,
-   "verifiedAt": "2026-12-06T20:32Z",
    "firstSeen": "2026-11-28"
   },
   {
@@ -3171,7 +2766,7 @@
    "feed": "palmcoast",
    "registration_url": "https://www.palmcoastgov.com/utility-service",
    "verified": true,
-   "verifiedAt": "2026-12-06T20:32Z",
+   "verifiedAt": "2026-12-07T08:13Z",
    "firstSeen": "2026-11-11"
   },
   {
@@ -3382,7 +2977,7 @@
    "feed": "civic",
    "registration_url": "https://www.mortontheatre.com/list-of-events/2026/12/13-isaw26",
    "verified": true,
-   "verifiedAt": "2026-12-06T20:32Z",
+   "verifiedAt": "2026-12-07T08:13Z",
    "firstSeen": "2026-12-04"
   },
   {
@@ -4366,7 +3961,7 @@
    "feed": "civic",
    "registration_url": "https://www.greencovesprings.com/list.aspx?Mode=Subscribe#newsFlash",
    "verified": true,
-   "verifiedAt": "2026-12-06T20:32Z",
+   "verifiedAt": "2026-12-07T08:13Z",
    "firstSeen": "2026-12-05"
   },
   {
@@ -4746,7 +4341,9 @@
    "url": "https://exploreclay.com/event/we-three-kings-the-irish-dance-christmas-sensation/",
    "vendorMatch": false,
    "feed": "tribe",
-   "firstSeen": "2026-11-18"
+   "firstSeen": "2026-11-18",
+   "verified": true,
+   "verifiedAt": "2026-12-07T08:13Z"
   },
   {
    "id": "ba2866590d6e",
@@ -4835,6 +4432,9 @@
    "url": "https://allevents.in/brooklyn/mai-mai-the-night-after-christmas-party/80004769298089",
    "vendorMatch": false,
    "feed": "allevents",
+   "registration_url": "https://allevents.in/ridgefield-park/greca-paint-night-at-la-campessina-coffee-shop-tickets/80001682820788",
+   "verified": true,
+   "verifiedAt": "2026-12-07T08:13Z",
    "firstSeen": "2026-11-24"
   },
   {
@@ -14183,75 +13783,7 @@
  ],
  "ongoing": [
   {
-   "id": "78ff7bfe4c39",
-   "title": "Los Angeles County Vendor Registration",
-   "date": null,
-   "time": null,
-   "location": null,
-   "city": "",
-   "county": "Jacksonville",
-   "state": "FL",
-   "type": "college",
-   "source": "Search: FL college & campus markets",
-   "url": "https://www.bing.com/ck/a?!&&p=3dd7990f22e4a062addeb996fac30711d0cbbe07474fc112405cde0ab8e58249JmltdHM9MTc5NjUxNTIwMA&ptn=3&ver=2&hsh=4&fclid=2fa52026-0fa6-614b-11af-38010e1460fd&u=a1aHR0cHM6Ly9jYW1pc3ZyLmNvLmxhLmNhLnVzL3dlYnZlbi8&ntb=1",
-   "vendorMatch": true,
-   "origin": "search",
-   "notes": "Registering as a vendor only takes a few minutes. Once you enter the New Registration page, you will be led through the registration …",
-   "firstSeen": "2026-12-06"
-  },
-  {
-   "id": "09680a122315",
-   "title": "Los Angeles County Vendor Registration",
-   "date": null,
-   "time": null,
-   "location": null,
-   "city": "",
-   "county": "",
-   "state": "FL",
-   "type": "tabling",
-   "source": "Search: FL tabling calls",
-   "url": "https://www.bing.com/ck/a?!&&p=dd9ed1fa6029fe46e7c745424050fd2c1cb0ae7be2a3e35fbaa88cf958add7deJmltdHM9MTc5NjUxNTIwMA&ptn=3&ver=2&hsh=4&fclid=1532df56-d1fa-6a14-16ca-c771d0856b94&u=a1aHR0cHM6Ly9jYW1pc3ZyLmNvLmxhLmNhLnVzL3dlYnZlbi8&ntb=1",
-   "vendorMatch": true,
-   "origin": "search",
-   "notes": "Registering as a vendor only takes a few minutes. Once you enter the New Registration page, you will be led through the registration … Read more",
-   "firstSeen": "2026-12-06"
-  },
-  {
-   "id": "6d78947f4d29",
-   "title": "vendor - English-French Dictionary WordReference.com",
-   "date": null,
-   "time": null,
-   "location": null,
-   "city": "",
-   "county": "Jacksonville",
-   "state": "FL",
-   "type": "college",
-   "source": "Search: FL college & campus markets",
-   "url": "https://www.bing.com/ck/a?!&&p=5f9ff85209238a88d5e2ac8bb92dfc03dd27402eee6e0d6079b30c884192676dJmltdHM9MTc5NjUxNTIwMA&ptn=3&ver=2&hsh=4&fclid=2fa52026-0fa6-614b-11af-38010e1460fd&u=a1aHR0cHM6Ly93d3cud29yZHJlZmVyZW5jZS5jb20vZW5mci92ZW5kb3I&ntb=1",
-   "vendorMatch": true,
-   "origin": "search",
-   "notes": "vendor - traduction anglais-français. Forums pour discuter de vendor, voir ses formes composées, des exemples et poser vos …",
-   "firstSeen": "2026-12-06"
-  },
-  {
-   "id": "c80cbc6f6b5b",
-   "title": "vendor - English-French Dictionary WordReference.com",
-   "date": null,
-   "time": null,
-   "location": null,
-   "city": "",
-   "county": "",
-   "state": "FL",
-   "type": "tabling",
-   "source": "Search: FL tabling calls",
-   "url": "https://www.bing.com/ck/a?!&&p=8768043d88fd7c689eda1e9efa0fcde65dbad90a54964a6156a5d83cb3161ae7JmltdHM9MTc5NjUxNTIwMA&ptn=3&ver=2&hsh=4&fclid=1532df56-d1fa-6a14-16ca-c771d0856b94&u=a1aHR0cHM6Ly93d3cud29yZHJlZmVyZW5jZS5jb20vZW5mci92ZW5kb3I&ntb=1",
-   "vendorMatch": true,
-   "origin": "search",
-   "notes": "vendor - traduction anglais-français. Forums pour discuter de vendor, voir ses formes composées, des exemples et poser vos … Read more",
-   "firstSeen": "2026-12-06"
-  },
-  {
-   "id": "3155aa4942a9",
+   "id": "e8658f516038",
    "title": "vendor ® | Your electricity. Your internet. Covered.",
    "date": null,
    "time": null,
@@ -14261,28 +13793,28 @@
    "state": "FL",
    "type": "college",
    "source": "Search: FL college & campus markets",
-   "url": "https://www.bing.com/ck/a?!&&p=9a0ab623879fc40cfbb0647242eb586cedd81cb5e9db399bc6a82df7ceb9b5e4JmltdHM9MTc5NjUxNTIwMA&ptn=3&ver=2&hsh=4&fclid=2fa52026-0fa6-614b-11af-38010e1460fd&u=a1aHR0cHM6Ly93d3cudmVuZG9yLmNvbS8&ntb=1",
-   "vendorMatch": true,
-   "origin": "search",
-   "notes": "Computing power for businesses. Income for your home. Enterprise businesses pay for computing power to run applications, …",
-   "firstSeen": "2026-12-06"
-  },
-  {
-   "id": "b0c796130979",
-   "title": "vendor ® | Your electricity. Your internet. Covered.",
-   "date": null,
-   "time": null,
-   "location": null,
-   "city": "",
-   "county": "",
-   "state": "FL",
-   "type": "tabling",
-   "source": "Search: FL tabling calls",
-   "url": "https://www.bing.com/ck/a?!&&p=5aa500d27cf81b86551a86fe86e253eafefdeee86f214a0efefeb00420cb6831JmltdHM9MTc5NjUxNTIwMA&ptn=3&ver=2&hsh=4&fclid=1532df56-d1fa-6a14-16ca-c771d0856b94&u=a1aHR0cHM6Ly93d3cudmVuZG9yLmNvbS8&ntb=1",
+   "url": "https://www.bing.com/ck/a?!&&p=b29a6a83add14096dab6d22246f35fffc4ab26672cbc397bae322102ab99a61dJmltdHM9MTc5NjYwMTYwMA&ptn=3&ver=2&hsh=4&fclid=34922cca-18a1-6d6d-2fae-34e219816c65&u=a1aHR0cHM6Ly93d3cudmVuZG9yLmNvbS8&ntb=1",
    "vendorMatch": true,
    "origin": "search",
    "notes": "Computing power for businesses. Income for your home. Enterprise businesses pay for computing power to run applications, … Read more",
-   "firstSeen": "2026-12-06"
+   "firstSeen": "2026-12-07"
+  },
+  {
+   "id": "c9f674343432",
+   "title": "vendor ® | Your electricity. Your internet. Covered.",
+   "date": null,
+   "time": null,
+   "location": null,
+   "city": "",
+   "county": "",
+   "state": "FL",
+   "type": "tabling",
+   "source": "Search: FL tabling calls",
+   "url": "https://www.bing.com/ck/a?!&&p=74dc2a6c764718fbe8a712d6176528cfea6b85ec86d7a97053d69088b1eeea1aJmltdHM9MTc5NjYwMTYwMA&ptn=3&ver=2&hsh=4&fclid=269f84cf-1bca-6b27-0cb1-9ce71a726ac6&u=a1aHR0cHM6Ly93d3cudmVuZG9yLmNvbS8&ntb=1",
+   "vendorMatch": true,
+   "origin": "search",
+   "notes": "Computing power for businesses. Income for your home. Enterprise businesses pay for computing power to run applications, …",
+   "firstSeen": "2026-12-07"
   },
   {
    "id": "seed-fl-0008",
@@ -15277,44 +14809,6 @@
    "firstSeen": "2026-10-13"
   },
   {
-   "id": "fl6-76a6cb40ee",
-   "origin": "seed",
-   "title": "Palmetto European Holiday Market",
-   "org": "Palmetto",
-   "city": "Palmetto",
-   "county": "Manatee",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026",
-   "url": "https://www.europeanholidaymarket.com/",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": true,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-palmetto-european-holiday-market",
-   "end_date": "2026-12-06",
-   "category": "holiday market/fair",
-   "notes": "FairsAndFestivals listing; venue: Bradenton Area Convention Center; vendor types allowed: Art, Craft; organizer site/contact/fee are paywalled on that listing. The European Holiday Market will be held on December 2-6, 2026. This market will feature a curated selection of vendors who... | organizer/official page read Nov 6: https://www.europeanholidaymarket.com/ (\"Home - European Holiday Market\")"
-  },
-  {
-   "id": "fl6-aee1923613",
-   "origin": "seed",
-   "title": "West Palm Beach Holiday Antiques Festival",
-   "org": "West Palm Beach",
-   "city": "West Palm Beach",
-   "county": "Palm Beach",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://www.southfloridafair.com/events/2026/west-palm-beach-antiques-august",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-west-palm-beach-holiday-antiques-festival",
-   "end_date": "2026-12-06",
-   "category": "flea/vintage",
-   "notes": "Unverified. FairsAndFestivals listing; venue: South Florida Fairgrounds; vendor types allowed: Art, Craft, Commercial; organizer site/contact/fee are paywalled on that listing. West Palm Beach Holiday Antiques Festival will be held on December 4-6, 2026. It will host an array of vendors and... | organizer/official page read Nov 6: https://www.southfloridafair.com/events/2026/west-palm-beach-antiques-august (\""
-  },
-  {
    "id": "fl6-30e10d1e19",
    "origin": "seed",
    "title": "White Springs Festival of Lights",
@@ -15332,300 +14826,6 @@
    "end_date": "2026-12-23",
    "category": "holiday market/fair",
    "notes": "Unverified. FairsAndFestivals listing; venue: Stephen Foster Folk Culture Center State Park; vendor types allowed: Music, Art, Craft, Food, Commercial; organizer site/contact/fee are paywalled on that listing. White Springs Festival of Lights will be held from December 4 through December 23, 2026. At the Holiday Magic Nights, lights..."
-  },
-  {
-   "id": "fl6-743b2fbcf6",
-   "origin": "seed",
-   "title": "Vero Beach Gun Show",
-   "org": "Vero Beach",
-   "city": "Vero Beach",
-   "county": "Indian River",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026",
-   "url": "https://www.patriotshows.com/show-schedule",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": true,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-vero-beach-gun-show",
-   "end_date": "2026-12-06",
-   "category": "festival/event",
-   "notes": "FairsAndFestivals listing; venue: Indian River County Fairgrounds; vendor types allowed: Craft, Commercial; organizer site/contact/fee are paywalled on that listing. Vero Beach Gun Show will be held on December 5-6, 2026. It will feature guns, knives, hunting handguns, ammunition, shotguns, accessories,... | organizer/official page read Nov 6: https://www.patriotshows.com/show-schedule (\"SHOW SCHE"
-  },
-  {
-   "id": "fl6-7b9b9d0507",
-   "origin": "seed",
-   "title": "Tallahassee Market Days",
-   "org": "Tallahassee",
-   "city": "Tallahassee",
-   "county": "Leon",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://marketdays.org/",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-tallahassee-market-days",
-   "end_date": "2026-12-06",
-   "fee": "$35 (from organizer page; check tier)",
-   "category": "craft fair",
-   "contact_email": "v_charles@yahoo.com",
-   "notes": "Unverified. FairsAndFestivals listing; venue: North Florida Fair Grounds; vendor types allowed: Art, Craft, Food; organizer site/contact/fee are paywalled on that listing. Tallahassee Market Days will be held on December 5-6, 2026. It will host more than 300 juried artists, artisans and craftspeople... | organizer/official page read Nov 6: https://marketdays.org/ (\"Home - Market Days\") — date not found on tha"
-  },
-  {
-   "id": "fl6-cc0f43482d",
-   "origin": "seed",
-   "title": "Cocoa Art and Craft Holiday Bazaar",
-   "org": "Cocoa",
-   "city": "Cocoa",
-   "county": "Brevard",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026",
-   "url": "https://visitcocoavillage.com/event/art-craft-holiday-bazaar",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": true,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-cocoa-art-and-craft-holiday-bazaar",
-   "end_date": "2026-12-06",
-   "category": "holiday market/fair",
-   "notes": "FairsAndFestivals listing; venue: Cocoa Village; vendor types allowed: Art, Craft, Food; organizer site/contact/fee are paywalled on that listing. Cocoa Art and Craft Holiday Bazaar will be held on December 5-6, 2026. There will be over 200 art and craft... | organizer/official page read Nov 6: https://visitcocoavillage.com/event/art-craft-holiday-bazaar (\"Cocoa Village Florida | Art & Craft Holid"
-  },
-  {
-   "id": "fl6-cb233e14bb",
-   "origin": "seed",
-   "title": "Tampa Holiday Gun Show",
-   "org": "Tampa",
-   "city": "Tampa",
-   "county": "Hillsborough",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://www.fairsandfestivals.net/events/details/2026-tampa-holiday-gun-show",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-tampa-holiday-gun-show",
-   "end_date": "2026-12-06",
-   "category": "holiday market/fair",
-   "notes": "Unverified. FairsAndFestivals listing; venue: Florida State Fairgrounds; vendor types allowed: Commercial; organizer site/contact/fee are paywalled on that listing. Tampa Holiday Gun Show will be held on December 5-6, 2026. Buy, sell or trade. You will find a wide range..."
-  },
-  {
-   "id": "fl6-e10d135701",
-   "origin": "seed",
-   "title": "Lutz Arts and Crafts Festival",
-   "org": "Odessa",
-   "city": "Odessa",
-   "county": "Hillsborough",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://gfwclutzlandolakeswomansclub.org/annual-lutz-arts-crafts-festival/",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-odessa-arts-and-crafts-festival",
-   "end_date": "2026-12-06",
-   "category": "craft fair",
-   "contact_email": "lutzartsandcraftsshow@gmail.com",
-   "notes": "Unverified. FairsAndFestivals listing; venue: Keystone Prep High School; vendor types allowed: Art, Craft, Food; organizer site/contact/fee are paywalled on that listing. The Arts and Crafts Festival will be held on December 5-6, 2026. This festival will feature over 200 vendors, food court,... | organizer/official page read Nov 6: https://gfwclutzlandolakeswomansclub.org/annual-lutz-arts-crafts-festival/ (\"A"
-  },
-  {
-   "id": "fl6-0e4b053263",
-   "origin": "seed",
-   "title": "Stuart Holiday Gun Show",
-   "org": "Stuart",
-   "city": "Stuart",
-   "county": "Martin",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://gunshowtrader.com/local/FL/Stuart/",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-stuart-holiday-gun-show",
-   "end_date": "2026-12-06",
-   "category": "holiday market/fair",
-   "notes": "Unverified. FairsAndFestivals listing; venue: Martin County Fairgrounds; vendor types allowed: Commercial; organizer site/contact/fee are paywalled on that listing. Stuart Holiday Gun Show will be held on December 5-6, 2026. It will feature a wide range of guns, firearms, ammo,... | organizer/official page read Nov 6: https://gunshowtrader.com/local/FL/Stuart/ (\"Stuart, FL Gun Shows 2026/27\") — date not found"
-  },
-  {
-   "id": "fl6-83aaac0b0a",
-   "origin": "seed",
-   "title": "Coconut Point Holiday Craft Festival",
-   "org": "Estero",
-   "city": "Estero",
-   "county": "Lee",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://www.artfestival.com/festivals/coconut-point-holiday-craft-festival",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-coconut-point-holiday-craft-festival",
-   "end_date": "2026-12-06",
-   "category": "holiday market/fair",
-   "notes": "Unverified. FairsAndFestivals listing; venue: Downtown; vendor types allowed: Craft, Food; organizer site/contact/fee are paywalled on that listing. Coconut Point Holiday Craft Festival will be held on December 5-6, 2026. It will host some of the finest crafters from... | organizer/official page read Nov 6: https://www.artfestival.com/festivals/coconut-point-holiday-craft-festival (\"The Coconut Point Holiday "
-  },
-  {
-   "id": "fl6-c534aa03ea",
-   "origin": "seed",
-   "title": "Deland Winter Gun and Knife Show",
-   "org": "Deland",
-   "city": "Deland",
-   "county": "Volusia",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://gunshowtrader.com/gun-shows/deland-gun-knife-show/",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-deland-winter-gun-and-knife-show_1",
-   "end_date": "2026-12-06",
-   "fee": "$80.00 (from organizer page; check tier)",
-   "category": "festival/event",
-   "contact_email": "sportsshowspecialists@gmail.com",
-   "notes": "Unverified. FairsAndFestivals listing; venue: Volusia County Fairgrounds; vendor types allowed: Craft, Commercial; organizer site/contact/fee are paywalled on that listing. Deland Winter Gun and Knife Show will be held on December 5-6, 2026. You will find a wide variety of new... | organizer/official page read Nov 6: https://gunshowtrader.com/gun-shows/deland-gun-knife-show/ (\"Deland Gun & Knife Show 2026 • D"
-  },
-  {
-   "id": "fl6-6b6a105694",
-   "origin": "seed",
-   "title": "Punta Gorda Paradise Christmas Fair",
-   "org": "Punta Gorda",
-   "city": "Punta Gorda",
-   "county": "Charlotte",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://www.fairsandfestivals.net/events/details/2026-punta-gorda-paradise-christmas-fair",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-punta-gorda-paradise-christmas-fair",
-   "end_date": "2026-12-06",
-   "category": "holiday market/fair",
-   "notes": "Unverified. FairsAndFestivals listing; venue: Laishley Park; vendor types allowed: Art, Craft, Food, Commercial; organizer site/contact/fee are paywalled on that listing. Punta Gorda Paradise Christmas Fair will be held on December 5-6, 2026. It will feature local crafters and vendors, artisans, children’s..."
-  },
-  {
-   "id": "fl6-f9bdf6fc84",
-   "origin": "seed",
-   "title": "Corey Area Winter Craft Festival",
-   "org": "Saint Pete Beach",
-   "city": "Saint Pete Beach",
-   "county": "Pinellas",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026",
-   "url": "https://www.sikpromotions.com/applicants/winter/corey-area-art-and-craft-festival-january",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": true,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-corey-area-winter-craft-festival",
-   "end_date": "2026-12-06",
-   "fee": "$42.50 (from organizer page; check tier)",
-   "category": "craft fair",
-   "notes": "FairsAndFestivals listing; venue: 363 Corey Avenue; vendor types allowed: Music, Art, Craft, Food, Commercial; organizer site/contact/fee are paywalled on that listing. Corey Area Winter Craft Festival will be held on December 5-6, 2026. There will be over 100 crafters from across the... | organizer/official page read Nov 6: https://www.sikpromotions.com/applicants/winter/corey-area-art-and-craft-"
-  },
-  {
-   "id": "fl6-3dd6cb090e",
-   "origin": "seed",
-   "title": "Orlando Renaissance Festival",
-   "org": "Orlando",
-   "city": "Orlando",
-   "county": "Orange",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026",
-   "url": "https://www.orlandorenaissancefestival.com/",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": true,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-orlando-renaissance-festival",
-   "end_date": "2026-12-06",
-   "category": "festival",
-   "notes": "FairsAndFestivals listing; venue: Southport Community Park; vendor types allowed: Music, Art, Craft, Food, Commercial; organizer site/contact/fee are paywalled on that listing. Orlando Renaissance Festival will be held on December 5-6, 2026. Step back into days of old. There will be fantastical shows... | organizer/official page read Nov 6: https://www.orlandorenaissancefestival.com/ (\"Home\")"
-  },
-  {
-   "id": "fl6-2e069506e2",
-   "origin": "seed",
-   "title": "Marco Island Holiday Art in the Park",
-   "org": "Marco Island",
-   "city": "Marco Island",
-   "county": "Collier",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://www.zapplication.org/event-info.php?ID=14534",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-marco-island-holiday-art-in-the-park",
-   "end_date": "2026-12-06",
-   "fee": "$25.00 (from organizer page; check tier)",
-   "category": "holiday market/fair",
-   "contact_email": "contactzapp@wearecreativewest.org, zappsales@wearecreativewest.org",
-   "notes": "Unverified. FairsAndFestivals listing; venue: Veterans Park; vendor types allowed: Art, Craft, Food; organizer site/contact/fee are paywalled on that listing. Marco Island Holiday Art in the Park will be held on December 5-6, 2026. There will be over 60 talented artisans... | organizer/official page read Nov 6: https://www.zapplication.org/event-info.php?ID=14534 (\"ZAPP - Event Information - Marco Island Fin"
-  },
-  {
-   "id": "fl6-9dc45f4306",
-   "origin": "seed",
-   "title": "West Palm Beach Holiday Craft Fair",
-   "org": "West Palm Beach",
-   "city": "West Palm Beach",
-   "county": "Palm Beach",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://www.southfloridafair.com/events/2026/halfway-to-christmas-craft-fair",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-west-palm-beach-holiday-craft-fair",
-   "end_date": "2026-12-06",
-   "category": "holiday market/fair",
-   "notes": "Unverified. FairsAndFestivals listing; venue: South Florida Fairgrounds; vendor types allowed: Music, Art, Craft, Food, Commercial; organizer site/contact/fee are paywalled on that listing. West Palm Beach Holiday Craft Fair will be held on December 5-6, 2026. There will be a group of crafters and... | organizer/official page read Nov 6: https://www.southfloridafair.com/events/2026/halfway-to-christmas-craft-"
-  },
-  {
-   "id": "fl6-a05ebed88a",
-   "origin": "seed",
-   "title": "West Palm Beach Creative Market",
-   "org": "West Palm Beach",
-   "city": "West Palm Beach",
-   "county": "Palm Beach",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026",
-   "url": "https://armoryart.org/festival-call-artists-2/",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": true,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-west-palm-beach-creative-market",
-   "end_date": "2026-12-06",
-   "category": "craft fair",
-   "contact_email": "advancementdirector@armoryart.org",
-   "notes": "FairsAndFestivals listing; venue: Armory Art Center; vendor types allowed: Music, Art, Craft, Food; organizer site/contact/fee are paywalled on that listing. West Palm Beach Creative Market will be held on December 5-6, 2026. It will host about 150 juried artists and craftspeople... | organizer/official page read Nov 6: https://armoryart.org/festival-call-artists-2/ (\"Festival Call for Artists - A"
-  },
-  {
-   "id": "fl6-5d770dc3f0",
-   "origin": "seed",
-   "title": "Lynn Haven Holiday Gun and Knife Show",
-   "org": "Lynn Haven",
-   "city": "Lynn Haven",
-   "county": "Bay",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://www.strideevents.com/north-florida-gun-show-and-knife-show-panama-citylynn-haven/event-information",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://www.fairsandfestivals.net/events/details/2026-lynn-haven-holiday-gun-and-knife-show",
-   "end_date": "2026-12-06",
-   "category": "holiday market/fair",
-   "notes": "Unverified. FairsAndFestivals listing; venue: The Atlantis Center; vendor types allowed: Commercial; organizer site/contact/fee are paywalled on that listing. Lynn Haven Holiday Gun and Knife Show will be held on December 5-6, 2026. You will find a wide range of... | organizer/official page read Nov 6: https://www.strideevents.com/north-florida-gun-show-and-knife-show-panama-citylynn-haven/event-information ("
   },
   {
    "id": "fl6-06037a440b",
@@ -15767,25 +14967,6 @@
    "fee": "From $155",
    "category": "pop-up",
    "notes": "VendorsMap listing (Pop-Up Monthly); runs 2026-10-11 to 2027-02-07; location: Campbell Park, 601 14th St. S., St. Petersburg, FL 33705 | organizer/official page read Nov 6: https://theindieflea.com/ (\"Indie Flea\")"
-  },
-  {
-   "id": "fl6-1886810383",
-   "origin": "seed",
-   "title": "Art Basel Miami Beach",
-   "org": "Art Basel / MCH Group",
-   "city": "Miami Beach",
-   "county": "Miami-Dade",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026",
-   "url": "https://www.artbasel.com/miami-beach/exhibitors?lang=en",
-   "vendorMatch": false,
-   "firstSeen": "2026-11-06",
-   "verified": true,
-   "source_url": "https://vendorsmap.com/events/1305",
-   "end_date": "2026-12-06",
-   "category": "festival",
-   "notes": "VendorsMap listing (Festival Annual); runs 2026-12-04 to 2026-12-06; location: Miami Beach Convention Center, 1901 Convention Center Dr, Miami Beach, FL 33139 | organizer/official page read Nov 6: https://www.artbasel.com/miami-beach/exhibitors?lang=en (\"Art Basel Miami Beach | Exhibitors | Art Basel\")"
   },
   {
    "id": "fl6-d4064a4085",
@@ -16122,25 +15303,6 @@
    "notes": "VendorsMap listing (Farmers Market Weekly); runs 2026-01-01 to 2026-12-31; location: Aventura Mall, 19501 Biscayne Boulevard, Aventura, FL 33180 (upper & lower levels) | organizer/official page read Nov 6: https://aventuramall.com/aventura-market/ (\"The Aventura Market: Miami's Best Farmers Market\")"
   },
   {
-   "id": "fl6-ba09e3db69",
-   "origin": "seed",
-   "title": "St. Cloud Holiday Festival",
-   "org": "Rotary Club of Kissimmee Bay",
-   "city": "St. Cloud",
-   "county": "Osceola",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://www.eventleaf.com/Attendee/Attendee/EventPage?eId=TENuPlNXnZyVQMHiyl5fyQ%3D%3D",
-   "vendorMatch": false,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://vendorsmap.com/events/38448",
-   "end_date": "2026-12-06",
-   "category": "festival",
-   "notes": "Unverified. VendorsMap listing (Festival Annual); runs 2026-12-05 to 2026-12-06; location: Downtown St. Cloud, New York Avenue, St. Cloud, FL 34769 | organizer/official page read Nov 6: https://www.eventleaf.com/Attendee/Attendee/EventPage?eId=TENuPlNXnZyVQMHiyl5fyQ%3D%3D (\"2025 St. Cloud Holiday Festival\") — date not found on that page"
-  },
-  {
    "id": "fl6-a5de7d5605",
    "origin": "seed",
    "title": "Downtown Palatka Christmas Market",
@@ -16281,26 +15443,6 @@
    "notes": "Unverified. VendorsMap listing (Festival Weekly); runs 2026-10-11 to 2027-10-11; location: Lincoln Road Mall, Miami Beach, FL 33139"
   },
   {
-   "id": "fl6-3a515ebce2",
-   "origin": "seed",
-   "title": "Cocoa Village Art & Craft Holiday Bazaar",
-   "org": "Historic Cocoa Village Main Street",
-   "city": "Cocoa",
-   "county": "Brevard",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026",
-   "url": "https://visitcocoavillage.com/event/art-craft-holiday-bazaar",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": true,
-   "source_url": "https://vendorsmap.com/events/3156",
-   "end_date": "2026-12-06",
-   "fee": "$235 (10x10 single), $470 (10x20 double), $25 jury fee",
-   "category": "craft fair",
-   "notes": "VendorsMap listing (Craft Fair Annual); runs 2026-12-05 to 2026-12-06; location: Cocoa Riverfront Park, Downtown Cocoa Village, Cocoa, FL 32922 | organizer/official page read Nov 6: https://visitcocoavillage.com/event/art-craft-holiday-bazaar (\"Cocoa Village Florida | Art & Craft Holiday Bazaar\")"
-  },
-  {
    "id": "fl6-0a56962c34",
    "origin": "seed",
    "title": "Central Sarasota Farmers Market",
@@ -16356,27 +15498,6 @@
    "when": "Weekly: Year-round Weekly RAILROAD PARK DOWNTOWN HAINES CITY (6TH AND JONES AVE), HAINES CITY, FL 33844",
    "category": "farmers market",
    "notes": "Unverified. VendorsMap listing (Farmers Market Weekly); runs 2026-01-01 to 2026-12-31; location: RAILROAD PARK DOWNTOWN HAINES CITY (6TH AND JONES AVE), HAINES CITY, FL 33844"
-  },
-  {
-   "id": "fl6-09f69e5e20",
-   "origin": "seed",
-   "title": "Market Days Tallahassee",
-   "org": "Tallahassee Museum / Market Days",
-   "city": "Tallahassee",
-   "county": "Leon",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://marketdays.org/",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://vendorsmap.com/events/3443",
-   "end_date": "2026-12-06",
-   "fee": "$35 application + $100 deposit; balance due by Aug 31 (space fees at checkout)",
-   "category": "craft fair",
-   "contact_email": "v_charles@yahoo.com",
-   "notes": "Unverified. VendorsMap listing (Craft Fair Annual); runs 2026-12-05 to 2026-12-06; location: North Florida Fairgrounds, 441 E Paul Russell Road, Tallahassee, FL 32301 | organizer/official page read Nov 6: https://marketdays.org/ (\"Home - Market Days\") — date not found on that page"
   },
   {
    "id": "fl6-18fc192ffb",
@@ -17542,25 +16663,6 @@
    "when": "Monthly: Starting Jan 9,",
    "category": "craft fair",
    "notes": "Unverified. VendorsMap listing (Craft Fair Monthly); runs 2027-01-09 to 2027-01-09; location: Cambier Park, 580 8th St South, Naples, FL 34102"
-  },
-  {
-   "id": "fl6-edca230c18",
-   "origin": "seed",
-   "title": "36th Annual Holiday Craft Fair",
-   "org": "South Florida Fair & Palm Beach County Expositions",
-   "city": "West Palm Beach",
-   "county": "Palm Beach",
-   "state": "FL",
-   "type": "county",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://www.southfloridafair.com/events/2026/bucklers-36th-annual-fall-craft-fair",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://vendorsmap.com/events/39453",
-   "end_date": "2026-12-06",
-   "category": "craft fair",
-   "notes": "Unverified. VendorsMap listing (Craft Fair Annual); runs 2026-12-05 to 2026-12-06; location: South Florida Fairgrounds, 9067 Southern Blvd, West Palm Beach, FL 33411 | organizer/official page read Nov 6: https://www.southfloridafair.com/events/2026/bucklers-36th-annual-fall-craft-fair (\"Buckler's 36th Annual Fall Craft Fair\") — date not found on that page"
   },
   {
    "id": "fl6-9fbd8e7e76",
@@ -19105,25 +18207,6 @@
    "notes": "VendorsMap listing (Farmers Market Weekly); runs 2026-09-05 to 2027-05-29; location: Wellington Amphitheater, 12100 Forest Hill Blvd, Wellington, FL 33414 | organizer/official page read Nov 6: https://www.wellingtonfl.gov/2409/Vendor-Interest-Form (\"Vendor Interest Form | Wellington, FL\")"
   },
   {
-   "id": "fl6-742eaeaa0f",
-   "origin": "seed",
-   "title": "European Holiday Market",
-   "org": "Bradenton Area Convention and Visitors Bureau",
-   "city": "Palmetto",
-   "county": "Manatee",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026",
-   "url": "https://www.europeanholidaymarket.com/information/",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": true,
-   "source_url": "https://vendorsmap.com/events/36323",
-   "end_date": "2026-12-06",
-   "category": "craft fair",
-   "notes": "VendorsMap listing (Craft Fair Annual); runs 2026-12-02 to 2026-12-06; location: Bradenton Area Convention Center, 1 Haben Blvd, Palmetto, FL 34221 | organizer/official page read Nov 6: https://www.europeanholidaymarket.com/information/ (\"Information - European Holiday Market\")"
-  },
-  {
    "id": "fl6-97ce4d69a9",
    "origin": "seed",
    "title": "Port St. Lucie Green Market",
@@ -19789,26 +18872,6 @@
    "time": "9:00 AM - 2:00 PM",
    "category": "farmers market",
    "notes": "Unverified. VendorsMap listing (Farmers Market Weekly); runs 2026-01-01 to 2026-12-31; location: 310 SE 3rd St, Ocala, FL 34471"
-  },
-  {
-   "id": "fl6-fb018f469a",
-   "origin": "seed",
-   "title": "Cracker Christmas",
-   "org": "Fort Christmas Historical Society",
-   "city": "Christmas",
-   "county": "Orange",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://fchsinfo.com/cracker-christmas/",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://vendorsmap.com/events/39034",
-   "end_date": "2026-12-06",
-   "category": "festival",
-   "contact_email": "fortchristmas1990@gmail.com",
-   "notes": "Unverified. VendorsMap listing (Festival Annual); runs 2026-12-05 to 2026-12-06; location: Fort Christmas Historical Park, 1300 N Fort Christmas Rd, Christmas, FL 32709 | organizer/official page read Nov 6: https://fchsinfo.com/cracker-christmas/ (\"Cracker Christmas - Fort Christmas Historical Society\") — date not found on that page"
   },
   {
    "id": "fl6-b439567351",
@@ -20946,25 +20009,6 @@
    "when": "Monthly: Starting Dec 10,",
    "category": "pop-up",
    "notes": "Unverified. VendorsMap listing (Pop-Up Monthly); runs 2026-12-10 to 2026-12-10; location: The Shorely at Marina Village, 849 Seabreeze Blvd, Fort Lauderdale, FL 33316 | organizer/official page read Nov 6: https://www.flamingoflea.com/events (\"Flamingo Flea - Fort Lauderdale and Boca Raton\") — date not found on that page"
-  },
-  {
-   "id": "fl6-009f09239f",
-   "origin": "seed",
-   "title": "Christmas at the Market at Renninger's",
-   "org": "Renninger's Twin Markets",
-   "city": "Mount Dora",
-   "county": "Lake",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026 (unverified: confirm on the organizer page)",
-   "url": "https://renningers.net/",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://vendorsmap.com/events/38485",
-   "end_date": "2026-12-06",
-   "category": "pop-up",
-   "notes": "Unverified. VendorsMap listing (Pop-Up Annual); runs 2026-12-05 to 2026-12-06; location: Renninger's Florida Twin Markets, 20651 US Highway 441, Mount Dora, FL 32757 | organizer/official page read Nov 6: https://renningers.net/ (\"Renningers Promotions\") — date not found on that page"
   },
   {
    "id": "fl6-835b166cbb",
@@ -22240,5 +21284,5 @@
   }
  ],
  "newThisRun": [],
- "vettedThisRun": 13
+ "vettedThisRun": 11
 }
