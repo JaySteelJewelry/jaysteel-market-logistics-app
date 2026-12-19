@@ -42,13 +42,10 @@ export default async function OpportunitiesPage({
     status: one(params, "status") ?? "all",
     verified: one(params, "verified") ?? "",
     window: one(params, "window") ?? "all",
-    // Default to the newest finds. Under the date sort a lead discovered today sits
-    // behind every dated event — page 21 or later of a 1,300-row feed — so it was
-    // effectively invisible on arrival. Event date sort is still one click away.
+    // Newest found by default so a lead discovered today lands on page 1.
     sort: one(params, "sort") ?? "discovered",
     saved: one(params, "saved") === "1" ? "1" : "",
     page: Number(one(params, "page") ?? 1) || 1,
-    perPage: 25,
   };
 
   const [{ rows, total, page, pages }, facets] = await Promise.all([

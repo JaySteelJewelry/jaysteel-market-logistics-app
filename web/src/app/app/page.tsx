@@ -252,7 +252,7 @@ export default async function DashboardPage() {
             title="Newest discoveries"
             subtitle="Fresh additions from the scout cells and screening desk."
             action={
-              <Link href="/app/opportunities?sort=discovered" className="btn btn-ghost btn-sm gap-1">
+              <Link href="/app/opportunities" className="btn btn-ghost btn-sm gap-1">
                 View all <ArrowRight size={12} />
               </Link>
             }
