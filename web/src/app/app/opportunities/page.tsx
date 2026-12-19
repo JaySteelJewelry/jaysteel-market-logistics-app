@@ -42,7 +42,10 @@ export default async function OpportunitiesPage({
     status: one(params, "status") ?? "all",
     verified: one(params, "verified") ?? "",
     window: one(params, "window") ?? "all",
-    sort: one(params, "sort") ?? "date",
+    // Default to the newest finds. Under the date sort a lead discovered today sits
+    // behind every dated event — page 21 or later of a 1,300-row feed — so it was
+    // effectively invisible on arrival. Event date sort is still one click away.
+    sort: one(params, "sort") ?? "discovered",
     saved: one(params, "saved") === "1" ? "1" : "",
     page: Number(one(params, "page") ?? 1) || 1,
     perPage: 25,
