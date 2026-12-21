@@ -18,8 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       # Existing test suite (test/site.test.mjs): shell assets, service-worker version
@@ -32,7 +32,7 @@ jobs:
           fail=0
           for f in $(git ls-files '*.js'); do node --check "$f" || fail=1; done
           exit $fail
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       # All JSON parses, events.json valid against its schema, opportunities.json valid
