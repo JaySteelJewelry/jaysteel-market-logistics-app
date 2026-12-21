@@ -12,6 +12,8 @@ opp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(opp)
 
 TODAY = opp.TODAY
+# Fixture dates are relative to TODAY so the tests do not age out.
+EVENT_DAY = TODAY + timedelta(days=14)
 
 
 class TestKeep(unittest.TestCase):
@@ -55,42 +57,46 @@ class TestMk(unittest.TestCase):
 
 class TestJsonLd(unittest.TestCase):
     def test_extracts_events(self):
+        day = EVENT_DAY.isoformat()
         html = ('<script type="application/ld+json">'
                 '{"@context":"http://schema.org","@type":"Event","name":"Fall Bazaar",'
-                '"startDate":"2026-11-21T10:00","url":"https://x/event",'
+                f'"startDate":"{day}T10:00","url":"https://x/event",'
                 '"location":{"@type":"Place","name":"Town Green","address":{"addressLocality":"Savannah","addressRegion":"GA"}}}'
                 '</script>')
         evs = list(opp._jsonld_events(html))
         self.assertEqual(len(evs), 1)
         self.assertEqual(evs[0]["name"], "Fall Bazaar")
-        self.assertEqual(evs[0]["startDate"], "2026-11-21T10:00")
+        self.assertEqual(evs[0]["startDate"], f"{day}T10:00")
 
 
 class TestAllevents(unittest.TestCase):
     def test_parses_events_and_filters_non_vendor(self):
-        fixture = '''
-        <script type="application/ld+json">{"@type":"Event","name":"Riverside Artisan Market",
-          "startDate":"2026-11-21T10:00","url":"https://allevents.in/fl/market1",
-          "location":{"@type":"Place","name":"Town Green","address":{"addressLocality":"Jacksonville","addressRegion":"FL"}},
-          "description":"Vendors wanted, booths from $45"}</script>
-        <script type="application/ld+json">{"@type":"Event","name":"Live Comedy Night",
-          "startDate":"2026-11-21T20:00","url":"https://allevents.in/fl/comedy",
-          "description":"Stand up show"}</script>
+        day = EVENT_DAY.isoformat()
+        fixture = f'''
+        <script type="application/ld+json">{{"@type":"Event","name":"Riverside Artisan Market",
+          "startDate":"{day}T10:00","url":"https://allevents.in/fl/market1",
+          "location":{{"@type":"Place","name":"Town Green","address":{{"addressLocality":"Jacksonville","addressRegion":"FL"}}}},
+          "description":"Vendors wanted, booths from $45"}}</script>
+        <script type="application/ld+json">{{"@type":"Event","name":"Live Comedy Night",
+          "startDate":"{day}T20:00","url":"https://allevents.in/fl/comedy",
+          "description":"Stand up show"}}</script>
         '''
         src = ("AllEvents: Florida", "allevents", "u", "market", "", "", "FL")
         out = opp._allevents_parse(src, fixture)
         self.assertEqual(len(out), 1)
         it = out[0]
         self.assertEqual(it["title"], "Riverside Artisan Market")
-        self.assertEqual(it["date"], "2026-11-21")
+        self.assertEqual(it["date"], day)
         self.assertEqual(it["state"], "FL")
         self.assertEqual(it["feed"], "allevents")
 
     def test_skips_past_and_horizon_events(self):
-        fixture = ('<script type="application/ld+json">{"@type":"Event","name":"Old Market",'
-                   '"startDate":"2020-01-01","url":"u1"}</script>'
-                   '<script type="application/ld+json">{"@type":"Event","name":"Far Market",'
-                   '"startDate":"2038-01-01","url":"u2"}</script>')
+        past = (TODAY - timedelta(days=1)).isoformat()
+        far = (TODAY + timedelta(days=400)).isoformat()
+        fixture = (f'<script type="application/ld+json">{{"@type":"Event","name":"Old Market",'
+                   f'"startDate":"{past}","url":"u1"}}</script>'
+                   f'<script type="application/ld+json">{{"@type":"Event","name":"Far Market",'
+                   f'"startDate":"{far}","url":"u2"}}</script>')
         src = ("AllEvents: Florida", "allevents", "u", "market", "", "", "FL")
         self.assertEqual(opp._allevents_parse(src, fixture), [])
 
@@ -136,15 +142,18 @@ class TestBingParse(unittest.TestCase):
 
 class TestVetParse(unittest.TestCase):
     def test_full_extraction(self):
-        html = """<html><head>
+        day = EVENT_DAY.isoformat()
+        apply_by = EVENT_DAY - timedelta(days=4)
+        apply_by_text = f"{apply_by.strftime('%B')} {apply_by.day}, {apply_by.year}"
+        html = f"""<html><head>
         <script type="application/ld+json">
-        {"@context":"http://schema.org","@type":"Event","name":"Holiday Makers Market",
-         "startDate":"2026-12-05T09:00","url":"https://www.example.org/event/123",
-         "location":{"@type":"Place","name":"Old Town Hall","address":{"addressLocality":"Athens","addressRegion":"GA"}},
-         "offers":{"@type":"Offer","price":"45.00","url":"https://forms.example.org/booth-application"}}
+        {{"@context":"http://schema.org","@type":"Event","name":"Holiday Makers Market",
+         "startDate":"{day}T09:00","url":"https://www.example.org/event/123",
+         "location":{{"@type":"Place","name":"Old Town Hall","address":{{"addressLocality":"Athens","addressRegion":"GA"}}}},
+         "offers":{{"@type":"Offer","price":"45.00","url":"https://forms.example.org/booth-application"}}}}
         </script></head><body>
         <h1>Holiday Makers Market</h1>
-        <p>Apply by December 1, 2026. Fee $45.</p>
+        <p>Apply by {apply_by_text}. Fee $45.</p>
         <a href="/vendor-application" class="btn">Apply to Vend</a>
         <a href="mailto:booth@example.org">booth@example.org</a>
         </body></html>"""
@@ -152,7 +161,7 @@ class TestVetParse(unittest.TestCase):
         upd = opp.vet_parse(html, "https://www.example.org/event/123", it)
         self.assertTrue(upd["verified"])
         self.assertIn("verifiedAt", upd)
-        self.assertEqual(upd["date"], "2026-12-05")
+        self.assertEqual(upd["date"], day)
         self.assertEqual(upd["registration_url"], "https://forms.example.org/booth-application")
         self.assertEqual(upd["city"], "Athens")
         self.assertEqual(upd["state"], "GA")
