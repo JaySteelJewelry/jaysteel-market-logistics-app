@@ -82,6 +82,7 @@ class TestJsonLd(unittest.TestCase):
             out = opp.p_jsonld(src)
         self.assertEqual(len(out), 1)
         it = out[0]
+        self.assertEqual(it["feed"], "jsonld")
         self.assertEqual(it["title"], "Savannah Riverfront Artisan Market")
         self.assertEqual(it["date"], d.isoformat())
         self.assertEqual(it["location"], "Riverfront Plaza")
