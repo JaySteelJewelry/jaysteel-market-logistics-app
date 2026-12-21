@@ -89,6 +89,20 @@ the feed itself.
 - Add a source or search query: one line in `SOURCES` at the top of the script. Parser unit tests live in
   `scripts/test_scan.py` and run on every push/PR.
 
+## Docs
+
+- [agents/master_prompt.md](agents/master_prompt.md) — top rules for AI agents
+- [docs/architecture.md](docs/architecture.md) — how the parts fit together
+- [docs/source-compliance-policy.md](docs/source-compliance-policy.md) — allowed and blocked sources
+- [docs/data-quality-policy.md](docs/data-quality-policy.md) — no invented facts, freshness, duplicates
+- [docs/ai-security-policy.md](docs/ai-security-policy.md) — fetched text, secrets, least privilege
+- [docs/database-schema.md](docs/database-schema.md) — data model (there is no database)
+- [docs/acceptance-criteria.md](docs/acceptance-criteria.md) — pass/fail checks
+- [backlog/epics.md](backlog/epics.md) · [backlog/tasks.md](backlog/tasks.md) — outcomes and ready tasks
+- [governance/approval-policy.md](governance/approval-policy.md) — what needs a human yes
+- [governance/deployment-policy.md](governance/deployment-policy.md) — deploy checklist
+- [governance/rollback-policy.md](governance/rollback-policy.md) — how to revert
+
 ## Development
 
 No build step — this is a static site. A few things make it keep working:
