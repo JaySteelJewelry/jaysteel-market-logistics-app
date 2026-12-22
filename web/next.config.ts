@@ -16,8 +16,9 @@ const devOrigins = (process.env.ALLOWED_DEV_ORIGINS ?? "")
 const nextConfig: NextConfig = {
   output: "standalone",
   // libSQL ships native bindings for the file: driver, so keep it out of the
-  // server bundle and let Node resolve it at runtime.
-  serverExternalPackages: ["@libsql/client", "libsql"],
+  // server bundle and let Node resolve it at runtime. pg is a native module
+  // too.
+  serverExternalPackages: ["@libsql/client", "libsql", "pg"],
   allowedDevOrigins: devOrigins,
   turbopack: {
     rules: {

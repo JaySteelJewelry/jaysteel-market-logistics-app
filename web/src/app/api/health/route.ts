@@ -17,7 +17,7 @@ export async function GET() {
       ok: true,
       service: "vendorscout",
       version: "1.0.0",
-      database: "sqlite",
+      database: process.env.DATABASE_URL?.trim() ? "postgres" : "sqlite",
       counties,
       sources,
       workspaces,

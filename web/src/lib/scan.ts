@@ -953,7 +953,9 @@ export async function runScan(
     if (!read.ok) await rememberHostBackoff(key, read);
     if (!fresh && (!read.ok || read.text.length <= MAX_CACHED_PAGE)) {
       await run(
-        "INSERT OR REPLACE INTO page_cache (url, body, fetched_at, failure, retry_after) VALUES (?, ?, ?, ?, ?)",
+        `INSERT INTO page_cache (url, body, fetched_at, failure, retry_after) VALUES (?, ?, ?, ?, ?)
+         ON CONFLICT(url) DO UPDATE SET body = excluded.body, fetched_at = excluded.fetched_at,
+           failure = excluded.failure, retry_after = excluded.retry_after`,
         [
           key,
           read.ok ? read.text : "",
@@ -1576,7 +1578,7 @@ export async function runScan(
         } else {
           stats.updated++;
           await run(
-            "UPDATE opportunities SET updated_at = ?, relevance = MAX(20, relevance - 4) WHERE id = ? AND workspace_id = ?",
+            "UPDATE opportunities SET updated_at = ?, relevance = CASE WHEN relevance - 4 < 20 THEN 20 ELSE relevance - 4 END WHERE id = ? AND workspace_id = ?",
             [now(), lead.id, workspaceId],
           );
           addLog("warn", `Could not confirm “${lead.title}” — queued for the next pass`, "Screening desk");
@@ -1590,14 +1592,26 @@ export async function runScan(
       "UPDATE runs SET status = 'completed', finished_at = ?, stats_json = ?, log_json = ? WHERE id = ?",
       [finished, JSON.stringify(stats), JSON.stringify(log), runId],
     );
+    const agentRow = await first<{ stats_json: string | null }>(
+      "SELECT stats_json FROM agents WHERE id = ?",
+      [agentId],
+    );
+    let agentStats: Record<string, unknown> = {};
+    try {
+      agentStats = JSON.parse(agentRow?.stats_json || "{}") as Record<string, unknown>;
+    } catch {
+      agentStats = {};
+    }
+    const statNumber = (key: string) => {
+      const value = Number(agentStats[key]);
+      return Number.isFinite(value) ? value : 0;
+    };
+    agentStats.found = statNumber("found") + stats.discovered;
+    agentStats.verified = statNumber("verified") + stats.verified;
+    agentStats.runs = statNumber("runs") + 1;
     await run(
-      `UPDATE agents SET status = 'idle', last_run_at = ?,
-         stats_json = json_set(COALESCE(NULLIF(stats_json,''),'{}'),
-           '$.found', COALESCE(json_extract(stats_json,'$.found'),0) + ?,
-           '$.verified', COALESCE(json_extract(stats_json,'$.verified'),0) + ?,
-           '$.runs', COALESCE(json_extract(stats_json,'$.runs'),0) + 1)
-       WHERE id = ?`,
-      [finished, stats.discovered, stats.verified, agentId],
+      "UPDATE agents SET status = 'idle', last_run_at = ?, stats_json = ? WHERE id = ?",
+      [finished, JSON.stringify(agentStats), agentId],
     );
     const deadKinds = (Object.keys(stats.deadSkips) as PageFailure[]).filter(
       (kind) => stats.deadSkips[kind] > 0,

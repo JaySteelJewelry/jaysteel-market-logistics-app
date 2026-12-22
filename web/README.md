@@ -132,8 +132,10 @@ before anything leaves the workspace.
 
 - **Next.js 16** App Router, React 19, TypeScript strict
 - **Tailwind CSS 4** design system (`src/app/globals.css`)
-- **SQLite** through Node's built-in `node:sqlite` — schema and seed are created on first
-  request, no migration service required
+- **Database** — Postgres through `pg` when `DATABASE_URL` is set (Neon, or any
+  Postgres), Turso (libSQL) through `@libsql/client` when `TURSO_DATABASE_URL` is set,
+  or a local SQLite file by default; schema and seed are created on first request, no
+  migration service required
 - **Web Crypto** PBKDF2 password hashing, hashed session tokens, hashed API keys
 - No ORM, no external auth, no third-party data API required to boot
 
@@ -165,6 +167,8 @@ npm run lint          # eslint
 
 | Variable | Required | Purpose |
 |---|---|---|
+| `DATABASE_URL` | for Postgres | Postgres connection URI (for example Neon). Wins over Turso and the local file |
+| `TURSO_DATABASE_URL` + `TURSO_AUTH_TOKEN` | for Turso | Hosted libSQL database; used when `DATABASE_URL` is unset |
 | `VENDORSCOUT_DB` | no | SQLite path (default `./.data/vendorscout.db`) |
 | `CRON_SECRET` | for scheduling | Authorises `POST /api/cron/scan` and `POST /api/cron/alerts` |
 | `APP_URL` | optional | Public origin used in reset and deadline-alert links (falls back to the request origin) |
@@ -217,19 +221,23 @@ on the `vendorscout-data` volume at `/data/vendorscout.db`. Put it behind a TLS 
 npm ci && npm run build && npm run start
 ```
 
-Requires Node 22.5+ (Node 24 recommended) for `node:sqlite`. Mount a persistent disk for
-`VENDORSCOUT_DB`.
+Requires Node 22.5+ (Node 24 recommended). Mount a persistent disk for `VENDORSCOUT_DB`.
 
 ### Vercel / Cloudflare Workers
 
 The application is portable, but their runtimes do not provide a persistent local
-filesystem, so SQLite cannot be the production store there:
+filesystem, so a local SQLite file cannot be the production store there. Point the app at
+a hosted database instead:
 
-- **Vercel:** replace `src/lib/db.ts` with a Postgres driver (Neon/Supabase) or Turso.
-  Every query already goes through `all` / `first` / `run` / `transaction`, so the swap is
-  contained to one module.
-- **Cloudflare Workers/Sites:** use D1 behind the same helper interface. `node:sqlite`,
-  `node:crypto`, and the fs-based database bootstrap do not run in Workers.
+- **Postgres (Vercel, Node hosts):** set `DATABASE_URL` to a Postgres connection URI
+  (Neon, Supabase, or any Postgres). `src/lib/db.ts` uses `pg` whenever `DATABASE_URL`
+  is set and translates the SQLite-flavoured statements for Postgres. On Vercel, also
+  set `TRUSTED_IP_HEADER` (for example `x-vercel-forwarded-for`).
+- **Turso (libSQL):** set `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`. `src/lib/db.ts`
+  chooses Turso when `TURSO_DATABASE_URL` is set and `DATABASE_URL` is not.
+- **Cloudflare Workers/Sites:** need D1 or another driver behind the same helper
+  interface; the current `src/lib/db.ts` uses `node:fs`, `node:path`, and `node:crypto`,
+  which do not run in Workers.
 
 Static hosting (GitHub Pages, GitLab Pages) cannot run this app: it needs a server for
 auth, the agents, and the database.

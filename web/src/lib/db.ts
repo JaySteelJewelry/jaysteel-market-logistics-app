@@ -3,7 +3,8 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { AsyncLocalStorage } from "node:async_hooks";
-import { createClient, type Client, type ResultSet, type Transaction } from "@libsql/client";
+import { createClient, type Client, type Transaction } from "@libsql/client";
+import { Pool, types as pgTypes, type PoolClient } from "pg";
 import counties from "@/data/counties.json";
 import sources from "@/data/sources.json";
 
@@ -11,22 +12,29 @@ export type SqlValue = string | number | null;
 export type Row = Record<string, SqlValue>;
 
 type Statement = { sql: string; args: SqlValue[] };
-/** Both a Client and a Transaction can run a statement. */
-type Executor = { execute(stmt: Statement): Promise<ResultSet> };
+type ExecResult = { rows: Record<string, unknown>[]; rowsAffected: number };
+/** A pool, client, transaction or local client can run a statement. */
+type Executor = { execute(input: Statement | string): Promise<ExecResult> };
 
 let _client: Client | null = null;
+let _pg: Pool | null = null;
 let _ready: Promise<void> | null = null;
 
 /**
  * Writes issued inside `transaction()` must land on that transaction's
  * connection, so the helpers consult this instead of the shared client.
  */
-const activeTransaction = new AsyncLocalStorage<Transaction>();
+const activeTransaction = new AsyncLocalStorage<Executor>();
 
 /**
- * Turso when TURSO_DATABASE_URL is set, otherwise a local SQLite file. The
- * file URL keeps `npm run dev` and the tests working with no credentials.
+ * Postgres when DATABASE_URL is set (serverless hosts share no disk), Turso
+ * when TURSO_DATABASE_URL is set, otherwise a local SQLite file. The file URL
+ * keeps `npm run dev` and the tests working with no credentials.
  */
+function usingPostgres(): boolean {
+  return Boolean(process.env.DATABASE_URL?.trim());
+}
+
 function databaseUrl(): string {
   const remote = process.env.TURSO_DATABASE_URL?.trim();
   if (remote) return remote;
@@ -53,6 +61,122 @@ function open(): Client {
       : process.env.TURSO_AUTH_TOKEN?.trim() || undefined,
   });
   return _client;
+}
+
+async function libsqlExecute(
+  exec: Client | Transaction,
+  input: Statement | string,
+): Promise<ExecResult> {
+  const stmt = typeof input === "string" ? { sql: input, args: [] } : input;
+  const result = await exec.execute({ sql: stmt.sql, args: stmt.args });
+  // libSQL rows carry extra types (bigint, ArrayBuffer); React server→client
+  // serialization requires plain objects.
+  return {
+    rows: result.rows.map((row) => ({ ...row })),
+    rowsAffected: Number(result.rowsAffected ?? 0),
+  };
+}
+
+/**
+ * SQLite dialect helpers translated for Postgres, so every query keeps one
+ * spelling for the local file, Turso and Postgres.
+ */
+function pgSql(sql: string): string {
+  const pragma = /^\s*PRAGMA\s+table_info\(\s*([A-Za-z_][A-Za-z0-9_]*)\s*\)\s*;?\s*$/i.exec(sql);
+  if (pragma) {
+    return `SELECT column_name AS name FROM information_schema.columns WHERE table_schema = current_schema() AND table_name = '${pragma[1]}'`;
+  }
+  let text = sql;
+  // SQLite ignores a row on every uniqueness clash; ON CONFLICT DO NOTHING is
+  // the Postgres equivalent.
+  if (/\bINSERT\s+OR\s+IGNORE\s+INTO\b/i.test(text)) {
+    text = text.replace(/\bINSERT\s+OR\s+IGNORE\s+INTO\b/i, "INSERT INTO");
+    if (!/\bON\s+CONFLICT\b/i.test(text)) {
+      text = `${text.replace(/;\s*$/, "")} ON CONFLICT DO NOTHING`;
+    }
+  }
+  // SQLite LIKE folds ASCII case; ILIKE does the same on Postgres.
+  text = text.replace(/\bLIKE\b/gi, "ILIKE");
+  // SQLite spells "no limit" as LIMIT -1; Postgres uses LIMIT ALL.
+  text = text.replace(/\bLIMIT\s+-1\b/gi, "LIMIT ALL");
+  return numberPlaceholders(text);
+}
+
+/** libSQL uses `?`; Postgres uses `$1`, `$2`, ... in order. */
+function numberPlaceholders(sql: string): string {
+  let out = "";
+  let n = 0;
+  let quote: string | null = null;
+  for (let i = 0; i < sql.length; i++) {
+    const ch = sql[i];
+    if (quote) {
+      out += ch;
+      if (ch === quote) {
+        if (sql[i + 1] === quote) out += sql[++i];
+        else quote = null;
+      }
+    } else if (ch === "'" || ch === '"') {
+      quote = ch;
+      out += ch;
+    } else if (ch === "?") {
+      n += 1;
+      out += `$${n}`;
+    } else {
+      out += ch;
+    }
+  }
+  return out;
+}
+
+function pool(): Pool {
+  if (_pg) return _pg;
+  // COUNT(*) and SUM() return bigint (OID 20); numeric (OID 1700) covers
+  // round(). The app treats both as plain numbers, as SQLite returns them.
+  pgTypes.setTypeParser(20, (value: string) => Number(value));
+  pgTypes.setTypeParser(1700, (value: string) => Number(value));
+  _pg = new Pool({
+    connectionString: process.env.DATABASE_URL,
+    max: 3,
+    idleTimeoutMillis: 10_000,
+    allowExitOnIdle: true,
+  });
+  return _pg;
+}
+
+async function pgExecute(
+  exec: Pool | PoolClient,
+  input: Statement | string,
+): Promise<ExecResult> {
+  const stmt = typeof input === "string" ? { sql: input, args: [] } : input;
+  const result = await exec.query(pgSql(stmt.sql), stmt.args as unknown[]);
+  return {
+    rows: result.rows as Record<string, unknown>[],
+    rowsAffected: Number(result.rowCount ?? 0),
+  };
+}
+
+function rawExecutor(): Executor {
+  if (usingPostgres()) {
+    const p = pool();
+    return { execute: (input) => pgExecute(p, input) };
+  }
+  const client = open();
+  return { execute: (input) => libsqlExecute(client, input) };
+}
+
+async function pgBatch(stmts: Statement[]): Promise<void> {
+  if (stmts.length === 0) return;
+  const client = await pool().connect();
+  try {
+    await client.query("BEGIN");
+    for (const stmt of stmts) await pgExecute(client, stmt);
+    await client.query("COMMIT");
+  } catch (err) {
+    await client.query("ROLLBACK").catch(() => undefined);
+    throw err;
+  } finally {
+    client.release();
+  }
 }
 
 const SCHEMA = `
@@ -243,7 +367,8 @@ CREATE INDEX IF NOT EXISTS idx_audit_ws ON audit (workspace_id, created_at);
 CREATE TABLE IF NOT EXISTS rate_limits (
   key TEXT PRIMARY KEY,
   count INTEGER NOT NULL DEFAULT 0,
-  window_start INTEGER NOT NULL
+  -- epoch milliseconds, so 64-bit on Postgres
+  window_start BIGINT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS password_resets (
   id TEXT PRIMARY KEY,
@@ -277,7 +402,7 @@ CREATE INDEX IF NOT EXISTS idx_page_cache_fetched ON page_cache (fetched_at);
 -- host, so the table needs no prune pass.
 CREATE TABLE IF NOT EXISTS host_backoff (
   host TEXT PRIMARY KEY,
-  until INTEGER NOT NULL,
+  until BIGINT NOT NULL,
   failure TEXT NOT NULL,
   retry_after INTEGER NOT NULL DEFAULT 0
 );
@@ -312,15 +437,24 @@ function inferSourceState(name: string, url: string): string | null {
 }
 
 async function bootstrap(): Promise<void> {
-  const db = open();
-  // Remote libSQL owns its journal and locking settings; these only apply to
-  // the local file.
-  if (isLocal(databaseUrl())) {
-    await db.executeMultiple(
-      "PRAGMA journal_mode = WAL;\nPRAGMA busy_timeout = 5000;\nPRAGMA foreign_keys = ON;",
-    );
+  if (usingPostgres()) {
+    await pool().query(SCHEMA);
+  } else {
+    const client = open();
+    // Remote libSQL owns its journal and locking settings; these only apply to
+    // the local file.
+    if (isLocal(databaseUrl())) {
+      await client.executeMultiple(
+        "PRAGMA journal_mode = WAL;\nPRAGMA busy_timeout = 5000;\nPRAGMA foreign_keys = ON;",
+      );
+    }
+    await client.executeMultiple(SCHEMA);
   }
-  await db.executeMultiple(SCHEMA);
+  const db = rawExecutor();
+  const batch = (stmts: Statement[]): Promise<void> =>
+    usingPostgres()
+      ? pgBatch(stmts)
+      : open().batch(stmts, "write").then(() => undefined);
 
   // Existing databases predate newer columns, so add them in place.
   const sourceColumns = new Set(
@@ -367,7 +501,7 @@ async function bootstrap(): Promise<void> {
       "UPDATE sources SET active = 1, checks = 0, last_status = NULL WHERE active = 0 OR last_status IN ('challenged', 'retrial')",
     );
     await db.execute({
-      sql: "INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)",
+      sql: "INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
       args: ["migrate:workspace-parks", new Date().toISOString()],
     });
   }
@@ -384,7 +518,7 @@ async function bootstrap(): Promise<void> {
       "UPDATE sources SET active = 1, checks = 0, items_found = 0, last_status = NULL, last_checked_at = NULL",
     );
     await db.execute({
-      sql: "INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)",
+      sql: "INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
       args: ["migrate:workspace-counters", new Date().toISOString()],
     });
   }
@@ -396,15 +530,14 @@ async function bootstrap(): Promise<void> {
   if (seeded.rows.length === 0) {
     // One batch is one round trip; against Turso the per-row loop would be a
     // round trip per county.
-    await db.batch(
+    await batch(
       counties.map((c) => ({
         sql: "INSERT OR IGNORE INTO counties (fips, state, name, lat, lng, population) VALUES (?, ?, ?, ?, ?, ?)",
         args: [c.fips, c.state, c.name, c.lat, c.lng, c.population ?? 0],
       })),
-      "write",
     );
     await db.execute({
-      sql: "INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)",
+      sql: "INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
       args: ["seed:counties", new Date().toISOString()],
     });
   }
@@ -445,7 +578,7 @@ async function bootstrap(): Promise<void> {
       ],
     });
   }
-  if (writes.length > 0) await db.batch(writes, "write");
+  if (writes.length > 0) await batch(writes);
 }
 
 
@@ -461,7 +594,7 @@ export function ready(): Promise<void> {
 
 async function executor(): Promise<Executor> {
   await ready();
-  return activeTransaction.getStore() ?? open();
+  return activeTransaction.getStore() ?? rawExecutor();
 }
 
 export async function all<T = Row>(
@@ -470,9 +603,7 @@ export async function all<T = Row>(
 ): Promise<T[]> {
   const db = await executor();
   const result = await db.execute({ sql, args: params });
-  // libSQL rows carry extra types (bigint, ArrayBuffer); React server→client
-  // serialization requires plain objects.
-  return result.rows.map((row) => ({ ...row })) as unknown as T[];
+  return result.rows as unknown as T[];
 }
 
 export async function first<T = Row>(
@@ -482,7 +613,7 @@ export async function first<T = Row>(
   const db = await executor();
   const result = await db.execute({ sql, args: params });
   const row = result.rows[0];
-  return row ? ({ ...row } as unknown as T) : null;
+  return row ? (row as unknown as T) : null;
 }
 
 export async function run(
@@ -491,7 +622,7 @@ export async function run(
 ): Promise<{ changes: number }> {
   const db = await executor();
   const result = await db.execute({ sql, args: params });
-  return { changes: Number(result.rowsAffected ?? 0) };
+  return { changes: result.rowsAffected };
 }
 
 export async function count(
@@ -509,9 +640,25 @@ export async function transaction<T>(fn: () => Promise<T>): Promise<T> {
   if (activeTransaction.getStore()) return fn();
 
   await ready();
+  if (usingPostgres()) {
+    const client = await pool().connect();
+    try {
+      await client.query("BEGIN");
+      const db: Executor = { execute: (input) => pgExecute(client, input) };
+      const result = await activeTransaction.run(db, fn);
+      await client.query("COMMIT");
+      return result;
+    } catch (err) {
+      await client.query("ROLLBACK").catch(() => undefined);
+      throw err;
+    } finally {
+      client.release();
+    }
+  }
   const tx = await open().transaction("write");
   try {
-    const result = await activeTransaction.run(tx, fn);
+    const db: Executor = { execute: (input) => libsqlExecute(tx, input) };
+    const result = await activeTransaction.run(db, fn);
     await tx.commit();
     return result;
   } catch (err) {

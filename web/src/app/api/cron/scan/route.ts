@@ -50,30 +50,45 @@ async function handle(request: Request) {
   const hourlyCutoff = new Date(startedAt - CADENCE_MS.hourly).toISOString();
   const dailyCutoff = new Date(startedAt - CADENCE_MS.daily).toISOString();
   const weeklyCutoff = new Date(startedAt - CADENCE_MS.weekly).toISOString();
-  const workspaces = await all<{ id: string; data_json: string; plan: string }>(
-    `WITH candidates AS (
-       SELECT w.id, w.created_at, s.data_json, w.plan,
-              CASE WHEN json_valid(s.data_json) THEN s.data_json ELSE '{}' END AS settings_json,
-              (SELECT MAX(r.started_at) FROM runs r WHERE r.workspace_id = w.id) AS last_run_at
-         FROM workspaces w
-         JOIN settings s ON s.workspace_id = w.id
-     )
-     SELECT id, data_json, plan
-       FROM candidates
-      WHERE COALESCE(json_extract(settings_json, '$.autopilot.enabled'), 0) = 1
-        AND (
-          last_run_at IS NULL
-          OR (COALESCE(json_extract(settings_json, '$.autopilot.cadence'), 'daily') = 'hourly'
-              AND last_run_at <= ?)
-          OR (COALESCE(json_extract(settings_json, '$.autopilot.cadence'), 'daily') = 'weekly'
-              AND last_run_at <= ?)
-          OR (COALESCE(json_extract(settings_json, '$.autopilot.cadence'), 'daily') NOT IN ('hourly', 'weekly')
-              AND last_run_at <= ?)
-        )
-      ORDER BY last_run_at IS NOT NULL, last_run_at ASC, created_at ASC
-      LIMIT ?`,
-    [hourlyCutoff, weeklyCutoff, dailyCutoff, SWEEPS_PER_CALL],
+  const candidates = await all<{
+    id: string;
+    created_at: string;
+    data_json: string;
+    plan: string;
+    last_run_at: string | null;
+  }>(
+    `SELECT w.id, w.created_at, s.data_json, w.plan,
+            (SELECT MAX(r.started_at) FROM runs r WHERE r.workspace_id = w.id) AS last_run_at
+       FROM workspaces w
+       JOIN settings s ON s.workspace_id = w.id`,
   );
+  // Settings are JSON text, so the cadence filter runs here, not in SQL.
+  const workspaces = candidates
+    .map((row) => {
+      try {
+        return { ...row, settings: JSON.parse(row.data_json) as WorkspaceSettings };
+      } catch {
+        return { ...row, settings: null };
+      }
+    })
+    .filter((row) => {
+      if (!row.settings?.autopilot?.enabled) return false;
+      if (!row.last_run_at) return true;
+      const cadence = row.settings.autopilot.cadence;
+      const cutoff =
+        cadence === "hourly" ? hourlyCutoff : cadence === "weekly" ? weeklyCutoff : dailyCutoff;
+      return row.last_run_at <= cutoff;
+    })
+    .sort((a, b) => {
+      if ((a.last_run_at === null) !== (b.last_run_at === null)) {
+        return a.last_run_at === null ? -1 : 1;
+      }
+      if (a.last_run_at && b.last_run_at && a.last_run_at !== b.last_run_at) {
+        return a.last_run_at < b.last_run_at ? -1 : 1;
+      }
+      return a.created_at < b.created_at ? -1 : a.created_at > b.created_at ? 1 : 0;
+    })
+    .slice(0, SWEEPS_PER_CALL);
 
   const results: {
     workspaceId: string;
@@ -84,12 +99,8 @@ async function handle(request: Request) {
 
   for (const ws of workspaces) {
     if (Date.now() - startedAt > SWEEP_BUDGET_MS) break;
-    let settings: WorkspaceSettings;
-    try {
-      settings = JSON.parse(ws.data_json) as WorkspaceSettings;
-    } catch {
-      continue;
-    }
+    const settings = ws.settings;
+    if (!settings) continue;
     if (!settings.autopilot?.enabled) continue;
     const agent = await first<{ id: string }>(
       "SELECT id FROM agents WHERE workspace_id = ? AND role = 'scout' ORDER BY name LIMIT 1",

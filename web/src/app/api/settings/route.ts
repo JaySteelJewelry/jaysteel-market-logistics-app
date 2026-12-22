@@ -43,9 +43,23 @@ export async function PATCH(request: Request) {
     if (name.length < 2) return fail("Workspace name is required.");
     const timezone = str(body.timezone, 60) || "America/New_York";
     await run("UPDATE workspaces SET name = ?, timezone = ? WHERE id = ?", [name, timezone, auth.workspace.id]);
+    const settingsRow = await first<{ data_json: string }>(
+      "SELECT data_json FROM settings WHERE workspace_id = ?",
+      [auth.workspace.id],
+    );
+    let settingsData: Record<string, unknown> = {};
+    try {
+      settingsData = settingsRow
+        ? (JSON.parse(settingsRow.data_json) as Record<string, unknown>)
+        : {};
+    } catch {
+      settingsData = {};
+    }
+    settingsData.timezone = timezone;
     await run(
-      "UPDATE settings SET data_json = json_set(data_json, '$.timezone', ?), updated_at = ? WHERE workspace_id = ?",
-      [timezone, stamp, auth.workspace.id],
+      `INSERT INTO settings (workspace_id, data_json, updated_at) VALUES (?, ?, ?)
+       ON CONFLICT(workspace_id) DO UPDATE SET data_json = excluded.data_json, updated_at = excluded.updated_at`,
+      [auth.workspace.id, JSON.stringify(settingsData), stamp],
     );
     await audit(auth.workspace.id, auth.user.id, "workspace.updated", name);
     return json({ ok: true });

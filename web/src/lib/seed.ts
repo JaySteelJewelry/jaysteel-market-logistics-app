@@ -139,8 +139,9 @@ export async function seedWorkspace(
 
   await transaction(async () => {
     await run(
-      `INSERT OR IGNORE INTO county_coverage (workspace_id, county_fips)
-       SELECT ?, fips FROM counties`,
+      `INSERT INTO county_coverage (workspace_id, county_fips)
+       SELECT ?, fips FROM counties WHERE true
+       ON CONFLICT(workspace_id, county_fips) DO NOTHING`,
       [workspaceId],
     );
 
@@ -240,7 +241,8 @@ export async function seedWorkspace(
     }
 
     await run(
-      `INSERT OR REPLACE INTO settings (workspace_id, data_json, updated_at) VALUES (?, ?, ?)`,
+      `INSERT INTO settings (workspace_id, data_json, updated_at) VALUES (?, ?, ?)
+       ON CONFLICT(workspace_id) DO UPDATE SET data_json = excluded.data_json, updated_at = excluded.updated_at`,
       [workspaceId, JSON.stringify(DEFAULT_SETTINGS), createdAt],
     );
 
@@ -271,7 +273,8 @@ export async function seedWorkspace(
       social: opts.demo ? "@cedarandstone" : "",
     };
     await run(
-      `INSERT OR REPLACE INTO vendor_profiles (workspace_id, data_json, updated_at) VALUES (?, ?, ?)`,
+      `INSERT INTO vendor_profiles (workspace_id, data_json, updated_at) VALUES (?, ?, ?)
+       ON CONFLICT(workspace_id) DO UPDATE SET data_json = excluded.data_json, updated_at = excluded.updated_at`,
       [workspaceId, JSON.stringify(profile), createdAt],
     );
 
@@ -290,8 +293,10 @@ export async function seedWorkspace(
       { t: createdAt, level: "info", agent: "Applications desk", message: "Vendor profile template ready — complete it to unlock one-tap applications." },
     ];
     await run(
-      `INSERT OR REPLACE INTO runs (id, workspace_id, agent_id, trigger, status, started_at, finished_at, stats_json, log_json)
-       VALUES (?, ?, ?, 'bootstrap', 'completed', ?, ?, ?, ?)`,
+      `INSERT INTO runs (id, workspace_id, agent_id, trigger, status, started_at, finished_at, stats_json, log_json)
+       VALUES (?, ?, ?, 'bootstrap', 'completed', ?, ?, ?, ?)
+       ON CONFLICT(id) DO UPDATE SET status = excluded.status, finished_at = excluded.finished_at,
+         stats_json = excluded.stats_json, log_json = excluded.log_json`,
       [
         baselineId,
         workspaceId,
