@@ -102,7 +102,7 @@ Top level: `{ updated, refresh?, coverage?, sources[], items[], ongoing[], newTh
 | `data/opportunities_vetted.json` | Leads checked by hand. Same item shape. Read by the `vetted` source. |
 | `data/markets.ics` | iCalendar. Made from `events.json`. Declined markets left out. |
 | `assets/geo.json` | `{ places: { "<exact address>": [lat, lng] } }`, optional third value `1` = approximate. |
-| `data/discord.json` | The Discord card message id, so the next run edits the same card. |
+| [`data/discord.json`](../data/discord.json) | The Discord card channel id and message id, so the next run edits the same card. A Discord message link also needs the server id, which is not stored in this repo. |
 | `data/ga_guide.json` | Georgia reference data. |
 | `data/products.enc.json`, `data/research.enc.json` | Encrypted HQ data. Never open, never parse, never decrypt. |
 

@@ -68,6 +68,7 @@ Times are 24-hour Eastern (`"18:00"` = 6 PM). Multi-day events add `"endDate"`.
 `.github/workflows/discord-logistics.yml` posts/edits one "Logistics" card in the private JAY STEEL Discord
 (daily at 7 AM Eastern, on every change to `data/events.json`, or by hand from the Actions tab → Run workflow).
 The webhook URL lives only in the repo secret `DISCORD_WEBHOOK_URL` — never in the code.
+The card's channel and message id are in [data/discord.json](data/discord.json); the next run edits that message in place.
 
 ## Opportunities tab ("Find")
 

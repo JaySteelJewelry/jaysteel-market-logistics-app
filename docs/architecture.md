@@ -48,7 +48,7 @@ Discord Logistics card (daily 7 AM, or on change to events.json)
 | Seeds and vetting | `data/opportunities_seed.json`, `data/opportunities_vetted.json` | Long-running leads, and leads checked by hand. |
 | Map pins | `assets/geo.json` | Key is the exact `address` string from `events.json`. |
 | Scanner | `scripts/opportunities.py` | Standard library only. Each source is wrapped, so one broken site cannot stop a run. |
-| Discord | `scripts/discord-logistics.mjs` | Webhook URL lives in a repo secret only. |
+| Discord | `scripts/discord-logistics.mjs` | Webhook URL lives in a repo secret only. The card's channel and message id are in [`data/discord.json`](../data/discord.json). |
 | Tests | `test/site.test.mjs`, `scripts/test_scan.py` | Shell and asset checks, security and a11y basics, scanner parsers. |
 | CI | `.github/workflows/ci.yml` | Tests, JS syntax, JSON parse, schema validation, ICS shape, scanner tests. |
 
