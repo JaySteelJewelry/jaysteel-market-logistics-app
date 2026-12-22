@@ -73,6 +73,7 @@ Times are 24-hour Eastern (`"18:00"` = 6 PM). Multi-day events add `"endDate"`.
 `.github/workflows/discord-logistics.yml` posts/edits one "Logistics" card in the private JAY STEEL Discord
 (daily at 7 AM Eastern, on every change to `data/events.json`, or by hand from the Actions tab → Run workflow).
 The webhook URL lives only in the repo secret `DISCORD_WEBHOOK_URL` — never in the code.
+The card's channel and message id are in [data/discord.json](data/discord.json); the next run edits that message in place.
 
 ## Opportunities tab ("Find")
 
@@ -93,6 +94,20 @@ the feed itself.
   if you want to force Google over the automatic fallback, `SEARCH_ENGINE=serper`.
 - Add a source or search query: one line in `SOURCES` at the top of the script. Parser unit tests live in
   `scripts/test_scan.py` and run on every push/PR.
+
+## Docs
+
+- [agents/master_prompt.md](agents/master_prompt.md) — top rules for AI agents
+- [docs/architecture.md](docs/architecture.md) — how the parts fit together
+- [docs/source-compliance-policy.md](docs/source-compliance-policy.md) — allowed and blocked sources
+- [docs/data-quality-policy.md](docs/data-quality-policy.md) — no invented facts, freshness, duplicates
+- [docs/ai-security-policy.md](docs/ai-security-policy.md) — fetched text, secrets, least privilege
+- [docs/database-schema.md](docs/database-schema.md) — data model (there is no database)
+- [docs/acceptance-criteria.md](docs/acceptance-criteria.md) — pass/fail checks
+- [backlog/epics.md](backlog/epics.md) · [backlog/tasks.md](backlog/tasks.md) — outcomes and ready tasks
+- [governance/approval-policy.md](governance/approval-policy.md) — what needs a human yes
+- [governance/deployment-policy.md](governance/deployment-policy.md) — deploy checklist
+- [governance/rollback-policy.md](governance/rollback-policy.md) — how to revert
 
 ## Development
 

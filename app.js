@@ -556,8 +556,11 @@
     const feeNum = (s) => { const m = String(s || "").replace(/,/g, "").match(/\$\s*(\d+(?:\.\d+)?)/); return m ? Number(m[1]) : null; };
     const sum = owe.reduce((a, e) => { const n = feeNum(e.fee); return n == null ? a : a + n; }, 0);
     const nextDue = owe.slice().sort((p, q) => String(p.payBy).localeCompare(String(q.payBy)))[0];
+    const soon = due.filter((e) => daysBetween(today, e.payBy) <= 7);
+    const nextIn = nextDue && !over.includes(nextDue) ? daysBetween(today, nextDue.payBy) : null;
+    const soonTxt = nextIn != null && nextIn <= 7 ? `<span class="pill s-due"><i></i>${nextIn === 0 ? "Due today" : nextIn === 1 ? "Due tomorrow" : "Due in " + nextIn + " days"}</span>` : "";
     const moneyHTML = owe.length
-      ? `<a class="card nodate money-line${over.length ? " late" : ""}" href="#/money"><span class="money-line__t"><b>${sum ? money(sum) : "Fees due"} · ${owe.length} fee${owe.length === 1 ? "" : "s"}${over.length ? ` · ${over.length} late` : ""}</b><small>Next: ${esc(nextDue.name)} · ${over.includes(nextDue) ? "was due" : "pay by"} ${esc(fmt(nextDue.payBy, { month: "short", day: "numeric" }))}</small></span><span class="chev" aria-hidden="true">›</span></a>`
+      ? `<a class="card nodate money-line${over.length ? " late" : ""}" href="#/money"><span class="money-line__t"><b>${sum ? money(sum) : "Fees due"} · ${owe.length} fee${owe.length === 1 ? "" : "s"}${over.length ? ` · ${over.length} late` : ""}${soon.length ? ` · ${soon.length} due soon` : ""}</b><small>Next: ${esc(nextDue.name)} · ${over.includes(nextDue) ? "was due" : "pay by"} ${esc(fmt(nextDue.payBy, { month: "short", day: "numeric" }))}${soonTxt ? " · " + soonTxt : ""}</small></span><span class="chev" aria-hidden="true">›</span></a>`
       : `<div class="card"><p class="m" style="margin:0">Nothing due right now.</p></div>`;
     const nApplied = Object.keys(appliedMap()).length;
     const appliedHTML = nApplied ? `<a class="card nodate money-line" href="#/opportunities/applied"><span class="money-line__t"><b>📮 ${nApplied} application${nApplied === 1 ? "" : "s"} in motion</b><small>Tap to review what you've applied to</small></span><span class="chev" aria-hidden="true">›</span></a>` : "";
@@ -567,6 +570,8 @@
       <section id="hqbox" aria-live="polite"></section>${strip}${quick}${todoSnap}${moneyHTML}${appliedHTML}${footer()}`;
     show(html);
     fillNeeds();
+    const at = location.hash;
+    if (!OPP) bootOpp().then((d) => { if (d && location.hash === at) { const y = window.scrollY; route(); window.scrollTo(0, y); } });
   }
   let tick = null;
   function startClock() {
@@ -861,6 +866,13 @@
     return Promise.all([get("opportunities.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
       get("opportunities_vetted.json").then((r) => (r.ok ? r.json() : null)).catch(() => null)]).then(([d, v]) => mergeVetted(d, v));
   }
+  /* the To-Do count needs lead deadlines before the Find screen is opened */
+  let oppBoot = null;
+  function bootOpp() {
+    if (OPP) return Promise.resolve(OPP);
+    if (!oppBoot) oppBoot = loadOpp().then((d) => { OPP = d; paintBadge(); return d; }).catch(() => { oppBoot = null; return null; });
+    return oppBoot;
+  }
   /* Nov 6 2026: data/opportunities_vetted.json = events Tab's daily pipeline read on the organizer's own page (search 5:30, publish 5:50 AM ET).
      A vetted copy replaces the unverified row of the same event (same name + date); new ones are added. FL + GA statewide. */
   function mergeVetted(d, v) {
@@ -911,6 +923,17 @@
     return { kind: "other", label: "Deadline", text: t };
   }
   const dlBadge = (d) => d ? `<span class="dl dl--${d.kind}" title="${esc(d.text)}">⏰ ${esc(d.label)}</span>` : "";
+  /* a verified fact is good for 14 days; after that, or with no read date, it needs review */
+  const VERIFY_DAYS = 14;
+  const vDay = (i) => { const at = String((i && i.verifiedAt) || "").slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(at) ? at : null; };
+  const vState = (i, today) => {
+    if (i.verified !== true) return i.verified === false ? "unverified" : "none";
+    const at = vDay(i); if (!at) return "review";
+    return daysBetween(at, today) <= VERIFY_DAYS ? "verified" : "review";
+  };
+  const vBadge = (i, today) => { const v = vState(i, today);
+    return v === "verified" ? '<span class="badge s-approved">✓ Verified</span>' : v === "review" ? '<span class="badge s-tentative">Needs review</span>' : v === "unverified" ? '<span class="badge s-pending">Unverified</span>' : ""; };
+  const vWhy = (i) => { const at = vDay(i); return at ? "Last read " + fmt(at, { month: "short", day: "numeric", year: "numeric" }) + " — more than 14 days ago" : "No page-read date on record"; };
   const pub = (s) => String(s || "").replace(/100%\s*hand-?made/gi, "maker-only").replace(/hand-?made/gi, "maker-made"); /* public-page wording rule */
   const oppAll = () => (OPP ? OPP.items.concat(OPP.ongoing || []) : []).filter((i) => !isHiddenOpp(i.id));
   const oppById = (id) => oppAll().find((i) => i.id === id);
@@ -936,7 +959,7 @@
       <div class="row">${dateBox}<a class="t" href="#/o/${encodeURIComponent(i.id)}"><p class="n">${esc(pub(i.title))}</p>
         <p class="m">${esc(where)}</p>
         <p class="m">${esc([i.time, n != null && n >= 0 ? (n === 0 ? "Today" : n === 1 ? "Tomorrow" : "in " + n + " days") : ""].filter(Boolean).join(" · ") || (i.org || i.source))}</p></a>${starBtn(i)}</div>
-      <div class="facts">${stChip(s)}${i.fee ? `<span class="fee">💵 ${esc(feeShort(i) || String(i.fee).slice(0, 24))}</span>` : '<span class="fee">💵 Fee not listed</span>'}${i.verified === false ? '<span class="badge s-pending">Unverified</span>' : i.verified === true ? '<span class="badge s-approved">✓ Verified</span>' : ""}${i.score != null ? `<span class="badge" title="Scout score">${esc(String(i.score))}/100</span>` : ""}${dlBadge(d)}${i.vendorMatch ? '<span class="badge s-booked">Vendor</span>' : ""}<span class="badge s-tentative">${esc((TYPE_LABEL[i.type] || i.type).replace(/^\S+ /, ""))}</span></div>
+      <div class="facts">${stChip(s)}${i.fee ? `<span class="fee">💵 ${esc(feeShort(i) || String(i.fee).slice(0, 24))}</span>` : '<span class="fee">💵 Fee not listed</span>'}${vBadge(i, today)}${i.score != null ? `<span class="badge" title="Scout score">${esc(String(i.score))}/100</span>` : ""}${dlBadge(d)}${i.vendorMatch ? '<span class="badge s-booked">Vendor</span>' : ""}<span class="badge s-tentative">${esc((TYPE_LABEL[i.type] || i.type).replace(/^\S+ /, ""))}</span></div>
       <div class="actions">${autoBtn(i.id)}<a class="btn small" href="#/o/${encodeURIComponent(i.id)}">Details ›</a><button class="btn small" data-ap="${esc(i.id)}" aria-pressed="${isApplied(i.id)}">${isApplied(i.id) ? "✓ Applied" : "Mark applied"}</button>
         <button class="btn small icon" data-hide-opp="${esc(i.id)}" aria-label="Hide this lead" title="Remove from list">✕</button></div>
     </article>`;
@@ -1005,10 +1028,22 @@
       if (dated.length > oLimit) html += `<button class="btn full more" id="omore">Show ${Math.min(25, dated.length - oLimit)} more · ${dated.length - oLimit} left</button>`;
       if (ongoing.length) html += `<details class="panel" id="ongo"${oQuery || oSeg === "saved" ? " open" : ""}><summary>Ongoing &amp; annual · apply anytime (${ongoing.length})</summary>${ongoing.slice(0, oOngoing).map((i) => oppCard(i, today)).join("")}${ongoing.length > oOngoing ? `<button class="btn full more" type="button" id="ongo-more">Show ${Math.min(12, ongoing.length - oOngoing)} more · ${ongoing.length - oOngoing} left</button>` : ""}</details>`;
     }
-    const okSrc = OPP.sources.filter((s) => s.ok && s.items).length;
-    html += `<details class="panel" style="margin-top:16px"><summary>Sources · last scan ${esc(OPP.updated.replace("T", " ").replace("Z", " UTC"))} · ${okSrc} of ${OPP.sources.length} returned items</summary>
-      <ul class="ledger" style="margin-top:8px">${OPP.sources.map((s) => `<li><span>${esc(s.source)}<small>${s.ok ? (s.items ? s.items + (s.items === 1 ? " item" : " items") : "no matching events right now") + (s.stale && s.lastOk ? " · kept from last read " + esc(new Date(s.lastOk).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })) + " (site slow this scan)" : "") : "couldn't read: " + esc((s.error || "").split(":")[0])}</small></span><b class="${s.ok ? "pos" : "neg"}">${s.ok ? "✓" : "✕"}</b><span></span></li>`).join("")}</ul>
-      <p class="fine" style="text-align:left">Refreshes every 6 hours — not live. Miles are rough driving estimates. Always confirm details on the organizer's page.</p></details>` + footer(oppDay());
+    const srcRows = OPP.sources || [];
+    const okSrc = srcRows.filter((s) => s.ok && !s.stale && s.items).length;
+    const staleSrc = srcRows.filter((s) => s.stale);
+    const readAt = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); };
+    const srcRow = (s) => {
+      if (s.stale) {
+        const kept = s.items ? s.items + (s.items === 1 ? " item" : " items") : "No items";
+        const when = s.lastOk ? readAt(s.lastOk) : "";
+        return `<li><span>${esc(s.source)} <span class="badge s-tentative">Stale</span><small>${kept} · last good read ${esc(when || "unknown")}${s.note ? " · " + esc(String(s.note).split(":")[0]) : ""}</small></span><b class="warn-text" title="Stale — last good read shown">!</b><span></span></li>`;
+      }
+      if (s.ok) return `<li><span>${esc(s.source)}<small>${s.items ? s.items + (s.items === 1 ? " item" : " items") : "no matching events right now"}</small></span><b class="pos">✓</b><span></span></li>`;
+      return `<li><span>${esc(s.source)}<small>couldn't read: ${esc((s.error || "").split(":")[0])}</small></span><b class="neg">✕</b><span></span></li>`;
+    };
+    html += `<details class="panel" style="margin-top:16px"><summary>Sources · last scan ${esc(OPP.updated.replace("T", " ").replace("Z", " UTC"))} · ${okSrc} of ${srcRows.length} returned items${staleSrc.length ? ` · ${staleSrc.length} stale` : ""}</summary>
+      <ul class="ledger" style="margin-top:8px">${srcRows.map(srcRow).join("")}</ul>
+      <p class="fine" style="text-align:left">Refreshes every 6 hours — not live. Stale means the site could not be read this scan, so its last good read is shown for up to 3 days. Miles are rough driving estimates. Always confirm details on the organizer's page.</p></details>` + footer(oppDay());
     show(html);
     const rr = () => viewOpp();
     wireOppCards(app, rr);
@@ -1064,7 +1099,7 @@ ${esc(t.body || "")}</pre><button class="btn small" id="tcopy" type="button">Cop
     const back = `<a class="back" href="#/opportunities">‹ Find</a>`;
     if (!i) { show(back + `<p class="empty">That lead isn't in the feed anymore.</p>`); return; }
     if (isHiddenOpp(id)) { show(back + `<div class="card" style="text-align:center"><p class="m" style="margin:0 0 10px">This lead is hidden on this device.</p><button class="btn small" id="unhide-opp" type="button">Put it back</button></div>`); document.getElementById("unhide-opp").onclick = () => { showOpp(id); viewOppDetail(id); }; return; }
-    const today = todayISO(), s = oppStatus(i, today), d = dl(i, today), ev = knownEvent(i), mi = milesText(i);
+    const today = todayISO(), s = oppStatus(i, today), d = dl(i, today), ev = knownEvent(i), mi = milesText(i), vs = vState(i, today);
     const n = i.date ? daysBetween(today, i.date) : null;
     const pick = (...ks) => { for (const k of ks) if (i[k]) return i[k]; return ""; };
     const contactEmail = pick("contact_email", "email") || (i.contact && i.contact.email) || "";
@@ -1091,7 +1126,7 @@ ${esc(t.body || "")}</pre><button class="btn small" id="tcopy" type="button">Cop
       </div>
       ${ev ? `<a class="boothcta" href="#/e/${encodeURIComponent(ev.id)}"><span class="ring" style="--p:100"><span>✓</span></span><span><b>Already on your calendar</b><small>Open the market for load-in, fees and directions</small></span><span class="chev" aria-hidden="true">›</span></a>` : ""}
       ${!ev && !isApplied(i.id) && !(d && d.kind === "closed") ? `<div class="apply-detail">${applyBtn({ id: i.id, name: i.title, dates: oppDates(i), link: i.url || "" })}</div>` : ""}
-      ${i.guide === "ga" || (i.state === "GA" && i.type === "college") ? `<a class="gaguide" href="#/ga-guide"><span>🎓</span><span><b>How to apply in Georgia</b><small>Sales tax number, insurance, approvals + email template</small></span><span aria-hidden="true">›</span></a>` : ""}${i.verified === false ? `<p class="sub">Unverified lead — confirm dates and fee on the organizer page before applying.</p>` : ""}
+      ${i.guide === "ga" || (i.state === "GA" && i.type === "college") ? `<a class="gaguide" href="#/ga-guide"><span>🎓</span><span><b>How to apply in Georgia</b><small>Sales tax number, insurance, approvals + email template</small></span><span aria-hidden="true">›</span></a>` : ""}${vs === "unverified" ? `<p class="sub">Unverified lead — confirm dates and fee on the organizer page before applying.</p>` : vs === "review" ? `<p class="sub">Needs review — ${esc(vWhy(i))}. Confirm dates and fee on the organizer page before applying.</p>` : ""}
       <div class="card info">
         ${kv("📅", "When", esc([oppDates(i), i.time].filter(Boolean).join(" · ")))}
         ${kv("📍", "Where", where)}
@@ -1102,7 +1137,7 @@ ${esc(t.body || "")}</pre><button class="btn small" id="tcopy" type="button">Cop
         ${kv("📝", "About", esc(pub(pick("description", "notes"))))}
         ${kv("✉️", "Contact", contact)}
         ${kv("🏷️", "Type", esc([(TYPE_LABEL[i.type] || i.type), i.vendorMatch ? "vendor-friendly" : ""].filter(Boolean).join(" · ")))}
-        ${kv("✅", "Verified", i.verified === true ? esc("Read on the organizer's page" + (i.verifiedAt ? " · " + fmt(i.verifiedAt, { month: "short", day: "numeric" }) : "")) : "")}
+        ${vs === "verified" ? kv("✅", "Verified", esc("Read on the organizer's page" + (vDay(i) ? " · " + fmt(vDay(i), { month: "short", day: "numeric" }) : ""))) : vs === "review" ? kv("⚠️", "Needs review", esc(vWhy(i))) : ""}
         ${kv("⭐", "Score", i.score != null ? `<b>${esc(String(i.score))}/100</b>${i.scoreWhy ? `<br><span class="sub">${esc(i.scoreWhy)}</span>` : ""}` : "")}
         ${kv("🔎", "Found via", esc(i.source + (i.firstSeen ? " · first seen " + fmt(i.firstSeen, { month: "short", day: "numeric" }) : "")))}
       </div>
@@ -1539,11 +1574,15 @@ ${esc(t.body || "")}</pre><button class="btn small" id="tcopy" type="button">Cop
       .forEach((e) => ts.push({ id: "app:" + e.id, kind: "apply", level: daysBetween(today, e.applyBy) <= 3 ? 1 : 2,
         t: `Apply by ${esc(fmt(e.applyBy, { month: "short", day: "numeric" }))} — ${esc(e.name)}`, s: "Application deadline",
         href: "#/e/" + encodeURIComponent(e.id) }));
-    if (OPP) oppAll().filter((i) => i.deadline && i.deadline >= today && daysBetween(today, i.deadline) <= 14 && !isApplied(i.id))
-      .forEach((i) => ts.push({ id: "opp:" + i.id, kind: "apply", level: daysBetween(today, i.deadline) <= 3 ? 1 : 2,
-        t: `Deadline ${esc(fmt(i.deadline, { month: "short", day: "numeric" }))} — ${esc(String(i.title || "").slice(0, 60))}`, s: "Vendor application deadline",
-        href: "#/o/" + encodeURIComponent(i.id) }));
-    return ts.sort((a, b) => a.level - b.level || String((a.s + a.t)).localeCompare(String(b.s + b.t))).slice(0, 14);
+    if (OPP) oppAll().forEach((i) => {
+      if (isApplied(i.id)) return;
+      const d = dl(i, today);
+      if (!d || !d.iso || d.kind === "closed" || !(d.n <= 14)) return;
+      ts.push({ id: "opp:" + i.id, kind: "apply", level: d.n <= 3 ? 1 : 2,
+        t: `Apply by ${esc(fmt(d.iso, { month: "short", day: "numeric" }))} — ${esc(String(i.title || "").slice(0, 60))}`, s: "Vendor application deadline",
+        href: "#/o/" + encodeURIComponent(i.id) });
+    });
+    return ts.sort((a, b) => a.level - b.level || String((a.s + a.t)).localeCompare(String(b.s + b.t)));
   }
   function todoCount() {
     return Math.min(9, systemTasks().length + todos().filter((t) => !t.done).length);
@@ -1575,14 +1614,14 @@ ${esc(t.body || "")}</pre><button class="btn small" id="tcopy" type="button">Cop
   function viewTodo() {
     setTab("todo");
     const today = todayISO();
-    const sys = systemTasks(today);
+    const sysAll = systemTasks(today), sys = sysAll.slice(0, 14);
     const mine = todos();
     const open = mine.filter((t) => !t.done), done = mine.filter((t) => t.done);
     const row = (x) => `<a class="trow ${x.level === 1 ? "trow--urgent" : ""}" href="${x.href}"><span class="tdot ${x.kind === "fee" ? "d-fee" : "d-apply"}"></span><span><b>${x.t}</b>${x.s ? `<small>${x.s}</small>` : ""}</span><span class="chev" aria-hidden="true">›</span></a>`;
     const myRow = (x) => `<div class="mrow${x.done ? " mrow--done" : ""}" data-id="${esc(x.id)}"><button class="mchk" type="button" data-mid="${esc(x.id)}" aria-pressed="${x.done ? "true" : "false"}" aria-label="Toggle done">${x.done ? "✓" : ""}</button><span>${esc(x.text)}</span><button class="x" type="button" data-mdel="${esc(x.id)}" aria-label="Delete">×</button></div>`;
     show(`<div class="pagehead"><h1>To-Do</h1></div>
       <p class="sub">Everything that needs you — fees, deadlines, applications — plus your own list. Mark things off as you go.</p>
-      ${sys.length ? sec("Needs you", `<span class="more-link">${sys.length} open</span>`) + `<div class="tlist">${sys.map(row).join("")}</div>` : `<div class="card"><p class="m" style="margin:0">Nothing pending right now. 🎉</p></div>`}
+      ${sysAll.length ? sec("Needs you", `<span class="more-link">${sysAll.length} open</span>`) + `<div class="tlist">${sys.map(row).join("")}</div>` : `<div class="card"><p class="m" style="margin:0">Nothing pending right now. 🎉</p></div>`}
       <p class="month">My list</p>
       <form class="tadd" id="tadd"><input id="ttext" placeholder="Add a task…" maxlength="120" aria-label="New task"><button class="btn primary" type="submit">Add</button></form>
       ${open.length ? `<div class="mvlist">${open.map(myRow).join("")}</div>` : ""}
@@ -1595,6 +1634,8 @@ ${esc(t.body || "")}</pre><button class="btn small" id="tcopy" type="button">Cop
     });
     app.querySelectorAll("[data-mid]").forEach((b) => b.addEventListener("click", () => { const t = todos(); const x = t.find((y) => y.id === b.dataset.mid); if (x) x.done = !x.done; saveTodos(t); viewTodo(); paintBadge(); }));
     app.querySelectorAll("[data-mdel]").forEach((b) => b.addEventListener("click", () => { saveTodos(todos().filter((y) => y.id !== b.dataset.mdel)); toast("Task removed"); viewTodo(); paintBadge(); }));
+    const at = location.hash;
+    if (!OPP) bootOpp().then((d) => { if (d && location.hash === at) { const y = window.scrollY; route(); window.scrollTo(0, y); } });
   }
   /* ---------- router ---------- */
   function route() {

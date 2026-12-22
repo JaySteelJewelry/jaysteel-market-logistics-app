@@ -324,6 +324,7 @@ def p_jsonld(src):
                 pass
         if e.get("url") and not x.get("registration_url"):
             x["registration_url"] = e["url"]
+        x["feed"] = "jsonld"
         out.append(x)
     return out
 
