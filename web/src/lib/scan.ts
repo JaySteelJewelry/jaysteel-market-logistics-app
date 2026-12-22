@@ -219,19 +219,47 @@ function isRateStatus(status: number): boolean {
   return status === 429 || status >= 500;
 }
 
+/** Redirects are followed by hand so every hop is re-checked by `safeUrl`. */
+const MAX_REDIRECTS = 5;
+
 /** Callers pass a URL already normalised by `safeUrl`. */
 async function fetchText(url: string, timeoutMs = 8000): Promise<PageRead> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const res = await fetch(url, {
-      signal: controller.signal,
-      redirect: "follow",
-      headers: {
-        "user-agent": UA,
-        accept: "text/html,application/rss+xml,application/xml,application/json;q=0.9,*/*;q=0.5",
-      },
-    });
+    let current = url;
+    let res: Response | null = null;
+    for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+      const attempt = await fetch(current, {
+        signal: controller.signal,
+        redirect: "manual",
+        headers: {
+          "user-agent": UA,
+          accept: "text/html,application/rss+xml,application/xml,application/json;q=0.9,*/*;q=0.5",
+        },
+      });
+      const location = attempt.headers.get("location");
+      if (attempt.status < 300 || attempt.status >= 400 || !location) {
+        res = attempt;
+        break;
+      }
+      try {
+        await attempt.body?.cancel();
+      } catch {
+        /* ignore */
+      }
+      if (hop === MAX_REDIRECTS) break;
+      // A redirect target is a new URL, so it gets the same checks as the first.
+      let next: string | null = null;
+      try {
+        next = safeUrl(new URL(location, current).toString());
+      } catch {
+        next = null;
+      }
+      if (!next) return { ok: false, failure: "blocked" };
+      current = next;
+    }
+    if (!res) return { ok: false, failure: "transient" };
     // Cloudflare marks its own interstitials, including the ones served with 200.
     if (res.headers.get("cf-mitigated") === "challenge") {
       return { ok: false, failure: "blocked", wall: true };

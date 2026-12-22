@@ -16,6 +16,11 @@ const CADENCE_MS = {
   weekly: 604_800_000,
 } as const;
 
+/** How many sweeps one scheduled call starts. */
+const SWEEPS_PER_CALL = 3;
+/** Time budget for starting sweeps, leaving room to build the response. */
+const SWEEP_BUDGET_MS = 240_000;
+
 export async function GET(request: Request) {
   return handle(request);
 }
@@ -39,10 +44,35 @@ async function handle(request: Request) {
   const prunedLinks = await pruneSeenLinks(SEEN_LINK_TTL_DAYS);
   const prunedPages = await prunePageCache(PAGE_CACHE_MAX_TTL_HOURS);
 
+  // Pick the workspaces that are actually due, longest-waiting first. A fixed
+  // `created_at` order would keep picking the same first three workspaces and
+  // every workspace past them would never get a scheduled sweep.
+  const hourlyCutoff = new Date(startedAt - CADENCE_MS.hourly).toISOString();
+  const dailyCutoff = new Date(startedAt - CADENCE_MS.daily).toISOString();
+  const weeklyCutoff = new Date(startedAt - CADENCE_MS.weekly).toISOString();
   const workspaces = await all<{ id: string; data_json: string; plan: string }>(
-    `SELECT w.id, s.data_json, w.plan FROM workspaces w
-       JOIN settings s ON s.workspace_id = w.id
-      ORDER BY w.created_at ASC LIMIT 3`,
+    `WITH candidates AS (
+       SELECT w.id, w.created_at, s.data_json, w.plan,
+              CASE WHEN json_valid(s.data_json) THEN s.data_json ELSE '{}' END AS settings_json,
+              (SELECT MAX(r.started_at) FROM runs r WHERE r.workspace_id = w.id) AS last_run_at
+         FROM workspaces w
+         JOIN settings s ON s.workspace_id = w.id
+     )
+     SELECT id, data_json, plan
+       FROM candidates
+      WHERE COALESCE(json_extract(settings_json, '$.autopilot.enabled'), 0) = 1
+        AND (
+          last_run_at IS NULL
+          OR (COALESCE(json_extract(settings_json, '$.autopilot.cadence'), 'daily') = 'hourly'
+              AND last_run_at <= ?)
+          OR (COALESCE(json_extract(settings_json, '$.autopilot.cadence'), 'daily') = 'weekly'
+              AND last_run_at <= ?)
+          OR (COALESCE(json_extract(settings_json, '$.autopilot.cadence'), 'daily') NOT IN ('hourly', 'weekly')
+              AND last_run_at <= ?)
+        )
+      ORDER BY last_run_at IS NOT NULL, last_run_at ASC, created_at ASC
+      LIMIT ?`,
+    [hourlyCutoff, weeklyCutoff, dailyCutoff, SWEEPS_PER_CALL],
   );
 
   const results: {
@@ -50,30 +80,17 @@ async function handle(request: Request) {
     status: string;
     discovered: number;
     verified: number;
-    reason?: string;
   }[] = [];
 
   for (const ws of workspaces) {
-    if (Date.now() - startedAt > 240_000) break;
+    if (Date.now() - startedAt > SWEEP_BUDGET_MS) break;
     let settings: WorkspaceSettings;
     try {
       settings = JSON.parse(ws.data_json) as WorkspaceSettings;
     } catch {
       continue;
     }
-    if (!settings.autopilot?.enabled) {
-      results.push({ workspaceId: ws.id, status: "skipped", discovered: 0, verified: 0, reason: "autopilot off" });
-      continue;
-    }
-    const last = await first<{ started_at: string }>(
-      "SELECT started_at FROM runs WHERE workspace_id = ? ORDER BY started_at DESC LIMIT 1",
-      [ws.id],
-    );
-    const due = CADENCE_MS[settings.autopilot.cadence] ?? CADENCE_MS.daily;
-    if (last && Date.now() - new Date(last.started_at).getTime() < due) {
-      results.push({ workspaceId: ws.id, status: "skipped", discovered: 0, verified: 0, reason: "not due" });
-      continue;
-    }
+    if (!settings.autopilot?.enabled) continue;
     const agent = await first<{ id: string }>(
       "SELECT id FROM agents WHERE workspace_id = ? AND role = 'scout' ORDER BY name LIMIT 1",
       [ws.id],

@@ -8,6 +8,9 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
 
+/** Time budget for sending digests, leaving room to build the response. */
+const ALERT_BUDGET_MS = 90_000;
+
 type DueRow = {
   id: string;
   title: string;
@@ -29,6 +32,7 @@ export async function POST(request: Request) {
 }
 
 async function handle(request: Request) {
+  const startedAt = Date.now();
   if (!process.env.CRON_SECRET) {
     return fail(
       "Deadline alerts are disabled. Set CRON_SECRET in the environment and call this endpoint from your scheduler.",
@@ -39,13 +43,16 @@ async function handle(request: Request) {
 
   const origin = (process.env.APP_URL ?? new URL(request.url).origin).replace(/\/$/, "");
   const today = new Date().toISOString().slice(0, 10);
+  // Every workspace gets a digest; the time budget stops the loop before the
+  // request times out, and `unprocessed` reports anything left for the next run.
   const workspaces = await all<{ id: string; name: string }>(
-    "SELECT id, name FROM workspaces ORDER BY created_at ASC LIMIT 10",
+    "SELECT id, name FROM workspaces ORDER BY created_at ASC",
   );
 
   const results: { workspaceId: string; status: string; due: number; reason?: string }[] = [];
 
   for (const ws of workspaces) {
+    if (Date.now() - startedAt > ALERT_BUDGET_MS) break;
     const settings = await getSettings(ws.id);
     if (!settings?.alerts.enabled) {
       results.push({ workspaceId: ws.id, status: "skipped", due: 0, reason: "alerts off" });
@@ -120,5 +127,10 @@ async function handle(request: Request) {
     results.push({ workspaceId: ws.id, status: "sent", due: due.length });
   }
 
-  return json({ ok: true, ranAt: now(), results });
+  return json({
+    ok: true,
+    ranAt: now(),
+    results,
+    ...(results.length < workspaces.length ? { unprocessed: workspaces.length - results.length } : {}),
+  });
 }
