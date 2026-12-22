@@ -1,6 +1,6 @@
 # Source compliance policy
 
-Owner: Jay Steel JEWELRY · Status: active · Updated: 2026-12-12
+Owner: Jay Steel JEWELRY · Status: active · Updated: 2026-12-22
 
 ## Why this policy exists
 
@@ -79,7 +79,7 @@ Every item in the feed keeps:
 | `source` | The source name from `SOURCES`. |
 | `firstSeen` | When the scanner first saw it. |
 | `origin` | Which page first pointed at it, if not the source itself. |
-| `feed` | The feed kind: `localist`, `engage`, `civic`, `tribe`, `rss`, `jsonld`, `palmcoast`, `search`, `vetted`. |
+| `feed` | The feed kind: `localist`, `engage`, `civic`, `tribe`, `rss`, `jsonld`, `allevents`, `palmcoast`, `search`, `vetted`. |
 | `verified`, `verifiedAt` | Set only by the vet pass, after a real page read. |
 
 A record with no `url` is invalid. Do not add one by hand.

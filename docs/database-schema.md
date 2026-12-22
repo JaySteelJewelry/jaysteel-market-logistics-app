@@ -87,7 +87,7 @@ Top level: `{ updated, refresh?, coverage?, sources[], items[], ongoing[], newTh
 | `firstSeen` | string | UTC time of first sighting. |
 | `vendorMatch` | boolean | Passed the vendor-fit filter. |
 | `fee` | string, number, or null | From the vet pass. |
-| `deadline` | date or null | Apply-by date. |
+| `deadline` | date, text, or null | Apply-by date. Usually `YYYY-MM-DD` from the vet pass; a hand-vetted row can keep the organizer's words (for example `Rolling`). The app reads a date from the text when one is present. |
 | `registration_url` | string or null | The organizer's application link. |
 | `email`, `phone` | string or null | Published by the organizer only. |
 | `verified`, `verifiedAt` | boolean, string | Set together by the vet pass. `verifiedAt` is a UTC timestamp or a `YYYY-MM-DD` date. The app shows `verified: true` with no `verifiedAt`, or with a `verifiedAt` older than 14 days, as Needs review. |

@@ -1,6 +1,6 @@
 # Tasks
 
-Owner: Jay Steel JEWELRY · Status: active · Updated: 2026-12-12
+Owner: Jay Steel JEWELRY · Status: active · Updated: 2026-12-22
 
 Size: S (an hour), M (a day), L (a week or more). Gate: what the owner must approve before it lands. Check: the command or step that proves it.
 
@@ -53,6 +53,7 @@ Size: S (an hour), M (a day), L (a week or more). Gate: what the owner must appr
 
 ## Rules
 
+- T10: when a code change alters behavior or the UI, update the docs and acceptance criteria in the same commit.
 - One task, one commit, one clear message.
 - Do not bundle a refactor with a fix.
 - Do not add a dependency.
