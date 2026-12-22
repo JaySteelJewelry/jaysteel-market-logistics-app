@@ -120,6 +120,22 @@ Rules:
 - A new feature must not depend on another device having the same state.
 - No sync across devices. The backup and restore path is under Money.
 
+### Money CSV export
+
+`toCSV` in `app.js` writes one row per tally entry. The columns, in order:
+
+| Column | Value |
+|---|---|
+| `market` | Event name. |
+| `date` | Event date (`YYYY-MM-DD`). |
+| `type` | `sale` or `expense`. |
+| `amount` | Two decimals. Negative for an expense (for example `-30.00`). |
+| `method` | As entered (Card, Cash, Cash App / Zelle, Other). |
+| `note` | As entered. Quoted when it has a comma or a quote. |
+| `time` | UTC ISO timestamp of the entry. |
+
+The owner confirmed these 7 columns on 2026-12-22. Keep them stable. A change to the columns needs the owner's yes.
+
 ## Store 3 — Git history
 
 Every change is a commit. The message says why, and names the approval when one was needed. Do not rewrite history.

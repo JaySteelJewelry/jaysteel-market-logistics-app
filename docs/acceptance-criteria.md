@@ -76,6 +76,7 @@ Each criterion is pass or fail. Each one names the check. If a criterion cannot 
 | F4 | The feed shows when it last updated. | `updated` field + the Sources screen |
 | F5 | A rollback path exists for any change. | `governance/rollback-policy.md` |
 | F6 | The owner can back up and restore device data. | Money → Back up my data / Restore |
+| F7 | The money CSV export has the 7 confirmed columns (`market, date, type, amount, method, note, time`), one row per entry. | Money → Export; open the file in a sheet. |
 
 ## G. Governance
 

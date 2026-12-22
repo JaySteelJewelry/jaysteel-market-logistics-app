@@ -8,16 +8,8 @@ Size: S (an hour), M (a day), L (a week or more). Gate: what the owner must appr
 
 | ID | Epic | Task | Size | Gate | Check |
 |---|---|---|---|---|---|
-| T1 | E1 | Add a fixture per parser kind (`localist`, `engage`, `civic`, `rss`, `jsonld`, `search`) to `scripts/test_scan.py` | M | push | `python3 scripts/test_scan.py` |
-| T2 | E1 | Show `stale: true` sources in the app's Sources screen with the last good read date | S | push | Visual read on the Find screen |
-| T3 | E1 | Mark a verified lead as needs review in the UI after 14 days | S | push | Feed with an old `verifiedAt` |
 | T4 | E2 | Add campus sources for Georgia technical colleges | S | owner picks sources | Scanner run, `sources[]` rows |
 | T5 | E2 | Add county sources for southeast Georgia | S | owner picks sources | Scanner run, `sources[]` rows |
-| T6 | E3 | Flag a market with a `payBy` inside 7 days in the Today screen | S | push | Set a test `payBy` date |
-| T7 | E3 | Show apply-by deadlines from leads in the To-Do count | S | push | Feed with a near deadline |
-| T8 | E5 | Confirm the money CSV columns with the owner, then keep them stable | S | owner confirms fields | Export and open in a sheet |
-| T9 | E6 | Add a link to the Discord card message id in the docs | S | push | `data/discord.json` exists |
-| T10 | E7 | Keep these docs in step with a code change (same commit) | S | push | Diff review |
 
 ## Blocked on an owner decision
 
@@ -32,6 +24,8 @@ Size: S (an hour), M (a day), L (a week or more). Gate: what the owner must appr
 
 ## Done, keep working
 
+T1, T2, T3, T6, T7, T9, and T10 closed on 2026-12-22 after the push to PR #2. T8 closed on the owner's field confirmation.
+
 | Item | Proof |
 |---|---|
 | Static PWA with offline shell | `sw.js` + install on a phone |
@@ -41,6 +35,14 @@ Size: S (an hour), M (a day), L (a week or more). Gate: what the owner must appr
 | Discord card, once, edited in place | `data/discord.json` |
 | CI: tests, syntax, schema, ICS, scanner tests | `.github/workflows/ci.yml` |
 | Portable MarketDesk app | `marketdesk/` |
+| T1: scanner fixture per parser kind | `python3 scripts/test_scan.py` — 23 tests OK |
+| T2: Sources screen shows stale sources and the last good read date | `app.js` `srcRow`; browser check 2026-12-22: Stale badge, last good read date, "1 stale" count |
+| T3: verified leads older than 14 days show Needs review | `app.js` `vState`; browser check 2026-12-22: Needs review badge and note, no "Invalid Date" |
+| T6: pay-by inside 7 days flagged on Today | `app.js` `viewToday`; browser check 2026-12-22 with a test `payBy` 2026-12-24: "Due in 3 days" pill and "1 due soon" |
+| T7: lead apply-by deadlines in the To-Do count | `app.js` `systemTasks`; browser check 2026-12-22: badge 3, "3 open", 3 lead deadline rows |
+| T8: money CSV columns confirmed and stable | Owner confirmed the 7 columns 2026-12-22; export check 2026-12-22: header `market,date,type,amount,method,note,time`, 2 test rows, quoted note OK. A spreadsheet app was not opened in the VM. |
+| T9: Discord card message id linked in the docs | [`data/discord.json`](../data/discord.json) exists and is linked from README, `docs/architecture.md`, and `docs/database-schema.md` |
+| T10: docs kept in step with code changes | Docs and acceptance criteria in each task commit; `cf51cd2` syncs feed kinds and deadline shape |
 
 ## How to take a task
 
