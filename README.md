@@ -5,6 +5,11 @@ Live app: https://jaysteeljewelry.github.io/jaysteel-market-logistics-app/
 A phone-first planner for every market JAY STEEL JEWELRY sells at: status badges, calendar, fees and pay-by dates,
 contacts, directions, a sales/expense tally per market (CSV export).
 
+> **New: VendorScout platform (`web/`).** A full-stack, multi-tenant SaaS that runs agent
+> teams across all 226 Georgia + Florida counties, screens vendor-market days, and files
+> applications from a vendor profile. See [`web/README.md`](web/README.md) for setup,
+> architecture and deployment. This static planner remains unchanged.
+
 ## Auto-apply (one-tap vendor applications)
 
 Every lead and booked market gets an **⚡ Auto-apply** button. It fills your application from your
