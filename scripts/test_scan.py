@@ -2,7 +2,9 @@
 """Unit tests for scripts/opportunities.py — run in CI via `python3 scripts/test_scan.py`.
 No network: everything tested here is a pure parser/extractor function."""
 import os, sys, unittest
-from datetime import date, timedelta
+from datetime import date, datetime, time, timedelta
+from email.utils import format_datetime
+from unittest.mock import patch
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import importlib.util
@@ -65,24 +67,197 @@ class TestJsonLd(unittest.TestCase):
         self.assertEqual(evs[0]["name"], "Fall Bazaar")
         self.assertEqual(evs[0]["startDate"], "2026-11-21T10:00")
 
+    def test_p_jsonld_fixture(self):
+        d = TODAY + timedelta(days=14)
+        fixture = ('<html><head><script type="application/ld+json">'
+                   '{"@context":"https://schema.org","@type":"Event","name":"Savannah Riverfront Artisan Market",'
+                   f'"startDate":"{d.isoformat()}T10:00","url":"https://example.org/savannah-market",'
+                   '"location":{"@type":"Place","name":"Riverfront Plaza"},'
+                   '"description":"Vendors wanted, booths from $45",'
+                   '"offers":{"@type":"Offer","price":45,"url":"https://forms.example.org/booth-application"}}'
+                   '</script></head><body></body></html>')
+        src = ("VendorsMap: Savannah", "jsonld", "https://vendorsmap.com/cities/savannah-ga",
+               "market", "Savannah", "Chatham", "GA")
+        with patch.object(opp, "fetch", return_value=fixture):
+            out = opp.p_jsonld(src)
+        self.assertEqual(len(out), 1)
+        it = out[0]
+        self.assertEqual(it["feed"], "jsonld")
+        self.assertEqual(it["title"], "Savannah Riverfront Artisan Market")
+        self.assertEqual(it["date"], d.isoformat())
+        self.assertEqual(it["location"], "Riverfront Plaza")
+        self.assertEqual(it["fee"], "$45")
+        self.assertEqual(it["registration_url"], "https://forms.example.org/booth-application")
+        self.assertEqual(it["state"], "GA")
+
+
+class TestLocalistParse(unittest.TestCase):
+    def test_parses_events_and_skips_non_vendor(self):
+        d = TODAY + timedelta(days=14)
+        start = datetime.combine(d, time(10, 0), tzinfo=opp.TZ).isoformat()
+        fixture = (
+            '{"events":['
+            '{"event":{"title":"Osprey Artisan Market",'
+            '"description_text":"Local vendors wanted on the Green.",'
+            '"localist_url":"https://events.unf.edu/event/osprey-market",'
+            '"location_name":"Osprey Plaza",'
+            f'"event_instances":[{{"event_instance":{{"start":"{start}","all_day":false}}}}]}}}},'
+            '{"event":{"title":"Board of Trustees Meeting","description_text":"",'
+            '"localist_url":"https://events.unf.edu/event/board",'
+            f'"event_instances":[{{"event_instance":{{"start":"{start}","all_day":false}}}}]}}}}'
+            '],"page":{"total":1}}')
+        src = ("UNF Events", "localist", "https://events.unf.edu", "college",
+               "Jacksonville", "Duval", "FL")
+        with patch.object(opp, "fetch", return_value=fixture):
+            out = opp.p_localist(src)
+        self.assertEqual(len(out), 1)
+        it = out[0]
+        self.assertEqual(it["feed"], "localist")
+        self.assertEqual(it["title"], "Osprey Artisan Market")
+        self.assertEqual(it["date"], d.isoformat())
+        self.assertEqual(it["time"], "10:00 AM")
+        self.assertEqual(it["location"], "Osprey Plaza")
+        self.assertEqual(it["url"], "https://events.unf.edu/event/osprey-market")
+        self.assertEqual(it["state"], "FL")
+
+
+class TestEngageParse(unittest.TestCase):
+    def test_parses_rss_and_skips_non_vendor(self):
+        d = TODAY + timedelta(days=14)
+        when = format_datetime(datetime.combine(d, time(10, 0), tzinfo=opp.TZ))
+        fixture = (
+            '<?xml version="1.0"?>'
+            '<rss version="2.0" xmlns:events="events"><channel>'
+            '<item><title>Campus Tabling Day at the Student Center</title>'
+            '<description>Vendors wanted. Tables for local makers.</description>'
+            '<link>https://stetson.campuslabs.com/engage/event/1</link>'
+            f'<events:start>{when}</events:start>'
+            '<events:location>Student Center</events:location></item>'
+            '<item><title>Spring Career Fair</title>'
+            '<description>Meet employers.</description>'
+            '<link>https://stetson.campuslabs.com/engage/event/2</link>'
+            f'<events:start>{when}</events:start></item>'
+            '</channel></rss>')
+        src = ("Stetson University (Engage)", "engage",
+               "https://stetson.campuslabs.com/engage/events.rss", "college",
+               "DeLand", "Volusia", "FL")
+        with patch.object(opp, "fetch", return_value=fixture):
+            out = opp.p_engage(src)
+        self.assertEqual(len(out), 1)
+        it = out[0]
+        self.assertEqual(it["feed"], "engage")
+        self.assertEqual(it["title"], "Campus Tabling Day at the Student Center")
+        self.assertEqual(it["type"], "tabling")
+        self.assertEqual(it["date"], d.isoformat())
+        self.assertEqual(it["time"], "10:00 AM")
+        self.assertEqual(it["location"], "Student Center")
+        self.assertEqual(it["url"], "https://stetson.campuslabs.com/engage/event/1")
+
+
+class TestCivicParse(unittest.TestCase):
+    def test_parses_calendar_and_skips_meeting(self):
+        d = TODAY + timedelta(days=14)
+        day = d.strftime("%A, %B %d, %Y")
+        fixture = (
+            '<?xml version="1.0"?><rss version="2.0"><channel>'
+            '<item><title>DeLand Artisan Market</title>'
+            '<description>Vendors wanted. Booths from $30.</description>'
+            '<link>https://www.deland.org/Calendar.aspx?EID=1</link>'
+            f'<EventDates>{day}</EventDates>'
+            '<EventTimes>9:00 AM - 1:00 PM</EventTimes>'
+            '<Location>City Hall Plaza</Location></item>'
+            '<item><title>City Commission Meeting</title>'
+            '<description>Regular meeting.</description>'
+            '<link>https://www.deland.org/Calendar.aspx?EID=2</link>'
+            f'<EventDates>{day}</EventDates></item>'
+            '</channel></rss>')
+        src = ("City of DeLand", "civic", "https://www.deland.org", "city",
+               "DeLand", "Volusia", "FL")
+        with patch.object(opp, "fetch", return_value=fixture):
+            out = opp.p_civic(src)
+        self.assertEqual(len(out), 1)
+        it = out[0]
+        self.assertEqual(it["feed"], "civic")
+        self.assertEqual(it["title"], "DeLand Artisan Market")
+        self.assertEqual(it["date"], d.isoformat())
+        self.assertEqual(it["time"], "9:00 AM - 1:00 PM")
+        self.assertEqual(it["location"], "City Hall Plaza")
+        self.assertEqual(it["url"], "https://www.deland.org/Calendar.aspx?EID=1")
+
+
+class TestRssParse(unittest.TestCase):
+    def test_parses_feed_and_fixes_link(self):
+        d = TODAY + timedelta(days=14)
+        when = format_datetime(datetime.combine(d, time(10, 0), tzinfo=opp.TZ))
+        fixture = (
+            '<?xml version="1.0"?><rss version="2.0"><channel>'
+            '<item><title><![CDATA[DeLand Holiday Craft Fair]]></title>'
+            '<description><![CDATA[Vendors wanted. Booth fee $45.]]></description>'
+            '<link>http://www.volusia.org/events/holiday-fair</link>'
+            f'<pubDate>{when}</pubDate></item>'
+            '<item><title>Board of County Commissioners</title>'
+            '<description>Regular session.</description>'
+            '<link>http://www.volusia.org/events/board</link>'
+            f'<pubDate>{when}</pubDate></item>'
+            '</channel></rss>')
+        src = ("Volusia County", "rss", "https://www.volusia.org/resources/eventfeed.php",
+               "county", "DeLand", "Volusia", "FL")
+        with patch.object(opp, "fetch", return_value=fixture):
+            out = opp.p_rss(src)
+        self.assertEqual(len(out), 1)
+        it = out[0]
+        self.assertEqual(it["feed"], "rss")
+        self.assertEqual(it["title"], "DeLand Holiday Craft Fair")
+        self.assertEqual(it["date"], d.isoformat())
+        self.assertEqual(it["url"], "https://www.volusia.org/events/holiday-fair")
+        self.assertEqual(it["state"], "FL")
+
+
+class TestSearchParse(unittest.TestCase):
+    def test_keeps_only_clean_vendor_leads(self):
+        rows = [
+            ("Savannah Riverfront Artisan Market Vendor Application",
+             "https://www.example.org/savannah-vendor-app",
+             "Booths from $45. Apply to be a vendor."),
+            ("What is a craft fair? Definition and meaning",
+             "https://www.example.org/what-is",
+             "Definition of a craft fair."),
+            ("Riverside Market Vendor Application",
+             "https://www.youtube.com/watch?v=1",
+             "Vendor booths in a market."),
+        ]
+        src = ("Search: Savannah markets", "search", "Savannah GA market vendor application",
+               "market", "Savannah", "Chatham", "GA")
+        with patch.object(opp, "search", return_value=rows), patch.object(opp.time, "sleep"):
+            out = opp.p_search(src)
+        self.assertEqual(len(out), 1)
+        it = out[0]
+        self.assertEqual(it["title"], "Savannah Riverfront Artisan Market Vendor Application")
+        self.assertEqual(it["url"], "https://www.example.org/savannah-vendor-app")
+        self.assertEqual(it["origin"], "search")
+        self.assertEqual(it["city"], "Savannah")
+        self.assertEqual(it["state"], "GA")
+        self.assertIsNone(it["date"])
+
 
 class TestAllevents(unittest.TestCase):
     def test_parses_events_and_filters_non_vendor(self):
-        fixture = '''
-        <script type="application/ld+json">{"@type":"Event","name":"Riverside Artisan Market",
-          "startDate":"2026-11-21T10:00","url":"https://allevents.in/fl/market1",
-          "location":{"@type":"Place","name":"Town Green","address":{"addressLocality":"Jacksonville","addressRegion":"FL"}},
-          "description":"Vendors wanted, booths from $45"}</script>
-        <script type="application/ld+json">{"@type":"Event","name":"Live Comedy Night",
-          "startDate":"2026-11-21T20:00","url":"https://allevents.in/fl/comedy",
-          "description":"Stand up show"}</script>
+        d = TODAY + timedelta(days=14)
+        fixture = f'''
+        <script type="application/ld+json">{{"@type":"Event","name":"Riverside Artisan Market",
+          "startDate":"{d.isoformat()}T10:00","url":"https://allevents.in/fl/market1",
+          "location":{{"@type":"Place","name":"Town Green","address":{{"addressLocality":"Jacksonville","addressRegion":"FL"}}}},
+          "description":"Vendors wanted, booths from $45"}}</script>
+        <script type="application/ld+json">{{"@type":"Event","name":"Live Comedy Night",
+          "startDate":"{d.isoformat()}T20:00","url":"https://allevents.in/fl/comedy",
+          "description":"Stand up show"}}</script>
         '''
         src = ("AllEvents: Florida", "allevents", "u", "market", "", "", "FL")
         out = opp._allevents_parse(src, fixture)
         self.assertEqual(len(out), 1)
         it = out[0]
         self.assertEqual(it["title"], "Riverside Artisan Market")
-        self.assertEqual(it["date"], "2026-11-21")
+        self.assertEqual(it["date"], d.isoformat())
         self.assertEqual(it["state"], "FL")
         self.assertEqual(it["feed"], "allevents")
 
@@ -136,15 +311,17 @@ class TestBingParse(unittest.TestCase):
 
 class TestVetParse(unittest.TestCase):
     def test_full_extraction(self):
-        html = """<html><head>
+        d = TODAY + timedelta(days=14)
+        apply_by = (TODAY + timedelta(days=7)).strftime("%B %d, %Y")
+        html = f"""<html><head>
         <script type="application/ld+json">
-        {"@context":"http://schema.org","@type":"Event","name":"Holiday Makers Market",
-         "startDate":"2026-12-05T09:00","url":"https://www.example.org/event/123",
-         "location":{"@type":"Place","name":"Old Town Hall","address":{"addressLocality":"Athens","addressRegion":"GA"}},
-         "offers":{"@type":"Offer","price":"45.00","url":"https://forms.example.org/booth-application"}}
+        {{"@context":"http://schema.org","@type":"Event","name":"Holiday Makers Market",
+         "startDate":"{d.isoformat()}T09:00","url":"https://www.example.org/event/123",
+         "location":{{"@type":"Place","name":"Old Town Hall","address":{{"addressLocality":"Athens","addressRegion":"GA"}}}},
+         "offers":{{"@type":"Offer","price":"45.00","url":"https://forms.example.org/booth-application"}}}}
         </script></head><body>
         <h1>Holiday Makers Market</h1>
-        <p>Apply by December 1, 2026. Fee $45.</p>
+        <p>Apply by {apply_by}. Fee $45.</p>
         <a href="/vendor-application" class="btn">Apply to Vend</a>
         <a href="mailto:booth@example.org">booth@example.org</a>
         </body></html>"""
@@ -152,7 +329,7 @@ class TestVetParse(unittest.TestCase):
         upd = opp.vet_parse(html, "https://www.example.org/event/123", it)
         self.assertTrue(upd["verified"])
         self.assertIn("verifiedAt", upd)
-        self.assertEqual(upd["date"], "2026-12-05")
+        self.assertEqual(upd["date"], d.isoformat())
         self.assertEqual(upd["registration_url"], "https://forms.example.org/booth-application")
         self.assertEqual(upd["city"], "Athens")
         self.assertEqual(upd["state"], "GA")

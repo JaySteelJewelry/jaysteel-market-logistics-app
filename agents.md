@@ -33,6 +33,18 @@ Base URL: https://jaysteeljewelry.github.io/jaysteel-market-logistics-app/
 - "Confirmed" means `approved`, `agreement` or `booked`; "Waiting" means `pending`, `tentative` or `conditional`.
 - "Fees due" means `payBy` is set, `paid` is false, and the status is `approved`, `agreement` or `conditional`.
 
+## Docs
+
+- [agents/master_prompt.md](agents/master_prompt.md) — top rules for AI agents
+- [docs/architecture.md](docs/architecture.md) — system shape and limits
+- [docs/source-compliance-policy.md](docs/source-compliance-policy.md) — source tiers
+- [docs/data-quality-policy.md](docs/data-quality-policy.md) — facts, freshness, duplicates
+- [docs/ai-security-policy.md](docs/ai-security-policy.md) — injection, secrets, permissions
+- [docs/database-schema.md](docs/database-schema.md) — data model
+- [docs/acceptance-criteria.md](docs/acceptance-criteria.md) — pass/fail checks
+- [backlog/epics.md](backlog/epics.md) · [backlog/tasks.md](backlog/tasks.md) — epics and tasks
+- [governance/approval-policy.md](governance/approval-policy.md) · [governance/deployment-policy.md](governance/deployment-policy.md) · [governance/rollback-policy.md](governance/rollback-policy.md) — gates, deploys, rollbacks
+
 ## Rules for agents
 
 - Read only. Don't scrape the password screen and don't call the app's form endpoints.
