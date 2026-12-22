@@ -8,8 +8,34 @@ Size: S (an hour), M (a day), L (a week or more). Gate: what the owner must appr
 
 | ID | Epic | Task | Size | Gate | Check |
 |---|---|---|---|---|---|
-| T4 | E2 | Add campus sources for Georgia technical colleges | S | owner picks sources | Scanner run, `sources[]` rows |
-| T5 | E2 | Add county sources for southeast Georgia | S | owner picks sources | Scanner run, `sources[]` rows |
+| T4 | E2 | Add campus sources for Georgia technical colleges | S | owner picks sources (see proposal below) | Scanner run, `sources[]` rows |
+| T5 | E2 | Add county sources for southeast Georgia | S | owner picks sources (see proposal below) | Scanner run, `sources[]` rows |
+
+## Source proposals for owner approval (T4, T5)
+
+Proposed 2026-12-22. Each feed was checked on 2026-12-22. The owner picks the IDs to add. No proposed source goes into `SOURCES` until the owner says yes.
+
+### T4 — campus sources for Georgia technical colleges
+
+| ID | College | City, county | Kind | Source URL | Check on 2026-12-22 |
+|---|---|---|---|---|---|
+| 4a | Southeastern Technical College | Vidalia, Toombs | `tribe` | `https://www.southeasterntech.edu` | REST feed returns 19 events (campus dates, tests); 0 vendor or market titles now |
+| 4b | North Georgia Technical College | Clarkesville, Habersham | `tribe` | `https://northgatech.edu` | REST feed returns 50 events on the first page (college dates); 0 vendor or market titles now |
+
+Gaps: Savannah Technical College (Savannah, Chatham), Coastal Pines Technical College (Waycross, Ware), and Ogeechee Technical College (Statesboro, Bulloch) publish HTML calendars only. Research found no feed that the scanner can read for them. Oconee Fall Line Technical College has an iCal feed (30 events) but the scanner has no iCal parser. Atlanta Technical College's REST feed returns 0 events.
+
+### T5 — county sources for southeast Georgia
+
+| ID | County | Seat | Kind | Source URL | Check on 2026-12-22 |
+|---|---|---|---|---|---|
+| 5a | Bulloch County | Statesboro | `tribe` | `https://bullochcounty.net` | REST feed returns 9 events (meetings, closures); 1 kept now |
+| 5b | Tattnall County | Reidsville | `rss` | `https://tattnallcountyga.com/rss/events.cfm` | Events RSS returns 2 items; `pubDate` is the event date |
+| 5c | Camden County | Woodbine | `civic` | `https://camdencountyga.gov` | Research found the CivicPlus all-calendar RSS live; timed out from this VM |
+| 5d | Charlton County | Folkston | `civic` | `https://charltoncountyga.us` | Research found the CivicPlus all-calendar RSS live; timed out from this VM |
+| 5e | Lowndes County | Valdosta | `civic` | `https://lowndescounty.com` | Research found the CivicPlus all-calendar RSS live; timed out from this VM |
+| 5f | Candler County | Metter | `civic` | `https://candlerco-ga.gov` | Research found the CivicPlus all-calendar RSS live; timed out from this VM |
+
+Gaps: Chatham County's feed lists meetings only. Effingham, Liberty, and McIntosh have CivicPlus feed URLs but returned no items or did not answer. Research found no working event feed for Bryan, Wayne, Glynn (feed 404), Ware, Pierce, Appling, Bacon, Brantley, Clinch, Coffee, Atkinson, Berrien, Lanier, or Echols.
 
 ## Blocked on an owner decision
 
