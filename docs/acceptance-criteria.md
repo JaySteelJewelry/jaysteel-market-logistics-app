@@ -16,6 +16,7 @@ Each criterion is pass or fail. Each one names the check. If a criterion cannot 
 | A4 | An install adds to the home screen and opens without a browser bar. | Add to Home Screen on iOS or Android. |
 | A5 | Asset versions match between `index.html` and `sw.js` `SHELL`. | `node --test test/site.test.mjs` |
 | A6 | A JS or CSS change bumps the versions and the SW cache name. | `node scripts/bump-version.mjs`, then diff. |
+| A7 | A market with `payBy` inside 7 days is flagged on Today. | Set a test `payBy` date within 7 days and open Today. |
 
 ## B. Tests and CI
 

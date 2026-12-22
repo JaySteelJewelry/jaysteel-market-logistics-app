@@ -556,8 +556,11 @@
     const feeNum = (s) => { const m = String(s || "").replace(/,/g, "").match(/\$\s*(\d+(?:\.\d+)?)/); return m ? Number(m[1]) : null; };
     const sum = owe.reduce((a, e) => { const n = feeNum(e.fee); return n == null ? a : a + n; }, 0);
     const nextDue = owe.slice().sort((p, q) => String(p.payBy).localeCompare(String(q.payBy)))[0];
+    const soon = due.filter((e) => daysBetween(today, e.payBy) <= 7);
+    const nextIn = nextDue && !over.includes(nextDue) ? daysBetween(today, nextDue.payBy) : null;
+    const soonTxt = nextIn != null && nextIn <= 7 ? `<span class="pill s-due"><i></i>${nextIn === 0 ? "Due today" : nextIn === 1 ? "Due tomorrow" : "Due in " + nextIn + " days"}</span>` : "";
     const moneyHTML = owe.length
-      ? `<a class="card nodate money-line${over.length ? " late" : ""}" href="#/money"><span class="money-line__t"><b>${sum ? money(sum) : "Fees due"} · ${owe.length} fee${owe.length === 1 ? "" : "s"}${over.length ? ` · ${over.length} late` : ""}</b><small>Next: ${esc(nextDue.name)} · ${over.includes(nextDue) ? "was due" : "pay by"} ${esc(fmt(nextDue.payBy, { month: "short", day: "numeric" }))}</small></span><span class="chev" aria-hidden="true">›</span></a>`
+      ? `<a class="card nodate money-line${over.length ? " late" : ""}" href="#/money"><span class="money-line__t"><b>${sum ? money(sum) : "Fees due"} · ${owe.length} fee${owe.length === 1 ? "" : "s"}${over.length ? ` · ${over.length} late` : ""}${soon.length ? ` · ${soon.length} due soon` : ""}</b><small>Next: ${esc(nextDue.name)} · ${over.includes(nextDue) ? "was due" : "pay by"} ${esc(fmt(nextDue.payBy, { month: "short", day: "numeric" }))}${soonTxt ? " · " + soonTxt : ""}</small></span><span class="chev" aria-hidden="true">›</span></a>`
       : `<div class="card"><p class="m" style="margin:0">Nothing due right now.</p></div>`;
     const nApplied = Object.keys(appliedMap()).length;
     const appliedHTML = nApplied ? `<a class="card nodate money-line" href="#/opportunities/applied"><span class="money-line__t"><b>📮 ${nApplied} application${nApplied === 1 ? "" : "s"} in motion</b><small>Tap to review what you've applied to</small></span><span class="chev" aria-hidden="true">›</span></a>` : "";
