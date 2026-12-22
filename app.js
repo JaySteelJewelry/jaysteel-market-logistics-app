@@ -1005,10 +1005,22 @@
       if (dated.length > oLimit) html += `<button class="btn full more" id="omore">Show ${Math.min(25, dated.length - oLimit)} more · ${dated.length - oLimit} left</button>`;
       if (ongoing.length) html += `<details class="panel" id="ongo"${oQuery || oSeg === "saved" ? " open" : ""}><summary>Ongoing &amp; annual · apply anytime (${ongoing.length})</summary>${ongoing.slice(0, oOngoing).map((i) => oppCard(i, today)).join("")}${ongoing.length > oOngoing ? `<button class="btn full more" type="button" id="ongo-more">Show ${Math.min(12, ongoing.length - oOngoing)} more · ${ongoing.length - oOngoing} left</button>` : ""}</details>`;
     }
-    const okSrc = OPP.sources.filter((s) => s.ok && s.items).length;
-    html += `<details class="panel" style="margin-top:16px"><summary>Sources · last scan ${esc(OPP.updated.replace("T", " ").replace("Z", " UTC"))} · ${okSrc} of ${OPP.sources.length} returned items</summary>
-      <ul class="ledger" style="margin-top:8px">${OPP.sources.map((s) => `<li><span>${esc(s.source)}<small>${s.ok ? (s.items ? s.items + (s.items === 1 ? " item" : " items") : "no matching events right now") + (s.stale && s.lastOk ? " · kept from last read " + esc(new Date(s.lastOk).toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })) + " (site slow this scan)" : "") : "couldn't read: " + esc((s.error || "").split(":")[0])}</small></span><b class="${s.ok ? "pos" : "neg"}">${s.ok ? "✓" : "✕"}</b><span></span></li>`).join("")}</ul>
-      <p class="fine" style="text-align:left">Refreshes every 6 hours — not live. Miles are rough driving estimates. Always confirm details on the organizer's page.</p></details>` + footer(oppDay());
+    const srcRows = OPP.sources || [];
+    const okSrc = srcRows.filter((s) => s.ok && !s.stale && s.items).length;
+    const staleSrc = srcRows.filter((s) => s.stale);
+    const readAt = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); };
+    const srcRow = (s) => {
+      if (s.stale) {
+        const kept = s.items ? s.items + (s.items === 1 ? " item" : " items") : "No items";
+        const when = s.lastOk ? readAt(s.lastOk) : "";
+        return `<li><span>${esc(s.source)} <span class="badge s-tentative">Stale</span><small>${kept} · last good read ${esc(when || "unknown")}${s.note ? " · " + esc(String(s.note).split(":")[0]) : ""}</small></span><b class="warn-text" title="Stale — last good read shown">!</b><span></span></li>`;
+      }
+      if (s.ok) return `<li><span>${esc(s.source)}<small>${s.items ? s.items + (s.items === 1 ? " item" : " items") : "no matching events right now"}</small></span><b class="pos">✓</b><span></span></li>`;
+      return `<li><span>${esc(s.source)}<small>couldn't read: ${esc((s.error || "").split(":")[0])}</small></span><b class="neg">✕</b><span></span></li>`;
+    };
+    html += `<details class="panel" style="margin-top:16px"><summary>Sources · last scan ${esc(OPP.updated.replace("T", " ").replace("Z", " UTC"))} · ${okSrc} of ${srcRows.length} returned items${staleSrc.length ? ` · ${staleSrc.length} stale` : ""}</summary>
+      <ul class="ledger" style="margin-top:8px">${srcRows.map(srcRow).join("")}</ul>
+      <p class="fine" style="text-align:left">Refreshes every 6 hours — not live. Stale means the site could not be read this scan, so its last good read is shown for up to 3 days. Miles are rough driving estimates. Always confirm details on the organizer's page.</p></details>` + footer(oppDay());
     show(html);
     const rr = () => viewOpp();
     wireOppCards(app, rr);

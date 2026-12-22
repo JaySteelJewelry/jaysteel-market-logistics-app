@@ -1,6 +1,6 @@
 # Data quality policy
 
-Owner: Jay Steel JEWELRY · Status: active · Updated: 2026-12-12
+Owner: Jay Steel JEWELRY · Status: active · Updated: 2026-12-22
 
 ## Rule zero
 
@@ -58,7 +58,7 @@ These do not count:
 | Item | Rule |
 |---|---|
 | Verified lead | Stale after 14 days. Re-vet, or show as needs review. |
-| Failed source | Last good read shown for 3 days, with `stale: true`. Then drop it. |
+| Failed source | Last good read shown for 3 days, with `stale: true`. Then drop it. The Sources screen marks it Stale and shows the last good read date. |
 | Feed | Rebuilt every 6 hours. |
 | Market fee or deadline | Re-check when the organizer page changes, and before the `payBy` date. |
 
