@@ -570,6 +570,8 @@
       <section id="hqbox" aria-live="polite"></section>${strip}${quick}${todoSnap}${moneyHTML}${appliedHTML}${footer()}`;
     show(html);
     fillNeeds();
+    const at = location.hash;
+    if (!OPP) bootOpp().then((d) => { if (d && location.hash === at) { const y = window.scrollY; route(); window.scrollTo(0, y); } });
   }
   let tick = null;
   function startClock() {
@@ -863,6 +865,13 @@
     const get = (f) => fetch(ROOT + "data/" + f + (fresh ? "?t=" + Date.now() : ""), { cache: fresh ? "no-store" : "no-cache" });
     return Promise.all([get("opportunities.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
       get("opportunities_vetted.json").then((r) => (r.ok ? r.json() : null)).catch(() => null)]).then(([d, v]) => mergeVetted(d, v));
+  }
+  /* the To-Do count needs lead deadlines before the Find screen is opened */
+  let oppBoot = null;
+  function bootOpp() {
+    if (OPP) return Promise.resolve(OPP);
+    if (!oppBoot) oppBoot = loadOpp().then((d) => { OPP = d; paintBadge(); return d; }).catch(() => { oppBoot = null; return null; });
+    return oppBoot;
   }
   /* Nov 6 2026: data/opportunities_vetted.json = events Tab's daily pipeline read on the organizer's own page (search 5:30, publish 5:50 AM ET).
      A vetted copy replaces the unverified row of the same event (same name + date); new ones are added. FL + GA statewide. */
@@ -1565,11 +1574,15 @@ ${esc(t.body || "")}</pre><button class="btn small" id="tcopy" type="button">Cop
       .forEach((e) => ts.push({ id: "app:" + e.id, kind: "apply", level: daysBetween(today, e.applyBy) <= 3 ? 1 : 2,
         t: `Apply by ${esc(fmt(e.applyBy, { month: "short", day: "numeric" }))} — ${esc(e.name)}`, s: "Application deadline",
         href: "#/e/" + encodeURIComponent(e.id) }));
-    if (OPP) oppAll().filter((i) => i.deadline && i.deadline >= today && daysBetween(today, i.deadline) <= 14 && !isApplied(i.id))
-      .forEach((i) => ts.push({ id: "opp:" + i.id, kind: "apply", level: daysBetween(today, i.deadline) <= 3 ? 1 : 2,
-        t: `Deadline ${esc(fmt(i.deadline, { month: "short", day: "numeric" }))} — ${esc(String(i.title || "").slice(0, 60))}`, s: "Vendor application deadline",
-        href: "#/o/" + encodeURIComponent(i.id) }));
-    return ts.sort((a, b) => a.level - b.level || String((a.s + a.t)).localeCompare(String(b.s + b.t))).slice(0, 14);
+    if (OPP) oppAll().forEach((i) => {
+      if (isApplied(i.id)) return;
+      const d = dl(i, today);
+      if (!d || !d.iso || d.kind === "closed" || !(d.n <= 14)) return;
+      ts.push({ id: "opp:" + i.id, kind: "apply", level: d.n <= 3 ? 1 : 2,
+        t: `Apply by ${esc(fmt(d.iso, { month: "short", day: "numeric" }))} — ${esc(String(i.title || "").slice(0, 60))}`, s: "Vendor application deadline",
+        href: "#/o/" + encodeURIComponent(i.id) });
+    });
+    return ts.sort((a, b) => a.level - b.level || String((a.s + a.t)).localeCompare(String(b.s + b.t)));
   }
   function todoCount() {
     return Math.min(9, systemTasks().length + todos().filter((t) => !t.done).length);
@@ -1601,14 +1614,14 @@ ${esc(t.body || "")}</pre><button class="btn small" id="tcopy" type="button">Cop
   function viewTodo() {
     setTab("todo");
     const today = todayISO();
-    const sys = systemTasks(today);
+    const sysAll = systemTasks(today), sys = sysAll.slice(0, 14);
     const mine = todos();
     const open = mine.filter((t) => !t.done), done = mine.filter((t) => t.done);
     const row = (x) => `<a class="trow ${x.level === 1 ? "trow--urgent" : ""}" href="${x.href}"><span class="tdot ${x.kind === "fee" ? "d-fee" : "d-apply"}"></span><span><b>${x.t}</b>${x.s ? `<small>${x.s}</small>` : ""}</span><span class="chev" aria-hidden="true">›</span></a>`;
     const myRow = (x) => `<div class="mrow${x.done ? " mrow--done" : ""}" data-id="${esc(x.id)}"><button class="mchk" type="button" data-mid="${esc(x.id)}" aria-pressed="${x.done ? "true" : "false"}" aria-label="Toggle done">${x.done ? "✓" : ""}</button><span>${esc(x.text)}</span><button class="x" type="button" data-mdel="${esc(x.id)}" aria-label="Delete">×</button></div>`;
     show(`<div class="pagehead"><h1>To-Do</h1></div>
       <p class="sub">Everything that needs you — fees, deadlines, applications — plus your own list. Mark things off as you go.</p>
-      ${sys.length ? sec("Needs you", `<span class="more-link">${sys.length} open</span>`) + `<div class="tlist">${sys.map(row).join("")}</div>` : `<div class="card"><p class="m" style="margin:0">Nothing pending right now. 🎉</p></div>`}
+      ${sysAll.length ? sec("Needs you", `<span class="more-link">${sysAll.length} open</span>`) + `<div class="tlist">${sys.map(row).join("")}</div>` : `<div class="card"><p class="m" style="margin:0">Nothing pending right now. 🎉</p></div>`}
       <p class="month">My list</p>
       <form class="tadd" id="tadd"><input id="ttext" placeholder="Add a task…" maxlength="120" aria-label="New task"><button class="btn primary" type="submit">Add</button></form>
       ${open.length ? `<div class="mvlist">${open.map(myRow).join("")}</div>` : ""}
@@ -1621,6 +1634,8 @@ ${esc(t.body || "")}</pre><button class="btn small" id="tcopy" type="button">Cop
     });
     app.querySelectorAll("[data-mid]").forEach((b) => b.addEventListener("click", () => { const t = todos(); const x = t.find((y) => y.id === b.dataset.mid); if (x) x.done = !x.done; saveTodos(t); viewTodo(); paintBadge(); }));
     app.querySelectorAll("[data-mdel]").forEach((b) => b.addEventListener("click", () => { saveTodos(todos().filter((y) => y.id !== b.dataset.mdel)); toast("Task removed"); viewTodo(); paintBadge(); }));
+    const at = location.hash;
+    if (!OPP) bootOpp().then((d) => { if (d && location.hash === at) { const y = window.scrollY; route(); window.scrollTo(0, y); } });
   }
   /* ---------- router ---------- */
   function route() {
