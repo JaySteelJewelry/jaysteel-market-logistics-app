@@ -1,7 +1,7 @@
 import "server-only";
 import { NextResponse } from "next/server";
 import { first, now, run } from "./db";
-import { sha256 } from "./auth";
+import { clientIp, sha256 } from "./auth";
 
 export function json<T>(data: T, status = 200) {
   return NextResponse.json(data, {
@@ -18,12 +18,7 @@ export function fail(message: string, status = 400, extra?: Record<string, unkno
 }
 
 export function getIp(request: Request): string {
-  const h = request.headers;
-  return (
-    h.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    h.get("x-real-ip") ||
-    "local"
-  );
+  return clientIp(request.headers);
 }
 
 /** Reject cross-site state-changing requests. Same-origin browser calls always pass. */
@@ -44,26 +39,28 @@ export async function rateLimit(
   windowSeconds: number,
 ): Promise<{ ok: boolean; remaining: number; retryAfter: number }> {
   const nowMs = Date.now();
+  const windowMs = windowSeconds * 1000;
+  // One statement starts the window, resets it when it has elapsed, or bumps
+  // the count, so two requests arriving together cannot both read a stale count.
   const row = await first<{ count: number; window_start: number }>(
-    "SELECT count, window_start FROM rate_limits WHERE key = ?",
-    [key],
+    `INSERT INTO rate_limits (key, count, window_start)
+     VALUES (?, 1, ?)
+     ON CONFLICT(key) DO UPDATE SET
+       count = CASE WHEN ? - rate_limits.window_start > ? THEN 1 ELSE rate_limits.count + 1 END,
+       window_start = CASE WHEN ? - rate_limits.window_start > ? THEN ? ELSE rate_limits.window_start END
+     RETURNING count, window_start`,
+    [key, nowMs, nowMs, windowMs, nowMs, windowMs, nowMs],
   );
-  if (!row || nowMs - row.window_start > windowSeconds * 1000) {
-    await run(
-      "INSERT OR REPLACE INTO rate_limits (key, count, window_start) VALUES (?, 1, ?)",
-      [key, nowMs],
-    );
-    return { ok: true, remaining: limit - 1, retryAfter: 0 };
-  }
-  if (row.count >= limit) {
+  const count = Number(row?.count ?? 1);
+  const windowStart = Number(row?.window_start ?? nowMs);
+  if (count > limit) {
     return {
       ok: false,
       remaining: 0,
-      retryAfter: Math.ceil((row.window_start + windowSeconds * 1000 - nowMs) / 1000),
+      retryAfter: Math.max(1, Math.ceil((windowStart + windowMs - nowMs) / 1000)),
     };
   }
-  await run("UPDATE rate_limits SET count = count + 1 WHERE key = ?", [key]);
-  return { ok: true, remaining: limit - row.count - 1, retryAfter: 0 };
+  return { ok: true, remaining: limit - count, retryAfter: 0 };
 }
 
 export function validEmail(value: unknown): value is string {

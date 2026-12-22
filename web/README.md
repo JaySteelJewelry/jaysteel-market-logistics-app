@@ -168,6 +168,7 @@ npm run lint          # eslint
 | `VENDORSCOUT_DB` | no | SQLite path (default `./.data/vendorscout.db`) |
 | `CRON_SECRET` | for scheduling | Authorises `POST /api/cron/scan` and `POST /api/cron/alerts` |
 | `APP_URL` | optional | Public origin used in reset and deadline-alert links (falls back to the request origin) |
+| `TRUSTED_IP_HEADER` | optional | Header the hosting proxy sets with the real client IP for rate limits and audit logs (for example `cf-connecting-ip` on Cloudflare, `x-real-ip` behind nginx/Caddy, or `x-vercel-forwarded-for` on Vercel). Unset: the last hop of `X-Forwarded-For` is used. |
 | `SERPER_API_KEY` | optional | County web search via Serper (Google) |
 | `RESEND_API_KEY` + `VENDORSCOUT_FROM_EMAIL` | optional | Server-side application email |
 | `ALLOWED_DEV_ORIGINS` | dev only | Comma-separated extra dev hostnames |

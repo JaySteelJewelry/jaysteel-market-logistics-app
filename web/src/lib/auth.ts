@@ -73,13 +73,31 @@ export function slugify(value: string): string {
   );
 }
 
+/**
+ * The client IP used by rate limits, sessions and audit rows. A hosting proxy
+ * header is trusted when named in TRUSTED_IP_HEADER (for example
+ * `cf-connecting-ip` on Cloudflare, `x-real-ip` behind nginx/Caddy, or
+ * `x-vercel-forwarded-for` on Vercel). Without it, the last hop of
+ * X-Forwarded-For is used: that is the address the nearest proxy saw, not the
+ * first entry a client can make up.
+ */
+export function clientIp(h: { get(name: string): string | null }): string {
+  const trusted = process.env.TRUSTED_IP_HEADER?.trim().toLowerCase();
+  if (trusted) {
+    const value = h.get(trusted)?.split(",")[0]?.trim();
+    if (value) return value;
+  }
+  const hops = h
+    .get("x-forwarded-for")
+    ?.split(",")
+    .map((part) => part.trim())
+    .filter(Boolean);
+  return hops && hops.length > 0 ? hops[hops.length - 1] : "local";
+}
+
 export async function clientInfo() {
   const h = await headers();
-  const ip =
-    h.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    h.get("x-real-ip") ||
-    "local";
-  return { ip, userAgent: h.get("user-agent") ?? "" };
+  return { ip: clientIp(h), userAgent: h.get("user-agent") ?? "" };
 }
 
 export async function createSession(

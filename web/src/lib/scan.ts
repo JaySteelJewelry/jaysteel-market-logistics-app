@@ -1,4 +1,5 @@
 import "server-only";
+import { BlockList, isIP } from "node:net";
 import { all, count, first, now, run } from "./db";
 import { dedupeKey } from "./dedupe";
 import {
@@ -101,7 +102,52 @@ export interface ScanResult {
 const UA =
   "Mozilla/5.0 (compatible; VendorScoutBot/1.0; +https://vendorscout.app/bot)";
 const PRIVATE_HOST =
-  /^(localhost|127\.|0\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.|\[::1\])/i;
+  /^(localhost|127\.|0\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.)/i;
+/** IPv4 loopback, private, link-local and carrier-grade NAT ranges. */
+const PRIVATE_IPV4 = new BlockList();
+for (const [net, prefix] of [
+  ["0.0.0.0", 8],
+  ["10.0.0.0", 8],
+  ["100.64.0.0", 10],
+  ["127.0.0.0", 8],
+  ["169.254.0.0", 16],
+  ["172.16.0.0", 12],
+  ["192.168.0.0", 16],
+] as const) {
+  PRIVATE_IPV4.addSubnet(net, prefix, "ipv4");
+}
+/**
+ * IPv6 loopback, unspecified, unique-local, link-local and multicast ranges,
+ * plus forms that embed an IPv4 address (mapped, NAT64, 6to4, Teredo) so they
+ * cannot smuggle in a private IPv4. Kept apart from the IPv4 list because a
+ * BlockList matches every IPv4 address against `::ffff:0:0/96`.
+ */
+const PRIVATE_IPV6 = new BlockList();
+for (const [net, prefix] of [
+  ["::", 128],
+  ["::1", 128],
+  ["fc00::", 7],
+  ["fe80::", 10],
+  ["ff00::", 8],
+  ["::ffff:0:0", 96],
+  ["64:ff9b::", 96],
+  ["64:ff9b:1::", 48],
+  ["2002::", 16],
+  ["2001::", 32],
+] as const) {
+  PRIVATE_IPV6.addSubnet(net, prefix, "ipv6");
+}
+
+/** True for loopback, private, link-local or reserved hosts, IPv4 or IPv6. */
+function isPrivateHost(hostname: string): boolean {
+  const host = hostname.toLowerCase().replace(/\.$/, "");
+  if (PRIVATE_HOST.test(host)) return true;
+  const ip = host.startsWith("[") && host.endsWith("]") ? host.slice(1, -1) : host;
+  const family = isIP(ip);
+  if (family === 4) return PRIVATE_IPV4.check(ip, "ipv4");
+  if (family === 6) return PRIVATE_IPV6.check(ip, "ipv6");
+  return false;
+}
 const STRONG_SIGNAL =
   /\b(vendors?|exhibitors?|artisans?|craft (fair|show|market)|farmers'? market|flea market|pop-?up market|makers market|vendor market|handmade|swap meet)\b/i;
 const WEAK_SIGNAL = /\b(markets?|festivals?|fairs?|bazaars?|crafts?|expos?)\b/i;
@@ -139,7 +185,7 @@ function safeUrl(raw: string): string | null {
   try {
     const url = new URL(raw);
     if (!/^https?:$/.test(url.protocol)) return null;
-    if (PRIVATE_HOST.test(url.hostname)) return null;
+    if (isPrivateHost(url.hostname)) return null;
     url.hash = "";
     return url.toString();
   } catch {
