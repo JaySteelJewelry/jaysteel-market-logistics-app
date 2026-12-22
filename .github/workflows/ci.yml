@@ -10,7 +10,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: validate-site
+  # Scope per ref so parallel pull requests do not cancel each other; a newer
+  # push to the same branch/PR still cancels the older run.
+  group: "validate-site-${{ github.ref }}"
   cancel-in-progress: true
 
 jobs:
