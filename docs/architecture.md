@@ -64,7 +64,7 @@ Discord Logistics card (daily 7 AM, or on change to events.json)
 
 - The scanner runs every 6 hours. It is not live.
 - A source that fails one run keeps its last good read for 3 days, and is marked `stale: true` with `lastOk`. The Sources screen shows it with a Stale badge and the last good read date.
-- A verified lead goes stale after 14 days with no new page read.
+- A verified lead goes stale after 14 days with no new page read. The app shows it as Needs review, not Verified.
 - The app caches the shell. A version bump (`?v=` plus the SW cache name) is needed for installed phones to get new code.
 
 ## Security shape

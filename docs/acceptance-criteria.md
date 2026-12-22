@@ -36,7 +36,7 @@ Each criterion is pass or fail. Each one names the check. If a criterion cannot 
 | C1 | Every lead has a `url`. | Schema + review |
 | C2 | Every `state` is `FL`, `GA`, or null. | CI |
 | C3 | `verified: true` appears only with `verifiedAt`. | Read `vet_parse`: it sets both in one place. |
-| C4 | A verified lead older than 14 days is re-checked or downgraded. | Read `main()` freshness filter; count stale items in the feed. |
+| C4 | A verified lead older than 14 days is re-checked or downgraded. The app shows it as Needs review, not Verified. | Feed with an old `verifiedAt`; `main()` re-vet filter |
 | C5 | A failed source shows `ok: false`; with a last good read inside 3 days it shows `stale: true` with `lastOk`. A stale row shows as Stale with its last good read date in the Sources screen. | `sources[]` rows in the feed; Sources screen |
 | C6 | No fee or deadline is present without a page read. | Spot-check 3 random `verified` items against their `url`. |
 | C7 | No invented attendance or revenue figure exists in the data or the UI. | Search the repo for the words; read any hit. |

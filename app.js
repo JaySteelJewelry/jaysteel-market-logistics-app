@@ -911,6 +911,17 @@
     return { kind: "other", label: "Deadline", text: t };
   }
   const dlBadge = (d) => d ? `<span class="dl dl--${d.kind}" title="${esc(d.text)}">⏰ ${esc(d.label)}</span>` : "";
+  /* a verified fact is good for 14 days; after that, or with no read date, it needs review */
+  const VERIFY_DAYS = 14;
+  const vDay = (i) => { const at = String((i && i.verifiedAt) || "").slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(at) ? at : null; };
+  const vState = (i, today) => {
+    if (i.verified !== true) return i.verified === false ? "unverified" : "none";
+    const at = vDay(i); if (!at) return "review";
+    return daysBetween(at, today) <= VERIFY_DAYS ? "verified" : "review";
+  };
+  const vBadge = (i, today) => { const v = vState(i, today);
+    return v === "verified" ? '<span class="badge s-approved">✓ Verified</span>' : v === "review" ? '<span class="badge s-tentative">Needs review</span>' : v === "unverified" ? '<span class="badge s-pending">Unverified</span>' : ""; };
+  const vWhy = (i) => { const at = vDay(i); return at ? "Last read " + fmt(at, { month: "short", day: "numeric", year: "numeric" }) + " — more than 14 days ago" : "No page-read date on record"; };
   const pub = (s) => String(s || "").replace(/100%\s*hand-?made/gi, "maker-only").replace(/hand-?made/gi, "maker-made"); /* public-page wording rule */
   const oppAll = () => (OPP ? OPP.items.concat(OPP.ongoing || []) : []).filter((i) => !isHiddenOpp(i.id));
   const oppById = (id) => oppAll().find((i) => i.id === id);
@@ -936,7 +947,7 @@
       <div class="row">${dateBox}<a class="t" href="#/o/${encodeURIComponent(i.id)}"><p class="n">${esc(pub(i.title))}</p>
         <p class="m">${esc(where)}</p>
         <p class="m">${esc([i.time, n != null && n >= 0 ? (n === 0 ? "Today" : n === 1 ? "Tomorrow" : "in " + n + " days") : ""].filter(Boolean).join(" · ") || (i.org || i.source))}</p></a>${starBtn(i)}</div>
-      <div class="facts">${stChip(s)}${i.fee ? `<span class="fee">💵 ${esc(feeShort(i) || String(i.fee).slice(0, 24))}</span>` : '<span class="fee">💵 Fee not listed</span>'}${i.verified === false ? '<span class="badge s-pending">Unverified</span>' : i.verified === true ? '<span class="badge s-approved">✓ Verified</span>' : ""}${i.score != null ? `<span class="badge" title="Scout score">${esc(String(i.score))}/100</span>` : ""}${dlBadge(d)}${i.vendorMatch ? '<span class="badge s-booked">Vendor</span>' : ""}<span class="badge s-tentative">${esc((TYPE_LABEL[i.type] || i.type).replace(/^\S+ /, ""))}</span></div>
+      <div class="facts">${stChip(s)}${i.fee ? `<span class="fee">💵 ${esc(feeShort(i) || String(i.fee).slice(0, 24))}</span>` : '<span class="fee">💵 Fee not listed</span>'}${vBadge(i, today)}${i.score != null ? `<span class="badge" title="Scout score">${esc(String(i.score))}/100</span>` : ""}${dlBadge(d)}${i.vendorMatch ? '<span class="badge s-booked">Vendor</span>' : ""}<span class="badge s-tentative">${esc((TYPE_LABEL[i.type] || i.type).replace(/^\S+ /, ""))}</span></div>
       <div class="actions">${autoBtn(i.id)}<a class="btn small" href="#/o/${encodeURIComponent(i.id)}">Details ›</a><button class="btn small" data-ap="${esc(i.id)}" aria-pressed="${isApplied(i.id)}">${isApplied(i.id) ? "✓ Applied" : "Mark applied"}</button>
         <button class="btn small icon" data-hide-opp="${esc(i.id)}" aria-label="Hide this lead" title="Remove from list">✕</button></div>
     </article>`;
@@ -1076,7 +1087,7 @@ ${esc(t.body || "")}</pre><button class="btn small" id="tcopy" type="button">Cop
     const back = `<a class="back" href="#/opportunities">‹ Find</a>`;
     if (!i) { show(back + `<p class="empty">That lead isn't in the feed anymore.</p>`); return; }
     if (isHiddenOpp(id)) { show(back + `<div class="card" style="text-align:center"><p class="m" style="margin:0 0 10px">This lead is hidden on this device.</p><button class="btn small" id="unhide-opp" type="button">Put it back</button></div>`); document.getElementById("unhide-opp").onclick = () => { showOpp(id); viewOppDetail(id); }; return; }
-    const today = todayISO(), s = oppStatus(i, today), d = dl(i, today), ev = knownEvent(i), mi = milesText(i);
+    const today = todayISO(), s = oppStatus(i, today), d = dl(i, today), ev = knownEvent(i), mi = milesText(i), vs = vState(i, today);
     const n = i.date ? daysBetween(today, i.date) : null;
     const pick = (...ks) => { for (const k of ks) if (i[k]) return i[k]; return ""; };
     const contactEmail = pick("contact_email", "email") || (i.contact && i.contact.email) || "";
@@ -1103,7 +1114,7 @@ ${esc(t.body || "")}</pre><button class="btn small" id="tcopy" type="button">Cop
       </div>
       ${ev ? `<a class="boothcta" href="#/e/${encodeURIComponent(ev.id)}"><span class="ring" style="--p:100"><span>✓</span></span><span><b>Already on your calendar</b><small>Open the market for load-in, fees and directions</small></span><span class="chev" aria-hidden="true">›</span></a>` : ""}
       ${!ev && !isApplied(i.id) && !(d && d.kind === "closed") ? `<div class="apply-detail">${applyBtn({ id: i.id, name: i.title, dates: oppDates(i), link: i.url || "" })}</div>` : ""}
-      ${i.guide === "ga" || (i.state === "GA" && i.type === "college") ? `<a class="gaguide" href="#/ga-guide"><span>🎓</span><span><b>How to apply in Georgia</b><small>Sales tax number, insurance, approvals + email template</small></span><span aria-hidden="true">›</span></a>` : ""}${i.verified === false ? `<p class="sub">Unverified lead — confirm dates and fee on the organizer page before applying.</p>` : ""}
+      ${i.guide === "ga" || (i.state === "GA" && i.type === "college") ? `<a class="gaguide" href="#/ga-guide"><span>🎓</span><span><b>How to apply in Georgia</b><small>Sales tax number, insurance, approvals + email template</small></span><span aria-hidden="true">›</span></a>` : ""}${vs === "unverified" ? `<p class="sub">Unverified lead — confirm dates and fee on the organizer page before applying.</p>` : vs === "review" ? `<p class="sub">Needs review — ${esc(vWhy(i))}. Confirm dates and fee on the organizer page before applying.</p>` : ""}
       <div class="card info">
         ${kv("📅", "When", esc([oppDates(i), i.time].filter(Boolean).join(" · ")))}
         ${kv("📍", "Where", where)}
@@ -1114,7 +1125,7 @@ ${esc(t.body || "")}</pre><button class="btn small" id="tcopy" type="button">Cop
         ${kv("📝", "About", esc(pub(pick("description", "notes"))))}
         ${kv("✉️", "Contact", contact)}
         ${kv("🏷️", "Type", esc([(TYPE_LABEL[i.type] || i.type), i.vendorMatch ? "vendor-friendly" : ""].filter(Boolean).join(" · ")))}
-        ${kv("✅", "Verified", i.verified === true ? esc("Read on the organizer's page" + (i.verifiedAt ? " · " + fmt(i.verifiedAt, { month: "short", day: "numeric" }) : "")) : "")}
+        ${vs === "verified" ? kv("✅", "Verified", esc("Read on the organizer's page" + (vDay(i) ? " · " + fmt(vDay(i), { month: "short", day: "numeric" }) : ""))) : vs === "review" ? kv("⚠️", "Needs review", esc(vWhy(i))) : ""}
         ${kv("⭐", "Score", i.score != null ? `<b>${esc(String(i.score))}/100</b>${i.scoreWhy ? `<br><span class="sub">${esc(i.scoreWhy)}</span>` : ""}` : "")}
         ${kv("🔎", "Found via", esc(i.source + (i.firstSeen ? " · first seen " + fmt(i.firstSeen, { month: "short", day: "numeric" }) : "")))}
       </div>

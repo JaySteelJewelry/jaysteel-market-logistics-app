@@ -1,6 +1,6 @@
 # Data model and schema
 
-Owner: Jay Steel JEWELRY · Status: active · Updated: 2026-12-12
+Owner: Jay Steel JEWELRY · Status: active · Updated: 2026-12-22
 
 ## Read this first
 
@@ -90,7 +90,7 @@ Top level: `{ updated, refresh?, coverage?, sources[], items[], ongoing[], newTh
 | `deadline` | date or null | Apply-by date. |
 | `registration_url` | string or null | The organizer's application link. |
 | `email`, `phone` | string or null | Published by the organizer only. |
-| `verified`, `verifiedAt` | boolean, string | Set together by the vet pass. |
+| `verified`, `verifiedAt` | boolean, string | Set together by the vet pass. `verifiedAt` is a UTC timestamp or a `YYYY-MM-DD` date. The app shows `verified: true` with no `verifiedAt`, or with a `verifiedAt` older than 14 days, as Needs review. |
 | `score`, `scoreWhy` | integer, string | Estimated. `scoreWhy` names the facts used. |
 | `notes` | string or null | Must say "estimated", "needs review", or "unverified" when that is the case. |
 

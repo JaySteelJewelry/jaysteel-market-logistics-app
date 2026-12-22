@@ -13,7 +13,7 @@ Every fact is in one class. The class must be visible in the data or in the UI.
 | Class | Meaning | How it is marked |
 |---|---|---|
 | Verified | Read from the organizer's own page on a known date. | `verified: true` + `verifiedAt` |
-| Needs review | Plausible, but one weak source, or older than 14 days, or two fields disagree. | `verified: false`, note in `notes` |
+| Needs review | Plausible, but one weak source, or older than 14 days, or two fields disagree. | `verified: false`, note in `notes`, or the app shows Needs review for a `verifiedAt` older than 14 days |
 | Estimated | A computed number, not a stated fact. | Text label in `scoreWhy`, `notes`, or the UI |
 | Unverified | No page read. | `verified: false` or the field is absent |
 
@@ -57,7 +57,7 @@ These do not count:
 
 | Item | Rule |
 |---|---|
-| Verified lead | Stale after 14 days. Re-vet, or show as needs review. |
+| Verified lead | Stale after 14 days. Re-vet, or show as needs review. The app marks it Needs review (with the last read date) instead of Verified. |
 | Failed source | Last good read shown for 3 days, with `stale: true`. Then drop it. The Sources screen marks it Stale and shows the last good read date. |
 | Feed | Rebuilt every 6 hours. |
 | Market fee or deadline | Re-check when the organizer page changes, and before the `payBy` date. |
