@@ -116,7 +116,9 @@ No build step — this is a static site. A few things make it keep working:
 - **Tests:** `node --test test/site.test.mjs` covers shell/asset consistency, security and accessibility
   baselines. `.github/workflows/ci.yml` runs it on every push/PR, and also parses every `data/*.json`,
   validates `data/events.json` and `data/opportunities.json` against their schemas
-  (`events.schema.json`, `opportunities.schema.json`), checks `data/markets.ics` stays well-formed,
+  (`events.schema.json`, `opportunities.schema.json`), checks the seed and vetted lead items
+  against the opportunities schema too (so `verified: true` needs `verifiedAt`), checks
+  `data/markets.ics` stays well-formed,
   syntax-checks all JS, and runs the scanner's unit tests (`python3 scripts/test_scan.py`).
 - **Versioned assets:** `index.html` loads `styles.css?v=` and `app.js?v=`, and the service worker
   (`sw.js`) lists the same strings in its shell. They must match (tested). After changing either file,

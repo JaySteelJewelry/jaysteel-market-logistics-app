@@ -90,7 +90,7 @@ Top level: `{ updated, refresh?, coverage?, sources[], items[], ongoing[], newTh
 | `deadline` | date, text, or null | Apply-by date. Usually `YYYY-MM-DD` from the vet pass; a hand-vetted row can keep the organizer's words (for example `Rolling`). The app reads a date from the text when one is present. |
 | `registration_url` | string or null | The organizer's application link. |
 | `email`, `phone` | string or null | Published by the organizer only. |
-| `verified`, `verifiedAt` | boolean, string | Set together by the vet pass. `verifiedAt` is a UTC timestamp or a `YYYY-MM-DD` date. The app shows `verified: true` with no `verifiedAt`, or with a `verifiedAt` older than 14 days, as Needs review. |
+| `verified`, `verifiedAt` | boolean, string | Set together by the vet pass. `verifiedAt` is a UTC timestamp or a `YYYY-MM-DD` date. The schema and CI reject `verified: true` without a non-empty `verifiedAt`. The app shows a `verifiedAt` older than 14 days as Needs review. |
 | `score`, `scoreWhy` | integer, string | Estimated. `scoreWhy` names the facts used. |
 | `notes` | string or null | Must say "estimated", "needs review", or "unverified" when that is the case. |
 
@@ -147,8 +147,9 @@ CI runs on every push and PR:
 1. Every `data/*.json` parses.
 2. `data/events.json` validates against `data/events.schema.json`.
 3. `data/opportunities.json` validates against `data/opportunities.schema.json`.
-4. `state` is `FL`, `GA`, or null in `items`, `ongoing`, `sources`.
-5. `data/markets.ics` starts with `BEGIN:VCALENDAR` and has matched `VEVENT` pairs.
+4. Every item in `data/opportunities_seed.json` and `data/opportunities_vetted.json` validates against the `opportunity` definition in `data/opportunities.schema.json` (so `verified: true` needs `verifiedAt`).
+5. `state` is `FL`, `GA`, or null in `items`, `ongoing`, `sources`.
+6. `data/markets.ics` starts with `BEGIN:VCALENDAR` and has matched `VEVENT` pairs.
 
 A schema change is a code change: schema plus data plus test, in one commit, with owner approval.
 

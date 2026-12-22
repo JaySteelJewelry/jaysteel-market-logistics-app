@@ -26,7 +26,7 @@ Each criterion is pass or fail. Each one names the check. If a criterion cannot 
 | B1 | The site test suite passes. | `node --test test/site.test.mjs` |
 | B2 | Every JS file parses. | CI step "JS syntax check" |
 | B3 | Every `data/*.json` parses. | CI step "Data + schema validation" |
-| B4 | `events.json` and `opportunities.json` are valid against their schemas. | Same step |
+| B4 | `events.json` and `opportunities.json` are valid against their schemas, and seed and vetted lead items are valid against the lead schema. | Same step |
 | B5 | `markets.ics` is well-formed with matched VEVENT pairs. | Same step |
 | B6 | Scanner parser tests pass. | `python3 scripts/test_scan.py` |
 | B7 | A pull request that fails any check cannot merge. | Branch protection on `main` |
@@ -37,7 +37,7 @@ Each criterion is pass or fail. Each one names the check. If a criterion cannot 
 |---|---|---|
 | C1 | Every lead has a `url`. | Schema + review |
 | C2 | Every `state` is `FL`, `GA`, or null. | CI |
-| C3 | `verified: true` appears only with `verifiedAt`. | Read `vet_parse`: it sets both in one place. |
+| C3 | `verified: true` appears only with `verifiedAt`. | CI schema check: `opportunities.schema.json` requires a non-empty `verifiedAt` when `verified` is true, on the feed, seed, and vetted items. |
 | C4 | A verified lead older than 14 days is re-checked or downgraded. The app shows it as Needs review, not Verified. | Feed with an old `verifiedAt`; `main()` re-vet filter |
 | C5 | A failed source shows `ok: false`; with a last good read inside 3 days it shows `stale: true` with `lastOk`. A stale row shows as Stale with its last good read date in the Sources screen. | `sources[]` rows in the feed; Sources screen |
 | C6 | No fee or deadline is present without a page read. | Spot-check 3 random `verified` items against their `url`. |

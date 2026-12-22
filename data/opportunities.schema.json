@@ -224,13 +224,15 @@
      "type": [
       "boolean",
       "null"
-     ]
+     ],
+     "description": "True only when the vet pass read the organizer page; requires a non-empty verifiedAt."
     },
     "verifiedAt": {
      "type": [
       "string",
       "null"
-     ]
+     ],
+     "description": "Date or UTC timestamp of the page read. Required when verified is true."
     },
     "score": {
      "type": [
@@ -249,6 +251,27 @@
       "string",
       "null"
      ]
+    }
+   },
+   "if": {
+    "properties": {
+     "verified": {
+      "const": true
+     }
+    },
+    "required": [
+     "verified"
+    ]
+   },
+   "then": {
+    "required": [
+     "verifiedAt"
+    ],
+    "properties": {
+     "verifiedAt": {
+      "type": "string",
+      "minLength": 1
+     }
     }
    },
    "additionalProperties": true

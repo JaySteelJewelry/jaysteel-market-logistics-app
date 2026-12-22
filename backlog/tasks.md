@@ -50,7 +50,7 @@ Gaps: Chatham County's feed lists meetings only. Effingham, Liberty, and McIntos
 
 ## Done, keep working
 
-T1, T2, T3, T6, T7, T9, and T10 closed on 2026-12-22 after the push to PR #2. T8 closed on the owner's field confirmation.
+T1, T2, T3, T6, T7, T9, and T10 closed on 2026-12-22 after the push to PR #2. T8 closed on the owner's field confirmation. T11 was requested and closed on 2026-12-22.
 
 | Item | Proof |
 |---|---|
@@ -69,6 +69,7 @@ T1, T2, T3, T6, T7, T9, and T10 closed on 2026-12-22 after the push to PR #2. T8
 | T8: money CSV columns confirmed and stable | Owner confirmed the 7 columns 2026-12-22; export check 2026-12-22: header `market,date,type,amount,method,note,time`, 2 test rows, quoted note OK. A spreadsheet app was not opened in the VM. |
 | T9: Discord card message id linked in the docs | [`data/discord.json`](../data/discord.json) exists and is linked from README, `docs/architecture.md`, and `docs/database-schema.md` |
 | T10: docs kept in step with code changes | Docs and acceptance criteria in each task commit; `cf51cd2` syncs feed kinds and deadline shape |
+| T11: `verified: true` needs `verifiedAt` in schema, CI, seed and feed | Seed rows set to `verified: false` (476 rows, no read date); `data/opportunities.schema.json` `if/then` rule; CI validates feed, seed, and vetted items; `node --test test/site.test.mjs` (14 pass); `python3 scripts/test_scan.py` (23 OK); scanner regenerated `data/opportunities.json` at 2026-12-22T20:05Z (0 rows with verified but no date) |
 
 ## How to take a task
 

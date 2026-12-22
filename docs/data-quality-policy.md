@@ -74,7 +74,8 @@ These do not count:
 | Gate | Where | Blocks |
 |---|---|---|
 | JSON parses | CI | push |
-| Schema valid (`events`, `opportunities`) | CI | push |
+| Schema valid (`events`, `opportunities`; feed, seed, and vetted items) | CI | push |
+| `verified: true` has a non-empty `verifiedAt` | CI (schema) | push |
 | State is `FL`, `GA`, or null | CI | push |
 | `markets.ics` well-formed and VEVENT pairs match | CI | push |
 | Scanner parsers pass their fixtures | CI | push |

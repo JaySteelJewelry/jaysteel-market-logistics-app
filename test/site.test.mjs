@@ -30,6 +30,14 @@ test('data: schema files exist and parse; markets.ics stays a balanced VCALENDAR
   assert.ok(ics.startsWith('BEGIN:VCALENDAR') && ics.endsWith('END:VCALENDAR\r\n'));
   assert.equal(ics.match(/BEGIN:VEVENT/g).length, ics.match(/END:VEVENT/g).length);
 });
+test('data: verified is true only with a non-empty verifiedAt (feed, seed, vetted)', () => {
+  for (const f of ['opportunities.json', 'opportunities_seed.json', 'opportunities_vetted.json']) {
+    const d = JSON.parse(rd('data/' + f));
+    for (const i of [...(d.items || []), ...(d.ongoing || [])]) {
+      if (i.verified === true) assert.ok(typeof i.verifiedAt === 'string' && i.verifiedAt.trim() !== '', `${f} ${i.id || i.title}: verified without verifiedAt`);
+    }
+  }
+});
 test('runtime safety net: device error capture exists and is bounded', () => {
   assert.ok(js.includes('unhandledrejection'), 'captures unhandled rejections');
   assert.ok(js.includes('jsl.err'), 'bounded error log key');

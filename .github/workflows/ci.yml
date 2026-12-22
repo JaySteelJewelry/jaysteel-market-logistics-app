@@ -38,7 +38,8 @@ jobs:
         with:
           python-version: "3.11"
       # All JSON parses, events.json valid against its schema, opportunities.json valid
-      # against its schema, the feed is Florida-only, and markets.ics stays well-formed.
+      # against its schema, seed + vetted items valid against the same lead schema,
+      # the feed is Florida-only, and markets.ics stays well-formed.
       - name: Data + schema validation
         run: |
           pip install jsonschema
@@ -55,11 +56,22 @@ jobs:
                                   json.load(open("data/events.schema.json")))
           except Exception as e:
               print("events.schema ERROR:", e); ok = False
+          opp_schema = json.load(open("data/opportunities.schema.json"))
           try:
-              jsonschema.validate(json.load(open("data/opportunities.json")),
-                                  json.load(open("data/opportunities.schema.json")))
+              jsonschema.validate(json.load(open("data/opportunities.json")), opp_schema)
           except Exception as e:
               print("opportunities.schema ERROR:", e); ok = False
+          # Validate the inputs that feed the scanner output (seed rows, hand-vetted rows)
+          # against the same lead definition. This catches verified: true without verifiedAt.
+          item_schema = {"$schema": opp_schema["$schema"], "$defs": opp_schema["$defs"],
+                         "$ref": "#/$defs/opportunity"}
+          item_validator = jsonschema.Draft202012Validator(item_schema)
+          for f in ("data/opportunities_seed.json", "data/opportunities_vetted.json"):
+              doc = json.load(open(f))
+              for key in ("items", "ongoing"):
+                  for it in doc.get(key, []):
+                      for e in item_validator.iter_errors(it):
+                          print(f"{f} {key} {it.get('id')} SCHEMA ERROR: {e.message}"); ok = False
           opp = json.load(open("data/opportunities.json"))
           allowed = (None, "FL", "GA")
           for key in ("items", "ongoing", "sources"):
