@@ -163,6 +163,11 @@ npm run build         # production build (also type-checks)
 npm run lint          # eslint
 ```
 
+`npm run test:postgres` runs the built app against a throwaway Postgres database
+(`DATABASE_URL=postgres://… npm run test:postgres`, after `npm run build`). CI runs it on
+every `web/` change against a fresh `postgres:17` service container, so the Postgres path
+is checked end to end.
+
 ## Environment
 
 | Variable | Required | Purpose |

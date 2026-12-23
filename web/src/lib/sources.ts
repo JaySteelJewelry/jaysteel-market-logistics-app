@@ -71,7 +71,7 @@ export async function setSourceState(
   const status = patch.last_status ?? null;
   await run(
     `INSERT INTO source_overrides
-       (workspace_id, source_id, active, checks, last_status, updated_at)
+       (workspace_id, source_id, active, checks, items_found, last_status, updated_at)
      SELECT ?, s.id, COALESCE(?, s.active), COALESCE(?, s.checks), s.items_found,
             COALESCE(?, s.last_status), ?
        FROM sources s WHERE s.id = ?
