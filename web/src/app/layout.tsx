@@ -27,6 +27,11 @@ export const metadata: Metadata = {
   description:
     "AI scout cells search every county in Georgia and Florida for vendor market days, verify them against the organizer, and file your applications with one tap.",
   applicationName: "VendorScout",
+  appleWebApp: {
+    capable: true,
+    title: "VendorScout",
+    statusBarStyle: "black",
+  },
   keywords: [
     "vendor events Georgia",
     "vendor events Florida",
