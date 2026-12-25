@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T22:55Z",
+ "updated": "2026-12-25T05:59Z",
  "refresh": "every 6 hours (GitHub Actions), not live",
  "coverage": "Florida + Georgia statewide (colleges, cities, counties, marketplaces, web search)",
  "sources": [
@@ -12,7 +12,7 @@
    "ok": true,
    "items": 14,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "FSCJ Events",
@@ -23,7 +23,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Stetson University (Engage)",
@@ -34,7 +34,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "University of Florida (Engage)",
@@ -45,7 +45,7 @@
    "ok": true,
    "items": 46,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "UCF (Engage)",
@@ -56,7 +56,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "FAU (Engage)",
@@ -67,7 +67,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "FIU (Engage)",
@@ -78,7 +78,7 @@
    "ok": true,
    "items": 3,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Miami Dade College (Engage)",
@@ -89,7 +89,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Seminole State (Engage)",
@@ -100,7 +100,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Palm Beach State (Engage)",
@@ -111,7 +111,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Georgia Tech (Engage)",
@@ -122,7 +122,7 @@
    "ok": true,
    "items": 2,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "UGA (Engage)",
@@ -133,7 +133,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Georgia State (Engage)",
@@ -144,7 +144,7 @@
    "ok": true,
    "items": 2,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Kennesaw State (Engage)",
@@ -168,7 +168,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Columbus State (Engage)",
@@ -179,7 +179,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "North Georgia (Engage)",
@@ -190,7 +190,7 @@
    "ok": true,
    "items": 7,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "City of Jacksonville Beach",
@@ -201,7 +201,7 @@
    "ok": true,
    "items": 2,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "City of Fernandina Beach",
@@ -210,9 +210,9 @@
    "county": "Nassau",
    "url": "https://www.fbfl.us",
    "ok": true,
-   "items": 3,
+   "items": 2,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Nassau County",
@@ -223,7 +223,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "City of Green Cove Springs",
@@ -234,7 +234,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "City of St. Augustine",
@@ -245,7 +245,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "City of St. Augustine Beach",
@@ -256,7 +256,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "City of Palatka",
@@ -267,7 +267,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "City of Flagler Beach",
@@ -288,7 +288,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "City of Daytona Beach",
@@ -299,7 +299,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "City of Ormond Beach",
@@ -308,9 +308,9 @@
    "county": "Volusia",
    "url": "https://www.ormondbeach.org",
    "ok": true,
-   "items": 2,
+   "items": 1,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "City of Port Orange",
@@ -321,7 +321,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "City of New Smyrna Beach",
@@ -342,7 +342,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "City of Palm Coast",
@@ -353,7 +353,7 @@
    "ok": true,
    "items": 2,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Clay County (Explore Clay)",
@@ -364,7 +364,7 @@
    "ok": true,
    "items": 4,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Volusia County",
@@ -375,7 +375,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "City of Fort Myers",
@@ -386,7 +386,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "City of Hollywood",
@@ -407,7 +407,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "City of Destin",
@@ -428,7 +428,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "City of Vero Beach",
@@ -439,7 +439,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Athens-Clarke County",
@@ -448,9 +448,9 @@
    "county": "Clarke",
    "url": "https://www.accgov.com",
    "ok": true,
-   "items": 2,
+   "items": 1,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "City of Augusta",
@@ -461,7 +461,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "City of Savannah",
@@ -470,9 +470,9 @@
    "county": "Chatham",
    "url": "https://www.savannahga.gov",
    "ok": true,
-   "items": 2,
+   "items": 1,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "City of Gainesville GA",
@@ -483,7 +483,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "City of Lawrenceville",
@@ -492,9 +492,9 @@
    "county": "Gwinnett",
    "url": "https://www.lawrencevillega.org",
    "ok": true,
-   "items": 2,
+   "items": 1,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "City of Marietta",
@@ -503,9 +503,9 @@
    "county": "Cobb",
    "url": "https://www.mariettaga.gov",
    "ok": true,
-   "items": 2,
+   "items": 1,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "City of Hinesville",
@@ -516,7 +516,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "VendorsMap: Jacksonville",
@@ -527,7 +527,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "VendorsMap: St. Augustine",
@@ -538,7 +538,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "VendorsMap: Orlando",
@@ -549,7 +549,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "VendorsMap: Tampa",
@@ -560,7 +560,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "VendorsMap: Miami",
@@ -571,7 +571,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "VendorsMap: Atlanta",
@@ -582,7 +582,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "VendorsMap: Savannah",
@@ -593,7 +593,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "VendorsMap: Athens",
@@ -604,7 +604,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "VendorsMap: Augusta",
@@ -615,7 +615,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "VendorsMap: Brunswick",
@@ -626,7 +626,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "AllEvents: Florida",
@@ -637,7 +637,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "AllEvents: Georgia",
@@ -648,7 +648,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Search: FL college & campus markets",
@@ -657,9 +657,9 @@
    "county": "Jacksonville",
    "url": "college markets",
    "ok": true,
-   "items": 3,
+   "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Search: FL tabling calls",
@@ -668,9 +668,9 @@
    "county": "",
    "url": "vendor tabling",
    "ok": true,
-   "items": 3,
+   "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Search: FL community markets",
@@ -681,7 +681,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Search: FL maker markets",
@@ -692,7 +692,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Search: FL holiday markets",
@@ -703,7 +703,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Search: FL farmers markets",
@@ -714,7 +714,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Search: FL craft fairs",
@@ -725,7 +725,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Search: GA college & campus markets",
@@ -736,7 +736,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Search: GA tabling calls",
@@ -747,7 +747,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Search: GA community markets",
@@ -758,7 +758,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Search: GA holiday markets",
@@ -769,7 +769,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Search: GA farmers markets",
@@ -780,7 +780,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Search: Jacksonville markets",
@@ -791,7 +791,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Search: Orlando markets",
@@ -802,7 +802,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Search: Tampa bay markets",
@@ -813,7 +813,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Search: south Florida markets",
@@ -824,7 +824,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Search: Atlanta markets",
@@ -835,7 +835,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Search: Savannah markets",
@@ -846,7 +846,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Search: Augusta markets",
@@ -857,7 +857,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Search: college market days GA",
@@ -868,7 +868,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   },
   {
    "source": "Verified by Tab (organizer pages, statewide)",
@@ -879,109 +879,10 @@
    "ok": true,
    "items": 535,
    "error": null,
-   "lastOk": "2026-12-24T22:55Z"
+   "lastOk": "2026-12-25T05:59Z"
   }
  ],
  "items": [
-  {
-   "id": "dc9568db26fb",
-   "title": "Christmas Eve - City Offices Closed",
-   "date": "2026-12-24",
-   "time": "12:00 AM - 11:59 PM",
-   "location": "Lawrenceville, GA 30046",
-   "city": "Lawrenceville",
-   "county": "Gwinnett",
-   "state": "GA",
-   "type": "city",
-   "source": "City of Lawrenceville",
-   "url": "https://www.lawrencevillega.org/Calendar.aspx?EID=1286",
-   "vendorMatch": false,
-   "feed": "civic",
-   "firstSeen": "2026-12-10"
-  },
-  {
-   "id": "106a5d31023f",
-   "title": "Christmas Eve Holiday Hours - Leisure Services",
-   "date": "2026-12-24",
-   "time": "12:00 AM - 11:59 PM",
-   "location": "Athens, GA 30601",
-   "city": "Athens",
-   "county": "Clarke",
-   "state": "GA",
-   "type": "city",
-   "source": "Athens-Clarke County",
-   "url": "https://www.accgov.com/Calendar.aspx?EID=30765",
-   "vendorMatch": false,
-   "feed": "civic",
-   "firstSeen": "2026-12-22"
-  },
-  {
-   "id": "9d353ef87ed1",
-   "title": "Christmas Eve-City Hall & Marietta Power & Water Offices Closed - ALL DAY",
-   "date": "2026-12-24",
-   "time": "12:00 AM - 11:59 PM",
-   "location": "Marietta, GA 30060",
-   "city": "Marietta",
-   "county": "Cobb",
-   "state": "GA",
-   "type": "city",
-   "source": "City of Marietta",
-   "url": "https://www.mariettaga.gov/Calendar.aspx?EID=5306",
-   "vendorMatch": false,
-   "feed": "civic",
-   "firstSeen": "2026-12-10"
-  },
-  {
-   "id": "b113b17d201e",
-   "title": "City Hall Lighting: Christmas",
-   "date": "2026-12-24",
-   "time": "12:00 AM - 11:59 PM",
-   "location": "2 East Bay StreetSavannah, GA 31401",
-   "city": "Savannah",
-   "county": "Chatham",
-   "state": "GA",
-   "type": "city",
-   "source": "City of Savannah",
-   "url": "https://www.savannahga.gov/Calendar.aspx?EID=8095",
-   "vendorMatch": false,
-   "feed": "civic",
-   "firstSeen": "2026-12-10"
-  },
-  {
-   "id": "c29b3f0cef6d",
-   "title": "City Hall and All Non-Emergency Facilities Will be Closed for Christmas Eve",
-   "date": "2026-12-24",
-   "time": "12:00 AM - 11:59 PM",
-   "location": "Ormond Beach, FL 32174",
-   "city": "Ormond Beach",
-   "county": "Volusia",
-   "state": "FL",
-   "type": "city",
-   "source": "City of Ormond Beach",
-   "url": "https://www.ormondbeach.org/Calendar.aspx?EID=8580",
-   "vendorMatch": false,
-   "feed": "civic",
-   "registration_url": "https://ormondbeachfl-energovweb.tylerhost.net/apps/selfservice#/home",
-   "verified": true,
-   "verifiedAt": "2026-12-24T22:56Z",
-   "firstSeen": "2026-12-10"
-  },
-  {
-   "id": "3221d7c265dc",
-   "title": "City Offices Closed in Observance of Christmas Eve",
-   "date": "2026-12-24",
-   "time": "12:00 AM - 11:59 PM",
-   "location": "Fernandina Beach, FL 32034",
-   "city": "Fernandina Beach",
-   "county": "Nassau",
-   "state": "FL",
-   "type": "city",
-   "source": "City of Fernandina Beach",
-   "url": "https://www.fbfl.us/Calendar.aspx?EID=12831",
-   "vendorMatch": false,
-   "feed": "civic",
-   "firstSeen": "2026-12-10"
-  },
   {
    "id": "0d7787d3d420",
    "title": "Christmas Day",
@@ -1062,7 +963,7 @@
    "feed": "civic",
    "registration_url": "https://ormondbeachfl-energovweb.tylerhost.net/apps/selfservice#/home",
    "verified": true,
-   "verifiedAt": "2026-12-24T22:56Z",
+   "verifiedAt": "2026-12-25T06:00Z",
    "firstSeen": "2026-12-11"
   },
   {
@@ -1557,7 +1458,7 @@
    "vendorMatch": true,
    "feed": "tribe",
    "verified": true,
-   "verifiedAt": "2026-12-24T22:56Z",
+   "verifiedAt": "2026-12-25T06:00Z",
    "firstSeen": "2026-11-26"
   },
   {
@@ -1911,7 +1812,7 @@
    "feed": "palmcoast",
    "registration_url": "https://www.palmcoastgov.com/utility-service",
    "verified": true,
-   "verifiedAt": "2026-12-24T22:56Z",
+   "verifiedAt": "2026-12-25T06:00Z",
    "firstSeen": "2026-12-09"
   },
   {
@@ -10474,7 +10375,7 @@
    "t": "10:00",
    "registration_url": "https://events.unf.edu/event/john-a-delaney-student-union-market-day",
    "verified": true,
-   "verifiedAt": "2026-12-24T22:56Z",
+   "verifiedAt": "2026-12-25T06:00Z",
    "firstSeen": "2026-12-10"
   },
   {
@@ -11513,108 +11414,6 @@
   }
  ],
  "ongoing": [
-  {
-   "id": "af159393831e",
-   "title": "NetVendor | Vendor Management Built on Compliance",
-   "date": null,
-   "time": null,
-   "location": null,
-   "city": "",
-   "county": "Jacksonville",
-   "state": "FL",
-   "type": "college",
-   "source": "Search: FL college & campus markets",
-   "url": "https://www.bing.com/ck/a?!&&p=a9fb768727d902d103daa7efd2b01962ef46eea87b29cfd34179501686ab530cJmltdHM9MTc5ODA3MDQwMA&ptn=3&ver=2&hsh=4&fclid=004545ed-4343-6d8a-0b24-5dd4425f6c45&u=a1aHR0cHM6Ly93d3cubmV0dmVuZG9yLmNvbS8&ntb=1",
-   "vendorMatch": true,
-   "origin": "search",
-   "notes": "We govern your vendor ecosystem from sourcing to contracts, with compliance requirements configured by owner and enforced at … Read more",
-   "firstSeen": "2026-12-24"
-  },
-  {
-   "id": "7f55ecf70a96",
-   "title": "NetVendor | Vendor Management Built on Compliance",
-   "date": null,
-   "time": null,
-   "location": null,
-   "city": "",
-   "county": "",
-   "state": "FL",
-   "type": "tabling",
-   "source": "Search: FL tabling calls",
-   "url": "https://www.bing.com/ck/a?!&&p=30a6b68f0a431b6c5fc41e0aa2ec10d5f6c49955d910daaa8998896496afe432JmltdHM9MTc5ODA3MDQwMA&ptn=3&ver=2&hsh=4&fclid=391278e0-cdb3-69ec-331a-60d9cc916813&u=a1aHR0cHM6Ly93d3cubmV0dmVuZG9yLmNvbS8&ntb=1",
-   "vendorMatch": true,
-   "origin": "search",
-   "notes": "We govern your vendor ecosystem from sourcing to contracts, with compliance requirements configured by owner and enforced at …",
-   "firstSeen": "2026-12-24"
-  },
-  {
-   "id": "9b445f6578bf",
-   "title": "Vendor - Wikipedia",
-   "date": null,
-   "time": null,
-   "location": null,
-   "city": "",
-   "county": "Jacksonville",
-   "state": "FL",
-   "type": "college",
-   "source": "Search: FL college & campus markets",
-   "url": "https://www.bing.com/ck/a?!&&p=15790699f1e5f44646f65ccbdef38ed510af07c79f9796b03397cbcd0e381e66JmltdHM9MTc5ODA3MDQwMA&ptn=3&ver=2&hsh=4&fclid=004545ed-4343-6d8a-0b24-5dd4425f6c45&u=a1aHR0cHM6Ly9lbi5tLndpa2lwZWRpYS5vcmcvd2lraS9WZW5kb3I&ntb=1",
-   "vendorMatch": true,
-   "origin": "search",
-   "notes": "A vendor is a supply chain management term that means anyone who provides goods or services of experience to another entity. … Read more",
-   "firstSeen": "2026-12-24"
-  },
-  {
-   "id": "35fda64eaad5",
-   "title": "Vendor - Wikipedia",
-   "date": null,
-   "time": null,
-   "location": null,
-   "city": "",
-   "county": "",
-   "state": "FL",
-   "type": "tabling",
-   "source": "Search: FL tabling calls",
-   "url": "https://www.bing.com/ck/a?!&&p=95c5de50350ecd95130c04c42c7f9a83adf3173ca9786f70c671ca9022dec3bcJmltdHM9MTc5ODA3MDQwMA&ptn=3&ver=2&hsh=4&fclid=391278e0-cdb3-69ec-331a-60d9cc916813&u=a1aHR0cHM6Ly9lbi5tLndpa2lwZWRpYS5vcmcvd2lraS9WZW5kb3I&ntb=1",
-   "vendorMatch": true,
-   "origin": "search",
-   "notes": "A vendor is a supply chain management term that means anyone who provides goods or services of experience to another entity. …",
-   "firstSeen": "2026-12-24"
-  },
-  {
-   "id": "da3634600a42",
-   "title": "Vendors - vendor - US Forest Service",
-   "date": null,
-   "time": null,
-   "location": null,
-   "city": "",
-   "county": "Jacksonville",
-   "state": "FL",
-   "type": "college",
-   "source": "Search: FL college & campus markets",
-   "url": "https://www.bing.com/ck/a?!&&p=61984b10da967b157467ad5ff722355c1f25ef2559303cfb3807081cc475daf0JmltdHM9MTc5ODA3MDQwMA&ptn=3&ver=2&hsh=4&fclid=004545ed-4343-6d8a-0b24-5dd4425f6c45&u=a1aHR0cHM6Ly93d3cuZnMudXNkYS5nb3YvYnVzaW5lc3MvaW5jaWRlbnQvdmVuZG9ycy5waHA&ntb=1",
-   "vendorMatch": true,
-   "origin": "search",
-   "notes": "Being a Vendor Welcome commercial vendors! Are you currently under contract or interested in doing business with us? Use this … Read more",
-   "firstSeen": "2026-12-24"
-  },
-  {
-   "id": "3a492948b1e0",
-   "title": "Vendors - vendor - US Forest Service",
-   "date": null,
-   "time": null,
-   "location": null,
-   "city": "",
-   "county": "",
-   "state": "FL",
-   "type": "tabling",
-   "source": "Search: FL tabling calls",
-   "url": "https://www.bing.com/ck/a?!&&p=c2a6911661d421aa23546e1c6c0a9e7fb0f1bf7ae48b9708e212c5743d642a06JmltdHM9MTc5ODA3MDQwMA&ptn=3&ver=2&hsh=4&fclid=391278e0-cdb3-69ec-331a-60d9cc916813&u=a1aHR0cHM6Ly93d3cuZnMudXNkYS5nb3YvYnVzaW5lc3MvaW5jaWRlbnQvdmVuZG9ycy5waHA&ntb=1",
-   "vendorMatch": true,
-   "origin": "search",
-   "notes": "Being a Vendor Welcome commercial vendors! Are you currently under contract or interested in doing business with us? Use this …",
-   "firstSeen": "2026-12-24"
-  },
   {
    "id": "seed-fl-0008",
    "origin": "seed",
@@ -13127,26 +12926,6 @@
    "time": "10:00 AM - 9:30 PM",
    "category": "farmers market",
    "notes": "VendorsMap listing (Farmers Market Weekly); runs 2026-01-01 to 2026-12-31; location: Aventura Mall, 19501 Biscayne Boulevard, Aventura, FL 33180 (upper & lower levels) | organizer/official page read Nov 6: https://aventuramall.com/aventura-market/ (\"The Aventura Market: Miami's Best Farmers Market\")"
-  },
-  {
-   "id": "fl6-a5de7d5605",
-   "origin": "seed",
-   "title": "Downtown Palatka Christmas Market",
-   "org": "Downtown Palatka, Inc. / Rogue Studio Productions",
-   "city": "Palatka",
-   "county": "Putnam",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026",
-   "url": "https://visitpalatka.com/events/downtown-palatka-christmas-market/",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://vendorsmap.com/events/40774",
-   "end_date": "2026-12-24",
-   "category": "craft fair",
-   "contact_email": "hello@azaleacitybrewing.com",
-   "notes": "VendorsMap listing (Craft Fair Annual); runs 2026-11-28 to 2026-12-24; location: Azalea City Brewing Company, 120 South 7th Street, Palatka, FL 32177 | organizer/official page read Nov 6: https://visitpalatka.com/events/downtown-palatka-christmas-market/ (\"Downtown Palatka Christmas Market – Visit Palatka\")"
   },
   {
    "id": "fl6-846564bb60",
@@ -14762,25 +14541,6 @@
    "fee": "Free",
    "category": "pop-up",
    "notes": "Unverified. VendorsMap listing (Pop-Up Monthly); runs 2026-11-14 to 2026-11-14; location: Olustee Park, Lake City, FL (vendor parking City Hall 205 N Marion Ave)"
-  },
-  {
-   "id": "fl6-c0850210a2",
-   "origin": "seed",
-   "title": "Christmas Market at Colonial Quarter (St. Augustine)",
-   "org": "Colonial Quarter / Visit St. Augustine",
-   "city": "St. Augustine",
-   "county": "St. Johns",
-   "state": "FL",
-   "type": "market",
-   "source": "Statewide FL search, Nov 2026",
-   "url": "https://www.visitstaugustine.com/event/nights-lights-holiday-market",
-   "vendorMatch": true,
-   "firstSeen": "2026-11-06",
-   "verified": false,
-   "source_url": "https://vendorsmap.com/events/28420",
-   "end_date": "2026-12-24",
-   "category": "craft fair",
-   "notes": "VendorsMap listing (Craft Fair Annual); runs 2026-11-21 to 2026-12-24; location: Colonial Quarter, 33 St George St, St. Augustine, FL 32084 | organizer/official page read Nov 6: https://www.visitstaugustine.com/event/nights-lights-holiday-market (\"The Christmas Market at Colonial Quarter | Visit St. Augusti\")"
   },
   {
    "id": "fl6-e8ebb494c2",
@@ -19110,5 +18870,5 @@
   }
  ],
  "newThisRun": [],
- "vettedThisRun": 5
+ "vettedThisRun": 4
 }
