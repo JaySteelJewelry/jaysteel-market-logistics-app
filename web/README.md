@@ -234,6 +234,12 @@ The application is portable, but their runtimes do not provide a persistent loca
 filesystem, so a local SQLite file cannot be the production store there. Point the app at
 a hosted database instead:
 
+Production deploys from `main` run in `.github/workflows/vendorscout-deploy.yml`, which
+uses the Vercel CLI and does not need a Git connection in Vercel. Add a repository secret
+named `VERCEL_TOKEN` (a Vercel access token for the team that owns the project, limited
+to the `vendorscout` project) to enable the workflow. The Vercel team and project IDs are
+public identifiers stored in the workflow.
+
 - **Postgres (Vercel, Node hosts):** set `DATABASE_URL` to a Postgres connection URI
   (Neon, Supabase, or any Postgres). `src/lib/db.ts` uses `pg` whenever `DATABASE_URL`
   is set and translates the SQLite-flavoured statements for Postgres. On Vercel, also

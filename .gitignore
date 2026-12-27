@@ -17,6 +17,9 @@ pnpm-debug.log*
 .env.*
 config.json
 
+# Vercel CLI local project link and pulled environment files
+.vercel/
+
 # Python (CI lint artifacts)
 __pycache__/
 *.pyc
