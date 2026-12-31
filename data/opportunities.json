@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T06:22Z",
+ "updated": "2026-12-31T19:50Z",
  "refresh": "every 6 hours (GitHub Actions), not live",
  "coverage": "Florida + Georgia statewide (colleges, cities, counties, marketplaces, web search)",
  "sources": [
@@ -12,7 +12,7 @@
    "ok": true,
    "items": 14,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "FSCJ Events",
@@ -23,7 +23,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Stetson University (Engage)",
@@ -34,7 +34,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "University of Florida (Engage)",
@@ -45,7 +45,7 @@
    "ok": true,
    "items": 52,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "UCF (Engage)",
@@ -56,7 +56,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "FAU (Engage)",
@@ -67,7 +67,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "FIU (Engage)",
@@ -78,7 +78,7 @@
    "ok": true,
    "items": 4,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Miami Dade College (Engage)",
@@ -89,7 +89,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Seminole State (Engage)",
@@ -100,7 +100,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Palm Beach State (Engage)",
@@ -111,7 +111,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Georgia Tech (Engage)",
@@ -122,7 +122,7 @@
    "ok": true,
    "items": 2,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "UGA (Engage)",
@@ -133,7 +133,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Georgia State (Engage)",
@@ -144,7 +144,7 @@
    "ok": true,
    "items": 3,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Kennesaw State (Engage)",
@@ -165,7 +165,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Columbus State (Engage)",
@@ -176,7 +176,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "North Georgia (Engage)",
@@ -187,7 +187,7 @@
    "ok": true,
    "items": 7,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "City of Jacksonville Beach",
@@ -198,7 +198,7 @@
    "ok": true,
    "items": 3,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "City of Fernandina Beach",
@@ -209,7 +209,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Nassau County",
@@ -220,7 +220,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "City of Green Cove Springs",
@@ -231,7 +231,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "City of St. Augustine",
@@ -242,7 +242,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "City of St. Augustine Beach",
@@ -253,7 +253,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "City of Palatka",
@@ -264,7 +264,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "City of Flagler Beach",
@@ -274,7 +274,7 @@
    "url": "https://www.cityofflaglerbeach.com",
    "ok": false,
    "items": 0,
-   "error": "ParseError: undefined entity: line 7, column 18"
+   "error": "ParseError: undefined entity: line 7, column 22"
   },
   {
    "source": "City of Bunnell",
@@ -285,7 +285,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "City of Daytona Beach",
@@ -296,7 +296,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "City of Ormond Beach",
@@ -307,7 +307,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "City of Port Orange",
@@ -318,7 +318,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "City of New Smyrna Beach",
@@ -339,7 +339,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "City of Palm Coast",
@@ -350,7 +350,7 @@
    "ok": true,
    "items": 2,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Clay County (Explore Clay)",
@@ -361,7 +361,7 @@
    "ok": true,
    "items": 4,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Volusia County",
@@ -370,9 +370,9 @@
    "county": "Volusia",
    "url": "https://www.volusia.org/resources/eventfeed.php",
    "ok": true,
-   "items": 0,
+   "items": 1,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "City of Fort Myers",
@@ -383,7 +383,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "City of Hollywood",
@@ -404,7 +404,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "City of Destin",
@@ -425,7 +425,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "City of Vero Beach",
@@ -436,7 +436,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Athens-Clarke County",
@@ -447,7 +447,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "City of Augusta",
@@ -458,7 +458,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "City of Savannah",
@@ -469,7 +469,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "City of Gainesville GA",
@@ -480,7 +480,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "City of Lawrenceville",
@@ -491,7 +491,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "City of Marietta",
@@ -502,7 +502,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "City of Hinesville",
@@ -513,7 +513,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "VendorsMap: Jacksonville",
@@ -524,7 +524,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "VendorsMap: St. Augustine",
@@ -535,7 +535,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "VendorsMap: Orlando",
@@ -546,7 +546,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "VendorsMap: Tampa",
@@ -557,7 +557,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "VendorsMap: Miami",
@@ -568,7 +568,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "VendorsMap: Atlanta",
@@ -579,7 +579,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "VendorsMap: Savannah",
@@ -590,7 +590,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "VendorsMap: Athens",
@@ -601,7 +601,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "VendorsMap: Augusta",
@@ -612,7 +612,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "VendorsMap: Brunswick",
@@ -623,7 +623,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "AllEvents: Florida",
@@ -634,7 +634,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "AllEvents: Georgia",
@@ -645,7 +645,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Search: FL college & campus markets",
@@ -656,7 +656,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Search: FL tabling calls",
@@ -667,7 +667,7 @@
    "ok": true,
    "items": 1,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Search: FL community markets",
@@ -678,7 +678,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Search: FL maker markets",
@@ -689,7 +689,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Search: FL holiday markets",
@@ -700,7 +700,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Search: FL farmers markets",
@@ -711,7 +711,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Search: FL craft fairs",
@@ -722,7 +722,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Search: GA college & campus markets",
@@ -733,7 +733,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Search: GA tabling calls",
@@ -744,7 +744,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Search: GA community markets",
@@ -755,7 +755,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Search: GA holiday markets",
@@ -766,7 +766,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Search: GA farmers markets",
@@ -777,7 +777,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Search: Jacksonville markets",
@@ -788,7 +788,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Search: Orlando markets",
@@ -799,7 +799,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Search: Tampa bay markets",
@@ -810,7 +810,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Search: south Florida markets",
@@ -821,7 +821,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Search: Atlanta markets",
@@ -832,7 +832,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Search: Savannah markets",
@@ -843,7 +843,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Search: Augusta markets",
@@ -854,7 +854,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Search: college market days GA",
@@ -865,7 +865,7 @@
    "ok": true,
    "items": 0,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   },
   {
    "source": "Verified by Tab (organizer pages, statewide)",
@@ -876,10 +876,29 @@
    "ok": true,
    "items": 535,
    "error": null,
-   "lastOk": "2026-12-31T06:22Z"
+   "lastOk": "2026-12-31T19:50Z"
   }
  ],
  "items": [
+  {
+   "id": "4921a7cb1faf",
+   "title": "Association of Marina Industries Conference & Expo 2027",
+   "date": "2026-12-31",
+   "time": null,
+   "location": null,
+   "city": "DeLand",
+   "county": "Volusia",
+   "state": "FL",
+   "type": "county",
+   "source": "Volusia County",
+   "url": "https://www.volusia.org/about-us/county-calendar.stml?portalProcess_dd_0_1_1=showPublicPosting&amp;calendar_entry_id=87814",
+   "vendorMatch": false,
+   "feed": "rss",
+   "registration_url": "https://procurement.opengov.com/portal/volusia",
+   "verified": true,
+   "verifiedAt": "2026-12-31T19:51Z",
+   "firstSeen": "2026-12-31T19:50Z"
+  },
   {
    "id": "f7bfe6f1608c",
    "title": "Light Up Amelia - Shrimp Drop (New Year's Eve Fireworks Display)",
@@ -1046,7 +1065,7 @@
    "vendorMatch": true,
    "feed": "tribe",
    "verified": true,
-   "verifiedAt": "2026-12-31T06:22Z",
+   "verifiedAt": "2026-12-31T19:51Z",
    "firstSeen": "2026-11-26"
   },
   {
@@ -1400,7 +1419,7 @@
    "feed": "palmcoast",
    "registration_url": "https://www.palmcoastgov.com/utility-service",
    "verified": true,
-   "verifiedAt": "2026-12-31T06:22Z",
+   "verifiedAt": "2026-12-31T19:51Z",
    "firstSeen": "2026-12-09"
   },
   {
@@ -2269,7 +2288,7 @@
    "feed": "civic",
    "registration_url": "https://accgovga.myrec.com/info/activities/program_details.aspx?ProgramID=29877",
    "verified": true,
-   "verifiedAt": "2026-12-31T06:22Z",
+   "verifiedAt": "2026-12-31T19:51Z",
    "firstSeen": "2026-12-31T06:22Z"
   },
   {
@@ -10142,7 +10161,7 @@
    "t": "10:00",
    "registration_url": "https://events.unf.edu/event/john-a-delaney-student-union-market-day",
    "verified": true,
-   "verifiedAt": "2026-12-31T06:22Z",
+   "verifiedAt": "2026-12-31T19:51Z",
    "firstSeen": "2026-12-10"
   },
   {
@@ -11182,8 +11201,8 @@
  ],
  "ongoing": [
   {
-   "id": "c1459d36a3d4",
-   "title": "vendor ® | Your electricity. Your internet. Covered.",
+   "id": "4ffc019dd498",
+   "title": "Vendor - Wikipedia",
    "date": null,
    "time": null,
    "location": null,
@@ -11192,15 +11211,15 @@
    "state": "FL",
    "type": "college",
    "source": "Search: FL college & campus markets",
-   "url": "https://www.bing.com/ck/a?!&&p=2a3cc7be75f45ab1a748b5f35f07d863411d0547d238acdc3ed717fb0ddcbeb5JmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=36bb516d-1d0a-6816-3247-492d1c1969d7&u=a1aHR0cHM6Ly93d3cudmVuZG9yLmNvbS8&ntb=1",
+   "url": "https://www.bing.com/ck/a?!&&p=a459176b150c96878d7f8351d8f1726a2c3d309e514e6b0a591e69718b8514f4JmltdHM9MTc5ODY3NTIwMA&ptn=3&ver=2&hsh=4&fclid=1053d2d0-bfc2-6f05-0db0-ca90befb6e88&u=a1aHR0cHM6Ly9lbi5tLndpa2lwZWRpYS5vcmcvd2lraS9WZW5kb3I&ntb=1",
    "vendorMatch": true,
    "origin": "search",
-   "notes": "Computing power for businesses. Income for your home. Enterprise businesses pay for computing power to run applications, …",
+   "notes": "A vendor is a supply chain management term that means anyone who provides goods or services of experience to another entity. …",
    "firstSeen": "2026-12-31"
   },
   {
-   "id": "addd280e33aa",
-   "title": "vendor ® | Your electricity. Your internet. Covered.",
+   "id": "777213cffc9e",
+   "title": "Vendor - Wikipedia",
    "date": null,
    "time": null,
    "location": null,
@@ -11209,10 +11228,10 @@
    "state": "FL",
    "type": "tabling",
    "source": "Search: FL tabling calls",
-   "url": "https://www.bing.com/ck/a?!&&p=215e5d67c8b07b4402e76611572260665ca69f0bb4f30b31d77c25bf7c8a4feeJmltdHM9MTc5ODU4ODgwMA&ptn=3&ver=2&hsh=4&fclid=301110f0-261d-67c6-3042-08b02780663d&u=a1aHR0cHM6Ly93d3cudmVuZG9yLmNvbS8&ntb=1",
+   "url": "https://www.bing.com/ck/a?!&&p=7390f9cd141fb4f31957706117571d52db1a9596366b9a5dfec6853161f630d0JmltdHM9MTc5ODY3NTIwMA&ptn=3&ver=2&hsh=4&fclid=00496909-9df2-6fb8-2872-71499cdc6ee4&u=a1aHR0cHM6Ly9lbi5tLndpa2lwZWRpYS5vcmcvd2lraS9WZW5kb3I&ntb=1",
    "vendorMatch": true,
    "origin": "search",
-   "notes": "Computing power for businesses. Income for your home. Enterprise businesses pay for computing power to run applications, …",
+   "notes": "A vendor is a supply chain management term that means anyone who provides goods or services of experience to another entity. …",
    "firstSeen": "2026-12-31"
   },
   {
@@ -18671,5 +18690,5 @@
   }
  ],
  "newThisRun": [],
- "vettedThisRun": 4
+ "vettedThisRun": 5
 }
